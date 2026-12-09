@@ -70,6 +70,9 @@
 #' @param truth A character vector specifying the phenotypic truth column(s) to
 #'   evaluate: `"R"` (resistant vs susceptible/intermediate), `"NWT"`
 #'   (non-wildtype vs wildtype), or `c("R", "NWT")` (default) to evaluate both.
+#' @param N_boot Integer specifying the number of bootstraps to run to generate
+#'   95% confidence intervals for each concordance metric. Default `100`. Set to
+#'   `NULL` to avoid bootstrapping (much faster but no 95% CIs produced).
 #'
 #' @details
 #' The function identifies marker columns as all columns not in the reserved set
@@ -100,6 +103,10 @@
 #' - **ME** (Major Error): FP / (TN + FP) = 1 - specificity. Proportion of
 #'   truly susceptible isolates incorrectly predicted resistant from genotype.
 #'
+#' 95% confidence intervals are calculated for each metric using bootstrapping,
+#' the number of bootstrapped samples is set using `N_boot` (default value `100`
+#' or set to `NULL` to turn off bootstrapping and report without 95% CIs).
+#'
 #' @return An S3 object of class `"amr_concordance"`, a list containing:
 #' - `conf_mat`: Named list of yardstick confusion matrix objects (e.g.
 #'   `list(R = <cm>, NWT = <cm>)`).
@@ -114,6 +121,7 @@
 #' @importFrom stats predict
 #' @importFrom tibble tibble
 #' @importFrom yardstick conf_mat sens spec ppv npv accuracy kap f_meas
+#' @importFrom rsample bootstraps analysis
 #' @seealso [get_binary_matrix()], [solo_ppv()], [amr_ppv()], [amr_logistic()], [yardstick]
 #' @export
 #' @examples
@@ -189,7 +197,8 @@ concordance <- function(binary_matrix,
                         prediction_rule = "any",
                         min_count = NULL,
                         logreg_results = NULL,
-                        pval_threshold = NULL) {
+                        pval_threshold = NULL,
+                        N_boot = 100) {
   # --- input validation ---
   if (!is.data.frame(binary_matrix)) {
     stop("`binary_matrix` must be a data frame (output of get_binary_matrix()).")
@@ -418,34 +427,81 @@ concordance <- function(binary_matrix,
     cm <- yardstick::conf_mat(df, truth = truth_value, estimate = geno_prediction)
     conf_mat_list[[outcome]] <- cm
 
-    # --- compute yardstick metrics ---
-    ys_metrics <- dplyr::bind_rows(
-      yardstick::sens(df, truth = truth_value, estimate = geno_prediction),
-      yardstick::spec(df, truth = truth_value, estimate = geno_prediction),
-      yardstick::ppv(df, truth = truth_value, estimate = geno_prediction),
-      yardstick::npv(df, truth = truth_value, estimate = geno_prediction),
-      yardstick::accuracy(df, truth = truth_value, estimate = geno_prediction),
-      yardstick::kap(df, truth = truth_value, estimate = geno_prediction),
-      yardstick::f_meas(df, truth = truth_value, estimate = geno_prediction)
-    )
+    # --- function to calculate all metrics ---
+    calc_metrics <- function(data) {
+      ys_metrics <- dplyr::bind_rows(
+        yardstick::sens(data, truth = truth_value, estimate = geno_prediction),
+        yardstick::spec(data, truth = truth_value, estimate = geno_prediction),
+        yardstick::ppv(data, truth = truth_value, estimate = geno_prediction),
+        yardstick::npv(data, truth = truth_value, estimate = geno_prediction),
+        yardstick::accuracy(data, truth = truth_value, estimate = geno_prediction),
+        yardstick::kap(data, truth = truth_value, estimate = geno_prediction),
+        yardstick::f_meas(data, truth = truth_value, estimate = geno_prediction)
+      )
 
-    # --- compute AMR-specific metrics (VME and ME) ---
-    sensitivity <- ys_metrics$.estimate[ys_metrics$.metric == "sens"]
-    specificity <- ys_metrics$.estimate[ys_metrics$.metric == "spec"]
+      # --- AMR-specific metrics ---
+      sensitivity <- ys_metrics$.estimate[ys_metrics$.metric == "sens"]
+      specificity <- ys_metrics$.estimate[ys_metrics$.metric == "spec"]
 
-    vme <- 1 - sensitivity # FN / (TP + FN)
-    me <- 1 - specificity # FP / (TN + FP)
+      amr_metrics <- tibble::tibble(
+        .metric = c("VME", "ME"),
+        .estimator = c("binary", "binary"),
+        .estimate = c(1 - sensitivity, 1 - specificity)
+      )
 
-    amr_metrics <- tibble(
-      .metric = c("VME", "ME"),
-      .estimator = c("binary", "binary"),
-      .estimate = c(vme, me)
-    )
+      dplyr::bind_rows(ys_metrics, amr_metrics)
+    }
 
-    # --- clean metrics format ---
-    outcome_metrics <- dplyr::bind_rows(ys_metrics, amr_metrics) %>%
-      mutate(outcome = outcome) %>%
-      select(outcome, metric = .metric, estimate = .estimate)
+
+    # --- calculate original point estimates ---
+    ys_metrics <- calc_metrics(df)
+
+    if (!is.null(N_boot)) {
+      # --- generate 1000 bootstrap samples ---
+      set.seed(123)
+
+      boot_metrics <- rsample::bootstraps(df, times = N_boot) %>%
+        dplyr::mutate(
+          metrics = purrr::map(
+            splits,
+            ~ suppressWarnings(
+              calc_metrics(rsample::analysis(.x))
+            )
+          )
+        ) %>%
+        dplyr::select(id, metrics) %>%
+        tidyr::unnest(metrics)
+
+      # --- calculate 95% bootstrap confidence intervals ---
+      metric_ci <- boot_metrics %>%
+        dplyr::group_by(.metric) %>%
+        dplyr::summarise(
+          lower_ci = quantile(.estimate, 0.025, na.rm = TRUE),
+          upper_ci = quantile(.estimate, 0.975, na.rm = TRUE),
+          .groups = "drop"
+        )
+
+      ys_metrics <- ys_metrics %>%
+        dplyr::left_join(metric_ci, by = ".metric")
+    } else {
+      # --- no bootstrapping ---
+      ys_metrics <- ys_metrics %>%
+        dplyr::mutate(
+          lower_ci = NA_real_,
+          upper_ci = NA_real_
+        )
+    }
+
+    # --- format final metrics ---
+    outcome_metrics <- ys_metrics %>%
+      dplyr::mutate(outcome = outcome) %>%
+      dplyr::select(
+        outcome,
+        metric = .metric,
+        estimate = .estimate,
+        lower_ci,
+        upper_ci
+      )
 
     metrics_list[[outcome]] <- outcome_metrics
 
@@ -538,15 +594,29 @@ print.amr_concordance <- function(x, ...) {
 
     # format and display metrics for this outcome
     m <- x$metrics[x$metrics$outcome == outcome, ]
+
     fmt <- function(metric_name, digits = 4) {
-      val <- m$estimate[m$metric == metric_name]
-      if (length(val) == 0) {
+      metric_row <- m[m$metric == metric_name, ]
+      if (nrow(metric_row) == 0) {
         return(NA_character_)
       }
-      format(round(val, digits), nsmall = digits)
+      val <- format(round(metric_row$estimate[1], digits),
+        nsmall = digits
+      )
+      if (is.na(metric_row$lower_ci[1]) ||
+        is.na(metric_row$upper_ci[1])) {
+        return(val)
+      }
+      lower <- format(round(metric_row$lower_ci[1], digits),
+        nsmall = digits
+      )
+      upper <- format(round(metric_row$upper_ci[1], digits),
+        nsmall = digits
+      )
+      paste0(val, " (", lower, "-", upper, ")")
     }
 
-    message("Metrics:")
+    message("Metrics (95% CI):")
     message("  Sensitivity : ", fmt("sens"))
     message("  Specificity : ", fmt("spec"))
     message("  PPV         : ", fmt("ppv"))

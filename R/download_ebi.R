@@ -227,6 +227,11 @@ download_ebi <- function(data = "phenotype",
       }
     }
   }
+  
+  if (nrow(ebi_dat)==0) {
+    message("No data found that passed filters. Check your taxa and drug names.")
+    return(ebi_dat)
+  }
 
   if (remove_dup & data == "genotype") {
     message("...Checking for duplicate rows")

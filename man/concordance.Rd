@@ -16,7 +16,8 @@ concordance(
   prediction_rule = "any",
   min_count = NULL,
   logreg_results = NULL,
-  pval_threshold = NULL
+  pval_threshold = NULL,
+  N_boot = 100
 )
 }
 \arguments{
@@ -69,6 +70,10 @@ a positive integer predicts positive if at least that many markers are present (
 
 \item{pval_threshold}{A numeric p-value threshold. Exclude markers with
 logistic regression p-value >= this value. Requires \code{logreg_results}.}
+
+\item{N_boot}{Integer specifying the number of bootstraps to run to generate
+95\% confidence intervals for each concordance metric. Default \code{100}. Set to
+\code{NULL} to avoid bootstrapping (much faster but no 95\% CIs produced).}
 }
 \value{
 An S3 object of class \code{"amr_concordance"}, a list containing:
@@ -130,6 +135,10 @@ truly resistant isolates not predicted as such from genotype.
 \item \strong{ME} (Major Error): FP / (TN + FP) = 1 - specificity. Proportion of
 truly susceptible isolates incorrectly predicted resistant from genotype.
 }
+
+95\% confidence intervals are calculated for each metric using bootstrapping,
+the number of bootstrapped samples is set using \code{N_boot} (default value \code{100}
+or set to \code{NULL} to turn off bootstrapping and report without 95\% CIs).
 }
 \examples{
 \dontrun{

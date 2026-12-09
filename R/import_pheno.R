@@ -534,7 +534,8 @@ import_ncbi_pheno <- function(input, sample_col = "BioSample", source = NULL, sp
     if ("Measurement sign" %in% colnames(ast)) {
       ast <- ast %>%
         mutate(mic = paste0(`Measurement sign`, `MIC (mg/L)`)) %>%
-        mutate(mic = gsub("==", "", mic))
+        mutate(mic = gsub("==", "", mic)) %>%
+        mutate(mic = gsub("<NA", "NA", mic))
     } else {
       ast <- ast %>% mutate(mic = `MIC (mg/L)`)
       warning("Expected column 'Measurement sign' not found in input, be careful interpreting MIC")

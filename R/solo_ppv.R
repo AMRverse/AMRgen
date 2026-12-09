@@ -168,7 +168,7 @@ solo_ppv <- function(geno_table, pheno_table,
   } else {
     solo_binary_norange <- NULL
   }
-  
+
   if (sum(!is.na(solo_binary$pheno)) > 0) {
     if ("R" %in% excludeRanges & "mic" %in% colnames(solo_binary)) {
       solo_binary_R <- solo_binary_norange
@@ -194,7 +194,7 @@ solo_ppv <- function(geno_table, pheno_table,
       ci.upper = double(), category = character()
     )
   }
-  
+
   if (order_ppv) {
     solo_stats_R <- solo_stats_R %>% arrange(p)
     if (reverse_order) {
@@ -226,7 +226,7 @@ solo_ppv <- function(geno_table, pheno_table,
       ci.upper = double(), category = character()
     )
   }
-  
+
   if (sum(!is.na(solo_binary$ecoff)) > 0) {
     if ("NWT" %in% excludeRanges & "mic" %in% colnames(solo_binary)) {
       solo_binary_NWT <- solo_binary_norange

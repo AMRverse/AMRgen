@@ -50,12 +50,13 @@ order levels.
 
 ``` r
 getBreakpoints("Escherichia coli", "EUCAST 2024", "Ciprofloxacin")
-#> # A tibble: 3 × 14
+#> # A tibble: 4 × 15
 #>   guideline   type  host  method site  mo               rank_index ab   ref_tbl 
 #>   <chr>       <chr> <chr> <chr>  <chr> <mo>                  <dbl> <ab> <chr>   
 #> 1 EUCAST 2024 human human DISK   Non-… B_[ORD]_ENTRBCTR          5 CIP  Enterob…
 #> 2 EUCAST 2024 human human MIC    Non-… B_[ORD]_ENTRBCTR          5 CIP  Enterob…
 #> 3 EUCAST 2024 human human MIC    Meni… B_[ORD]_ENTRBCTR          5 CIP  Enterob…
-#> # ℹ 5 more variables: disk_dose <chr>, breakpoint_S <dbl>, breakpoint_R <dbl>,
-#> #   uti <lgl>, is_SDD <lgl>
+#> 4 EUCAST 2024 human human MIC    Topi… B_[ORD]_ENTRBCTR          5 CIP  Topical…
+#> # ℹ 6 more variables: disk_dose <chr>, breakpoint_S <dbl>, breakpoint_R <dbl>,
+#> #   uti <lgl>, is_SDD <lgl>, note <chr>
 ```

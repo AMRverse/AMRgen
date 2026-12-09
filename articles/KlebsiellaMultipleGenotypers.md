@@ -51,8 +51,8 @@ library(stringr)
 ## Phenotype Data
 
 The [`download_ebi()`](https://amrgen.org/reference/download_ebi.md)
-function lets you load phenotype data and interpret susceptible,
-intermediate, and resistant phenotypes using EUCAST breakpoints and
+function lets you load phenotype data and interpret S, I, and R
+phenotypes using EUCAST breakpoints, or classify as WT or NWT using
 ECOFF. A copy of the data objected produced below is available in the
 AMRgen package as `kp_mero_euscape`.
 

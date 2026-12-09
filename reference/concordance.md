@@ -31,7 +31,8 @@ concordance(
   prediction_rule = "any",
   min_count = NULL,
   logreg_results = NULL,
-  pval_threshold = NULL
+  pval_threshold = NULL,
+  N_boot = 100
 )
 ```
 
@@ -124,6 +125,13 @@ concordance(
   A numeric p-value threshold. Exclude markers with logistic regression
   p-value \>= this value. Requires `logreg_results`.
 
+- N_boot:
+
+  Integer specifying the number of bootstraps to run to generate 95%
+  confidence intervals for each concordance metric. Default `100`. Set
+  to `NULL` to avoid bootstrapping (much faster but no 95% CIs
+  produced).
+
 ## Value
 
 An S3 object of class `"amr_concordance"`, a list containing:
@@ -182,6 +190,11 @@ rates are computed internally:
 - **ME** (Major Error): FP / (TN + FP) = 1 - specificity. Proportion of
   truly susceptible isolates incorrectly predicted resistant from
   genotype.
+
+95% confidence intervals are calculated for each metric using
+bootstrapping, the number of bootstrapped samples is set using `N_boot`
+(default value `100` or set to `NULL` to turn off bootstrapping and
+report without 95% CIs).
 
 ## See also
 

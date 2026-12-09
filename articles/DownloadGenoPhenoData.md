@@ -135,10 +135,10 @@ head(staph_pheno_ncbi2)
 #>   <chr> <ab> <mic> <dsk> <sir>          <sir>        <sir>      <sir> <chr>    
 #> 1 SAMN… DOX    <=1    NA   S              S            S          NI  CLSI     
 #> 2 SAMN… DOX    <=1    NA   S              S            S          NI  CLSI     
-#> 3 SAMN… AMK    <=2    NA   S              S            NA         WT  CLSI     
-#> 4 SAMN… AMK     NA    21   S              S            NA         WT  CLSI     
-#> 5 SAMN… AMK     NA    23   S              S            NA         WT  CLSI     
-#> 6 SAMN… AMK     NA    22   S              S            NA         WT  CLSI     
+#> 3 SAMN… AMK    <=2    NA   S              NA           NA         WT  CLSI     
+#> 4 SAMN… AMK     NA    21   S              NA           NA         WT  CLSI     
+#> 5 SAMN… AMK     NA    23   S              NA           NA         WT  CLSI     
+#> 6 SAMN… AMK     NA    22   S              NA           NA         WT  CLSI     
 #> # ℹ 16 more variables: method <chr>, platform <chr>, source <chr>,
 #> #   spp_pheno <mo>, `Resistance phenotype` <chr>, `Measurement sign` <chr>,
 #> #   Measurement <chr>, `Measurement units` <chr>, Vendor <chr>,
@@ -205,11 +205,6 @@ staph_pheno_ncbi_cloud_raw <- query_ncbi_bq_pheno(
 # Import and reinterpret using CLSI breakpoints
 # NOTE: you may need to add 'project_id="xxx"' to the command if you have not set up application default credentials
 staph_pheno_ncbi_cloud <- import_ncbi_pheno(staph_pheno_ncbi_cloud_raw, interpret_clsi = TRUE)
-#> Warning: There was 1 warning in `mutate()`.
-#> ℹ In argument: `pheno_provided = as.sir(`Resistance phenotype`)`.
-#> Caused by warning:
-#> ! in `as.sir()`: 8 results in column pheno_provided truncated (6%) that were
-#> invalid antimicrobial interpretations: "intermediate"
 #> Manually setting `pheno_provided` to "I" where `Resistance phenotype` was "intermediate"
 ```
 
@@ -321,7 +316,7 @@ staph_ami_mic_plot <- assay_by_var(
   species = "Staphylococcus aureus",
   guideline = "EUCAST 2024"
 )
-#>   MIC breakpoints determined using AMR package: S <= 16 and R > 16
+#> Error in executing command: Could not determine MIC breakpoints using AMR package, please provide your own breakpoints
 
 staph_ami_mic_plot
 ```

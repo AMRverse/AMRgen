@@ -52,7 +52,7 @@ susceptibility testing result. Each record contains antibiotic metadata,
 AST standards, measurement values, and resistance phenotype information.
 
 JSON formatting is performed using
-[`jsonlite::toJSON()`](https://jeroen.r-universe.dev/jsonlite/reference/fromJSON.html)
+[`jsonlite::toJSON()`](https://rdrr.io/pkg/jsonlite/man/fromJSON.html)
 with `pretty = TRUE` and `auto_unbox = TRUE` .
 
 ## Examples

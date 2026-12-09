@@ -337,16 +337,16 @@ concordance_cip
 #>          1 338 891
 #>          0   9 837
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9741
-#>   Specificity : 0.4844
-#>   PPV         : 0.2750
-#>   NPV         : 0.9894
-#>   Accuracy    : 0.5663
-#>   Kappa       : 0.2274
-#>   F-measure   : 0.4289
-#>   VME         : 0.0259
-#>   ME          : 0.5156
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9741 (0.9554-0.9877)
+#>   Specificity : 0.4844 (0.4630-0.5070)
+#>   PPV         : 0.2750 (0.2496-0.2989)
+#>   NPV         : 0.9894 (0.9822-0.9947)
+#>   Accuracy    : 0.5663 (0.5465-0.5856)
+#>   Kappa       : 0.2274 (0.2056-0.2501)
+#>   F-measure   : 0.4289 (0.3974-0.4575)
+#>   VME         : 0.0259 (0.0123-0.0446)
+#>   ME          : 0.5156 (0.4930-0.5370)
 #> 
 #> --- Outcome: NWT ---
 #> Samples: 2075 | Markers: 31
@@ -358,16 +358,16 @@ concordance_cip
 #>          1 347 882
 #>          0   9 837
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9747
-#>   Specificity : 0.4869
-#>   PPV         : 0.2823
-#>   NPV         : 0.9894
-#>   Accuracy    : 0.5706
-#>   Kappa       : 0.2341
-#>   F-measure   : 0.4379
-#>   VME         : 0.0253
-#>   ME          : 0.5131
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9747 (0.9569-0.9880)
+#>   Specificity : 0.4869 (0.4650-0.5090)
+#>   PPV         : 0.2823 (0.2553-0.3087)
+#>   NPV         : 0.9894 (0.9822-0.9947)
+#>   Accuracy    : 0.5706 (0.5515-0.5894)
+#>   Kappa       : 0.2341 (0.2120-0.2577)
+#>   F-measure   : 0.4379 (0.4047-0.4688)
+#>   VME         : 0.0253 (0.0120-0.0431)
+#>   ME          : 0.5131 (0.4910-0.5350)
 ```
 
 The output shows that 31 markers were identified linked to Ciprofloxacin
@@ -569,16 +569,16 @@ concordance_cip_markers
 #>          1  334  160
 #>          0   13 1568
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9625
-#>   Specificity : 0.9074
-#>   PPV         : 0.6761
-#>   NPV         : 0.9918
-#>   Accuracy    : 0.9166
-#>   Kappa       : 0.7440
-#>   F-measure   : 0.7943
-#>   VME         : 0.0375
-#>   ME          : 0.0926
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9625 (0.9398-0.9794)
+#>   Specificity : 0.9074 (0.8956-0.9218)
+#>   PPV         : 0.6761 (0.6390-0.7167)
+#>   NPV         : 0.9918 (0.9867-0.9953)
+#>   Accuracy    : 0.9166 (0.9055-0.9280)
+#>   Kappa       : 0.7440 (0.7098-0.7761)
+#>   F-measure   : 0.7943 (0.7638-0.8210)
+#>   VME         : 0.0375 (0.0206-0.0602)
+#>   ME          : 0.0926 (0.0782-0.1044)
 
 # Filter the  genotypic prediction by the presence of a minimum number of markers
 concordance_cip_min <- concordance(eco_cip_matrix,
@@ -599,16 +599,16 @@ concordance_cip_min
 #>          1  333  149
 #>          0   14 1579
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9597
-#>   Specificity : 0.9138
-#>   PPV         : 0.6909
-#>   NPV         : 0.9912
-#>   Accuracy    : 0.9214
-#>   Kappa       : 0.7559
-#>   F-measure   : 0.8034
-#>   VME         : 0.0403
-#>   ME          : 0.0862
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9597 (0.9378-0.9771)
+#>   Specificity : 0.9138 (0.9013-0.9253)
+#>   PPV         : 0.6909 (0.6539-0.7238)
+#>   NPV         : 0.9912 (0.9863-0.9950)
+#>   Accuracy    : 0.9214 (0.9096-0.9311)
+#>   Kappa       : 0.7559 (0.7200-0.7822)
+#>   F-measure   : 0.8034 (0.7748-0.8244)
+#>   VME         : 0.0403 (0.0229-0.0622)
+#>   ME          : 0.0862 (0.0747-0.0987)
 ```
 
 The specificity, PPV, and ME values have substantially improved for both
@@ -647,16 +647,16 @@ concordance_cip_ppv
 #>          1  329    3
 #>          0   18 1725
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9481
-#>   Specificity : 0.9983
-#>   PPV         : 0.9910
-#>   NPV         : 0.9897
-#>   Accuracy    : 0.9899
-#>   Kappa       : 0.9630
-#>   F-measure   : 0.9691
-#>   VME         : 0.0519
-#>   ME          : 0.0017
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9481 (0.9217-0.9684)
+#>   Specificity : 0.9983 (0.9968-0.9997)
+#>   PPV         : 0.9910 (0.9823-0.9987)
+#>   NPV         : 0.9897 (0.9839-0.9934)
+#>   Accuracy    : 0.9899 (0.9851-0.9937)
+#>   Kappa       : 0.9630 (0.9451-0.9778)
+#>   F-measure   : 0.9691 (0.9538-0.9816)
+#>   VME         : 0.0519 (0.0316-0.0783)
+#>   ME          : 0.0017 (3e-04-0.0032)
 ```
 
 Applying this logic improves the PPV (from 0.691 to 0.991), specificity
@@ -720,16 +720,16 @@ concordance_cip_log
 #>          1  329    8
 #>          0   18 1720
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9481
-#>   Specificity : 0.9954
-#>   PPV         : 0.9763
-#>   NPV         : 0.9896
-#>   Accuracy    : 0.9875
-#>   Kappa       : 0.9545
-#>   F-measure   : 0.9620
-#>   VME         : 0.0519
-#>   ME          : 0.0046
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9481 (0.9243-0.9692)
+#>   Specificity : 0.9954 (0.9925-0.9983)
+#>   PPV         : 0.9763 (0.9617-0.9911)
+#>   NPV         : 0.9896 (0.9848-0.9937)
+#>   Accuracy    : 0.9875 (0.9826-0.9918)
+#>   Kappa       : 0.9545 (0.9370-0.9711)
+#>   F-measure   : 0.9620 (0.9474-0.9760)
+#>   VME         : 0.0519 (0.0308-0.0757)
+#>   ME          : 0.0046 (0.0017-0.0075)
 ```
 
 The plot showing the logistic regression coefficient and 95% confidence
@@ -759,18 +759,20 @@ concordance statistics to those based on combinations with PPV\>=0.5.
 
 concordance_cip_log$metrics %>%
   left_join(concordance_cip_ppv$metrics, by = c("outcome", "metric"), suffix = c(".logistic", ".ppv"))
-#> # A tibble: 9 × 4
-#>   outcome metric   estimate.logistic estimate.ppv
-#>   <chr>   <chr>                <dbl>        <dbl>
-#> 1 R       sens               0.948        0.948  
-#> 2 R       spec               0.995        0.998  
-#> 3 R       ppv                0.976        0.991  
-#> 4 R       npv                0.990        0.990  
-#> 5 R       accuracy           0.987        0.990  
-#> 6 R       kap                0.954        0.963  
-#> 7 R       f_meas             0.962        0.969  
-#> 8 R       VME                0.0519       0.0519 
-#> 9 R       ME                 0.00463      0.00174
+#> # A tibble: 9 × 8
+#>   outcome metric   estimate.logistic lower_ci.logistic upper_ci.logistic
+#>   <chr>   <chr>                <dbl>             <dbl>             <dbl>
+#> 1 R       sens               0.948             0.924             0.969  
+#> 2 R       spec               0.995             0.992             0.998  
+#> 3 R       ppv                0.976             0.962             0.991  
+#> 4 R       npv                0.990             0.985             0.994  
+#> 5 R       accuracy           0.987             0.983             0.992  
+#> 6 R       kap                0.954             0.937             0.971  
+#> 7 R       f_meas             0.962             0.947             0.976  
+#> 8 R       VME                0.0519            0.0308            0.0757 
+#> 9 R       ME                 0.00463           0.00174           0.00750
+#> # ℹ 3 more variables: estimate.ppv <dbl>, lower_ci.ppv <dbl>,
+#> #   upper_ci.ppv <dbl>
 ```
 
 We can check the predictions from both methods, vs the observed

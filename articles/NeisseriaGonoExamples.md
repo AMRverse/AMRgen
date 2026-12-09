@@ -265,7 +265,7 @@ assay_by_var(
   colour_by = "pheno_eucast",
   species = "Neisseria gonorrhoeae"
 )
-#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.06
+#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.064
 ```
 
 ![](NeisseriaGonoExamples_files/figure-html/pheno_cip-1.png)
@@ -281,7 +281,7 @@ assay_by_var(
   colour_by = "pheno_eucast",
   species = "Neisseria gonorrhoeae"
 )
-#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.06
+#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.064
 ```
 
 ![](NeisseriaGonoExamples_files/figure-html/pheno_cip-2.png)
@@ -551,16 +551,16 @@ azm_concordance
 #>          1   68    2
 #>          0  318 4667
 #> 
-#> Metrics:
-#>   Sensitivity : 0.1762
-#>   Specificity : 0.9996
-#>   PPV         : 0.9714
-#>   NPV         : 0.9362
-#>   Accuracy    : 0.9367
-#>   Kappa       : 0.2814
-#>   F-measure   : 0.2982
-#>   VME         : 0.8238
-#>   ME          : 4e-04
+#> Metrics (95% CI):
+#>   Sensitivity : 0.1762 (0.1438-0.2062)
+#>   Specificity : 0.9996 (0.9989-1.0000)
+#>   PPV         : 0.9714 (0.9309-1.0000)
+#>   NPV         : 0.9362 (0.9282-0.9436)
+#>   Accuracy    : 0.9367 (0.9289-0.9441)
+#>   Kappa       : 0.2814 (0.2359-0.3246)
+#>   F-measure   : 0.2982 (0.2506-0.3412)
+#>   VME         : 0.8238 (0.7938-0.8562)
+#>   ME          : 4e-04 (0.0000-0.0011)
 ```
 
 The current marker set yields only 17.62% sensitivity (i.e. only 17.62%
@@ -642,8 +642,8 @@ cip_upset <- amr_upset(
 )
 #> Removing 336 rows with no phenotype call
 #> Ordering markers by frequency
-#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.06
-#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.06
+#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.064
+#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.064
 #> Scale for y is already present.
 #> Adding another scale for y, which will replace the existing scale.
 #> Scale for y is already present.
@@ -706,7 +706,7 @@ cip_logist <- amr_logistic(
   single_plot = TRUE
 )
 #> ...Fitting logistic regression model to R using logistf
-#>    Filtered data contains 5025 samples (2605 => 1, 2420 => 0) and 13 variables.
+#>    Filtered data contains 5025 samples (2603 => 1, 2422 => 0) and 13 variables.
 #> ...Fitting logistic regression model to NWT using logistf
 #>    Filtered data contains 5025 samples (2907 => 1, 2118 => 0) and 13 variables.
 #> Generating plots
@@ -737,19 +737,19 @@ cip_concordance
 #> Confusion Matrix:
 #>           Truth
 #> Prediction    1    0
-#>          1 2601   78
-#>          0    4 2342
+#>          1 2598   79
+#>          0    5 2343
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9985
-#>   Specificity : 0.9678
-#>   PPV         : 0.9709
-#>   NPV         : 0.9983
-#>   Accuracy    : 0.9837
-#>   Kappa       : 0.9673
-#>   F-measure   : 0.9845
-#>   VME         : 0.0015
-#>   ME          : 0.0322
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9981 (0.9961-0.9994)
+#>   Specificity : 0.9674 (0.9611-0.9742)
+#>   PPV         : 0.9705 (0.9652-0.9769)
+#>   NPV         : 0.9979 (0.9957-0.9994)
+#>   Accuracy    : 0.9833 (0.9799-0.9865)
+#>   Kappa       : 0.9665 (0.9597-0.9729)
+#>   F-measure   : 0.9841 (0.9809-0.9874)
+#>   VME         : 0.0019 (6e-04-0.0039)
+#>   ME          : 0.0326 (0.0258-0.0389)
 #> 
 #> --- Outcome: NWT ---
 #> Samples: 5025 | Markers: 15
@@ -761,16 +761,16 @@ cip_concordance
 #>          1 2678    5
 #>          0  229 2113
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9212
-#>   Specificity : 0.9976
-#>   PPV         : 0.9981
-#>   NPV         : 0.9022
-#>   Accuracy    : 0.9534
-#>   Kappa       : 0.9059
-#>   F-measure   : 0.9581
-#>   VME         : 0.0788
-#>   ME          : 0.0024
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9212 (0.9079-0.9297)
+#>   Specificity : 0.9976 (0.9958-0.9995)
+#>   PPV         : 0.9981 (0.9966-0.9996)
+#>   NPV         : 0.9022 (0.8852-0.9111)
+#>   Accuracy    : 0.9534 (0.9456-0.9584)
+#>   Kappa       : 0.9059 (0.8899-0.9158)
+#>   F-measure   : 0.9581 (0.9510-0.9629)
+#>   VME         : 0.0788 (0.0703-0.0921)
+#>   ME          : 0.0024 (5e-04-0.0042)
 ```
 
 - Using `R` as outcome, we get a 99.85% sensitivity, 96.55% specificity
@@ -822,7 +822,7 @@ assay_by_var(
   colours = c("#3CAEA3", "#ED553B"),
   colour_legend_label = "R prediction"
 )
-#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.06
+#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.064
 
 assay_by_var(
   pheno_table = eurogasp_cip_pred,
@@ -833,7 +833,7 @@ assay_by_var(
   colours = c("#3CAEA3", "#ED553B"),
   colour_legend_label = "NWT prediction"
 )
-#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.06
+#>   MIC breakpoints determined using AMR package: S <= 0.032 and R > 0.064
 ```
 
 ![](NeisseriaGonoExamples_files/figure-html/cip_dist_pred-1.png)![](NeisseriaGonoExamples_files/figure-html/cip_dist_pred-2.png)
@@ -1428,16 +1428,16 @@ tet_concordance
 #>          1 309  64
 #>          0   5  31
 #> 
-#> Metrics:
-#>   Sensitivity : 0.9841
-#>   Specificity : 0.3263
-#>   PPV         : 0.8284
-#>   NPV         : 0.8611
-#>   Accuracy    : 0.8313
-#>   Kappa       : 0.3962
-#>   F-measure   : 0.8996
-#>   VME         : 0.0159
-#>   ME          : 0.6737
+#> Metrics (95% CI):
+#>   Sensitivity : 0.9841 (0.9691-0.9968)
+#>   Specificity : 0.3263 (0.2459-0.4162)
+#>   PPV         : 0.8284 (0.7991-0.8665)
+#>   NPV         : 0.8611 (0.7423-0.9718)
+#>   Accuracy    : 0.8313 (0.8006-0.8680)
+#>   Kappa       : 0.3962 (0.2985-0.4952)
+#>   F-measure   : 0.8996 (0.8793-0.9219)
+#>   VME         : 0.0159 (0.0032-0.0309)
+#>   ME          : 0.6737 (0.5838-0.7541)
 ```
 
 The current marker set achieves 98.72% sensitivity and 82.84% PPV, but

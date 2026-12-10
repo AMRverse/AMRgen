@@ -34,7 +34,8 @@ semicolon delimiters. Phenotype data is stored in separate columns for
 each antimicrobial agent that was tested (ciprofloxacin, levofloxacin,
 moxifloxacin).
 
-Data in this format can be read into R using `read_csv()` and then
+Data in this format can be read into R using
+[`read.csv()`](https://rdrr.io/r/utils/read.table.html) and then
 formatted for use with `AMRgen`. Here, the object `salm_raw` is already
 pre-loaded with the package so there is no need to read in the `.csv`
 file.
@@ -42,7 +43,7 @@ file.
 ``` r
 
 # Importing raw data from .csv file (not needed to run vignette)
-salm_raw <- read_csv("Salmonella_pheno_geno_data.csv")
+salm_raw <- read.csv("Salmonella_pheno_geno_data.csv")
 ```
 
 ``` r
@@ -186,7 +187,7 @@ package `ab` class), a S/I/R phenotype column (e.g. one or more of
 data is to be included, it needs to be in a column called `mic` and/or
 `disk`.
 
-To convert out dataset to this format, we begin by extracting the
+To convert our dataset to this format, we begin by extracting the
 columns with the unique isolate names (`Sample`) and those with the MIC
 results for the three antimicrobial agents that we tested
 (`Ciprofloxacin`, `Levofloxacin`, `Moxifloxacin`). We also keep the
@@ -287,7 +288,7 @@ was resistant to levofloxacin (using the EUCAST breakpoints).
 Now that we have formatted our data into a genotype table (`salm_geno`)
 and a phenotype table (`salm_ast`) that are compatible with `AMRgen`, we
 can use its downstream functions for plotting distributions, combining
-geno/pheno data, modeling binary drug phenotype, assessing positive
+geno/pheno data, modelling binary drug phenotype, assessing positive
 predictive values of genetic markers, and comparing how combinations of
 markers influence resistance phenotype. Other vignettes outline these
 workflows in more detail, so here we show only a basic workflow,
@@ -450,6 +451,7 @@ metadata so `cip_bin` should be used in those instead of
 
 salm_metadata <- salm_pheno %>%
   select(Sample, Source, Serovar) %>%
+  distinct() %>%
   rename(id = Sample)
 
 cip_bin_meta <- left_join(cip_bin, salm_metadata)
@@ -505,11 +507,11 @@ mic_by_marker_count
 
 ![](SalmonellaExamples_files/figure-html/assay_by_genotype_Source-1.png)
 
-We can also use the `boxplot=TRUE` option in
+Alternatively, we can use the `boxplot=TRUE` option in
 [`assay_by_var()`](https://amrgen.org/reference/assay_by_var.md) to see
-the MIC distribution as boxplots, stratified by number of markers. This
-also summarises the median and interquartile range of MIC values, per
-marker count so we can quantify as well as visualise the impact of
+the MIC distributions as boxplots stratified by the number of markers.
+This also summarises the median and interquartile range of MIC values
+per marker count so we can quantify as well as visualise the impact of
 number of mutations on MIC.
 
 ``` r
@@ -529,18 +531,15 @@ mic_boxplot_by_marker_count$stats
 #> # A tibble: 4 × 6
 #>   marker_count     n median geom_mean   q25    q75
 #>          <dbl> <int>  <dbl>     <dbl> <dbl>  <dbl>
-#> 1            1   180  0.125    0.0884 0.041  0.205
-#> 2            2   108  0.22     0.266  0.117  0.38 
-#> 3            3    39  3        2.22   0.5    6    
-#> 4            4    18  4.19     1.05   0.25  12
+#> 1            1    60  0.125    0.0884 0.041  0.205
+#> 2            2    36  0.22     0.266  0.117  0.38 
+#> 3            3    13  3        2.22   0.5    6    
+#> 4            4     6  4.19     1.05   0.282 11
 ```
 
-We can also use the `boxplot=TRUE` option in
-[`assay_by_var()`](https://amrgen.org/reference/assay_by_var.md) to see
-the MIC distribution as boxplots, stratified by number of markers. This
-also summarises the median and interquartile range of MIC values, per
-marker count so we can quantify as well as visualise the impact of
-number of mutations on MIC.
+We can incorporate an additional variable into the boxplot figures and
+summary statistics by using `facet_by` within
+[`assay_by_var()`](https://amrgen.org/reference/assay_by_var.md).
 
 ``` r
 
@@ -551,6 +550,23 @@ mic_boxplot_by_marker_count_source$plot
 ```
 
 ![](SalmonellaExamples_files/figure-html/assay_by_markercount_boxplot_source-1.png)
+
+``` r
+
+
+mic_boxplot_by_marker_count_source$stats
+#> # A tibble: 8 × 7
+#>   marker_count Source     n median geom_mean   q25    q75
+#>          <dbl> <chr>  <int>  <dbl>     <dbl> <dbl>  <dbl>
+#> 1            1 Animal    12  0.22     0.140  0.125  0.25 
+#> 2            1 Human     41  0.125    0.0885 0.064  0.19 
+#> 3            1 other      7  0.016    0.0400 0.012  0.158
+#> 4            2 Animal     6  0.25     0.218  0.205  0.25 
+#> 5            2 Human     28  0.19     0.261  0.094  0.473
+#> 6            2 other      2  1.10     0.616  0.643  1.55 
+#> 7            3 Human     13  3        2.22   0.5    6    
+#> 8            4 Human      6  4.19     1.05   0.282 11
+```
 
 #### Plot ciprofloxacin phenotype by combinations of markers
 

@@ -36,10 +36,10 @@ import_ebi_pheno(
 A data frame with the processed AST data, including additional columns:
 \itemize{
 \item \code{id}: The biological sample identifier (renamed from \code{phenotype-BioSample_ID} or specified column).
-\item \code{spp_pheno}: The species phenotype, formatted using the \code{\link[AMR:as.mo]{AMR::as.mo()}} function.
-\item \code{drug}: The antibiotic used in the test, formatted using the \code{\link[AMR:as.ab]{AMR::as.ab()}} function.
-\item \code{mic}: The minimum inhibitory concentration (MIC) value, formatted using the \code{\link[AMR:as.mic]{AMR::as.mic()}} function.
-\item \code{disk}: The disk diffusion measurement (in mm), formatted using the \code{\link[AMR:as.disk]{AMR::as.disk()}} function.
+\item \code{spp_pheno}: The species phenotype, formatted using the \code{\link[AMR:as.mo]{as.mo()}} function.
+\item \code{drug}: The antibiotic used in the test, formatted using the \code{\link[AMR:as.ab]{as.ab()}} function.
+\item \code{mic}: The minimum inhibitory concentration (MIC) value, formatted using the \code{\link[AMR:as.mic]{as.mic()}} function.
+\item \code{disk}: The disk diffusion measurement (in mm), formatted using the \code{\link[AMR:as.disk]{as.disk()}} function.
 \item \code{method}: The AST method (e.g., \code{"broth dilution"}, \code{"disk diffusion"}, \code{"Etest"}, \code{"agar dilution"}). Expected values are based on the NCBI/EBI antibiogram specification.
 \item \code{platform}: The AST platform/instrument (e.g., \code{"Vitek"}, \code{"Phoenix"}, \code{"Sensititre"}).
 \item \code{guideline}: The AST standard recorded in the input file as being used for the AST assay.

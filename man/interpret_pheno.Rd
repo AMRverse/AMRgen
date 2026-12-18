@@ -32,8 +32,8 @@ A copy of the input table, with additional columns:
 \item \code{pheno_eucast}: The phenotype newly interpreted against EUCAST human breakpoint standards (as S/I/R), based on the MIC or disk diffusion data.
 \item \code{pheno_clsi}: The phenotype newly interpreted against CLSI human breakpoint standards (as S/I/R), based on the MIC or disk diffusion data.
 \item \code{ecoff}: The phenotype newly interpreted against the ECOFF (as WT/NWT), based on the MIC or disk diffusion data.
-\item \code{spp_pheno}: The species phenotype, formatted using the \code{\link[AMR:as.mo]{AMR::as.mo()}} function (either taken from field \code{spp_pheno} in the input table, or the single value specified by \code{species} parameter).
-\item \code{drug}: The antibiotic used in the test, formatted using the \code{\link[AMR:as.ab]{AMR::as.ab()}} function (either taken from field \code{drug} in the input table, or the single value specified by \code{ab} parameter).
+\item \code{spp_pheno}: The species phenotype, formatted using the \code{\link[AMR:as.mo]{as.mo()}} function (either taken from field \code{spp_pheno} in the input table, or the single value specified by \code{species} parameter).
+\item \code{drug}: The antibiotic used in the test, formatted using the \code{\link[AMR:as.ab]{as.ab()}} function (either taken from field \code{drug} in the input table, or the single value specified by \code{ab} parameter).
 }
 }
 \description{

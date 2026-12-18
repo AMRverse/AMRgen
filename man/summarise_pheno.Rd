@@ -21,7 +21,7 @@ summarise_pheno(
 
 \item{sample_col}{Character. Name of the column containing sample identifiers. Default is \code{"id"}.}
 
-\item{drug_col}{Character. Name of the column containing drug agent identifiers. Default is \code{"drug"}. If this is of class 'ab' the entries will be annotated with their full antibiotic names, converted using \link[AMR:as.ab]{AMR::as.ab}. If this is desired behaviour but the class is not 'ab', set \code{force_ab=TRUE}.}
+\item{drug_col}{Character. Name of the column containing drug agent identifiers. Default is \code{"drug"}. If this is of class 'ab' the entries will be annotated with their full antibiotic names, converted using \link[AMR:as.ab]{as.ab}. If this is desired behaviour but the class is not 'ab', set \code{force_ab=TRUE}.}
 
 \item{mic_col}{Character. Name of the column containing MIC measurements Default is \code{"mic"}.}
 
@@ -33,7 +33,7 @@ summarise_pheno(
 
 \item{method_cols}{Vector. Vector giving names of columns containing method or source information by which to summarise MIC/disk data. Default is \code{c("method", "platform", "guideline", "source")}.}
 
-\item{force_ab}{Logical. If \code{TRUE}, attempts to convert entries in \code{drug_col} to antibiotic names using \link[AMR:as.ab]{AMR::as.ab} even if this column is not of class \code{"ab"} Default is \code{FALSE}.}
+\item{force_ab}{Logical. If \code{TRUE}, attempts to convert entries in \code{drug_col} to antibiotic names using \link[AMR:as.ab]{as.ab} even if this column is not of class \code{"ab"} Default is \code{FALSE}.}
 }
 \value{
 A named list with the following elements:

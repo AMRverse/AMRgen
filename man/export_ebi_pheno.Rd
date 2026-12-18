@@ -67,7 +67,7 @@ combination agents (EBI convention, e.g.
 \code{"Amoxicillin/clavulanic acid"}).
 
 Species names are derived from the \code{spp_pheno} column via
-\code{\link[AMR:mo_property]{AMR::mo_name()}}.
+\code{\link[AMR:mo_name]{AMR::mo_name()}}.
 }
 \examples{
 # Return formatted data frame without writing files

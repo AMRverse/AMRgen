@@ -65,163 +65,199 @@ export(solo_ppv)
 export(summarise_geno)
 export(summarise_geno_pheno)
 export(summarise_pheno)
-importFrom(AMR,ab_atc)
-importFrom(AMR,ab_group)
-importFrom(AMR,ab_name)
-importFrom(AMR,as.ab)
-importFrom(AMR,as.disk)
-importFrom(AMR,as.mic)
-importFrom(AMR,as.mo)
-importFrom(AMR,as.sir)
-importFrom(AMR,is.ab)
-importFrom(AMR,is.disk)
-importFrom(AMR,is.mic)
-importFrom(AMR,mo_name)
-importFrom(AMR,scale_color_sir)
-importFrom(AMR,scale_fill_sir)
-importFrom(AMR,scale_y_mic)
-importFrom(RCurl,getBinaryURL)
-importFrom(RCurl,getURL)
+importFrom(AMR,
+  ab_atc,
+  ab_group,
+  ab_name,
+  as.ab,
+  as.disk,
+  as.mic,
+  as.mo,
+  as.sir,
+  is.ab,
+  is.disk,
+  is.mic,
+  mo_name,
+  scale_color_sir,
+  scale_fill_sir,
+  scale_y_mic
+)
+importFrom(RCurl,
+  getBinaryURL,
+  getURL
+)
 importFrom(XML,xmlToList)
 importFrom(arrow,read_parquet)
-importFrom(bigrquery,bq_project_query)
-importFrom(bigrquery,bq_table_download)
+importFrom(bigrquery,
+  bq_project_query,
+  bq_table_download
+)
 importFrom(cli,ansi_has_hyperlink_support)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,across)
-importFrom(dplyr,all_of)
-importFrom(dplyr,anti_join)
-importFrom(dplyr,any_of)
-importFrom(dplyr,arrange)
-importFrom(dplyr,as_tibble)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,case_when)
-importFrom(dplyr,coalesce)
-importFrom(dplyr,count)
-importFrom(dplyr,desc)
-importFrom(dplyr,distinct)
-importFrom(dplyr,everything)
-importFrom(dplyr,filter)
-importFrom(dplyr,first)
-importFrom(dplyr,full_join)
-importFrom(dplyr,group_by)
-importFrom(dplyr,if_else)
-importFrom(dplyr,intersect)
-importFrom(dplyr,join_by)
-importFrom(dplyr,left_join)
-importFrom(dplyr,matches)
-importFrom(dplyr,mutate)
-importFrom(dplyr,n)
-importFrom(dplyr,n_distinct)
-importFrom(dplyr,pull)
-importFrom(dplyr,relocate)
-importFrom(dplyr,rename)
-importFrom(dplyr,rename_with)
-importFrom(dplyr,right_join)
-importFrom(dplyr,row_number)
-importFrom(dplyr,rowwise)
-importFrom(dplyr,select)
-importFrom(dplyr,slice_head)
-importFrom(dplyr,starts_with)
-importFrom(dplyr,summarise)
-importFrom(dplyr,ungroup)
-importFrom(dplyr,where)
-importFrom(forcats,fct_relevel)
-importFrom(forcats,fct_rev)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,after_stat)
-importFrom(ggplot2,autoplot)
-importFrom(ggplot2,coord_cartesian)
-importFrom(ggplot2,coord_flip)
-importFrom(ggplot2,element_blank)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,facet_wrap)
-importFrom(ggplot2,geom_bar)
-importFrom(ggplot2,geom_boxplot)
-importFrom(ggplot2,geom_col)
-importFrom(ggplot2,geom_hline)
-importFrom(ggplot2,geom_jitter)
-importFrom(ggplot2,geom_linerange)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,geom_segment)
-importFrom(ggplot2,geom_text)
-importFrom(ggplot2,geom_tile)
-importFrom(ggplot2,geom_vline)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,ggtitle)
-importFrom(ggplot2,guides)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,margin)
-importFrom(ggplot2,position_dodge)
-importFrom(ggplot2,position_fill)
-importFrom(ggplot2,scale_color_manual)
-importFrom(ggplot2,scale_colour_manual)
-importFrom(ggplot2,scale_fill_gradient)
-importFrom(ggplot2,scale_fill_manual)
-importFrom(ggplot2,scale_size_continuous)
-importFrom(ggplot2,scale_x_continuous)
-importFrom(ggplot2,scale_x_discrete)
-importFrom(ggplot2,scale_y_discrete)
-importFrom(ggplot2,scale_y_reverse)
-importFrom(ggplot2,sym)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_bw)
-importFrom(ggplot2,theme_light)
-importFrom(ggplot2,theme_void)
-importFrom(ggplot2,xlim)
-importFrom(ggplot2,ylab)
-importFrom(ggplot2,ylim)
+importFrom(dplyr,
+  "%>%",
+  across,
+  all_of,
+  anti_join,
+  any_of,
+  arrange,
+  as_tibble,
+  bind_rows,
+  case_when,
+  coalesce,
+  count,
+  desc,
+  distinct,
+  everything,
+  filter,
+  first,
+  full_join,
+  group_by,
+  if_else,
+  intersect,
+  join_by,
+  left_join,
+  matches,
+  mutate,
+  n,
+  n_distinct,
+  pull,
+  relocate,
+  rename,
+  rename_with,
+  right_join,
+  row_number,
+  rowwise,
+  select,
+  slice_head,
+  starts_with,
+  summarise,
+  ungroup,
+  where
+)
+importFrom(forcats,
+  fct_relevel,
+  fct_rev
+)
+importFrom(ggplot2,
+  aes,
+  after_stat,
+  autoplot,
+  coord_cartesian,
+  coord_flip,
+  element_blank,
+  element_text,
+  facet_wrap,
+  geom_bar,
+  geom_boxplot,
+  geom_col,
+  geom_hline,
+  geom_jitter,
+  geom_linerange,
+  geom_point,
+  geom_segment,
+  geom_text,
+  geom_tile,
+  geom_vline,
+  ggplot,
+  ggtitle,
+  guides,
+  labs,
+  margin,
+  position_dodge,
+  position_fill,
+  scale_color_manual,
+  scale_colour_manual,
+  scale_fill_gradient,
+  scale_fill_manual,
+  scale_size_continuous,
+  scale_x_continuous,
+  scale_x_discrete,
+  scale_y_discrete,
+  scale_y_reverse,
+  sym,
+  theme,
+  theme_bw,
+  theme_light,
+  theme_void,
+  xlim,
+  ylab,
+  ylim
+)
 importFrom(jsonlite,write_json)
 importFrom(logistf,logistf)
 importFrom(methods,is)
-importFrom(patchwork,plot_annotation)
-importFrom(patchwork,plot_layout)
-importFrom(patchwork,plot_spacer)
-importFrom(patchwork,wrap_plots)
-importFrom(purrr,map)
-importFrom(purrr,map_chr)
-importFrom(purrr,modify_tree)
-importFrom(purrr,pluck)
-importFrom(readr,locale)
-importFrom(readr,read_delim)
-importFrom(readr,read_tsv)
-importFrom(readr,write_tsv)
-importFrom(rentrez,entrez_fetch)
-importFrom(rentrez,entrez_search)
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(rlang,is_string)
-importFrom(rlang,sym)
-importFrom(rsample,analysis)
-importFrom(rsample,bootstraps)
-importFrom(rvest,html_attr)
-importFrom(rvest,html_children)
-importFrom(rvest,html_element)
-importFrom(rvest,html_table)
-importFrom(rvest,html_text)
-importFrom(rvest,read_html)
-importFrom(stats,glm)
-importFrom(stats,median)
-importFrom(stats,predict)
-importFrom(stats,quantile)
-importFrom(stringr,str_match)
-importFrom(stringr,str_remove_all)
-importFrom(stringr,str_split)
-importFrom(stringr,str_trim)
-importFrom(tibble,add_column)
-importFrom(tibble,as_tibble)
-importFrom(tibble,tibble)
-importFrom(tidyr,matches)
-importFrom(tidyr,pivot_longer)
-importFrom(tidyr,pivot_wider)
-importFrom(tidyr,separate)
-importFrom(tidyr,separate_longer_delim)
-importFrom(tidyr,unite)
-importFrom(yardstick,accuracy)
-importFrom(yardstick,conf_mat)
-importFrom(yardstick,f_meas)
-importFrom(yardstick,kap)
-importFrom(yardstick,npv)
-importFrom(yardstick,ppv)
-importFrom(yardstick,sens)
-importFrom(yardstick,spec)
+importFrom(patchwork,
+  plot_annotation,
+  plot_layout,
+  plot_spacer,
+  wrap_plots
+)
+importFrom(purrr,
+  map,
+  map_chr,
+  modify_tree,
+  pluck
+)
+importFrom(readr,
+  locale,
+  read_delim,
+  read_tsv,
+  write_tsv
+)
+importFrom(rentrez,
+  entrez_fetch,
+  entrez_search
+)
+importFrom(rlang,
+  ":=",
+  .data,
+  is_string,
+  sym
+)
+importFrom(rsample,
+  analysis,
+  bootstraps
+)
+importFrom(rvest,
+  html_attr,
+  html_children,
+  html_element,
+  html_table,
+  html_text,
+  read_html
+)
+importFrom(stats,
+  glm,
+  median,
+  predict,
+  quantile
+)
+importFrom(stringr,
+  str_match,
+  str_remove_all,
+  str_split,
+  str_trim
+)
+importFrom(tibble,
+  add_column,
+  as_tibble,
+  tibble
+)
+importFrom(tidyr,
+  matches,
+  pivot_longer,
+  pivot_wider,
+  separate,
+  separate_longer_delim,
+  unite
+)
+importFrom(yardstick,
+  accuracy,
+  conf_mat,
+  f_meas,
+  kap,
+  npv,
+  ppv,
+  sens,
+  spec
+)

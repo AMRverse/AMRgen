@@ -26,7 +26,7 @@ get_binary_matrix(
 
 \item{pheno_table}{A data frame containing phenotype data, in long form with one row per sample, drug and assay result. Expected format is that output by \code{\link[=import_pheno]{import_pheno()}} and must include a column \code{drug} (indicating the drug, interpretable as AMR pkg class \code{ab}), in addition to a column for sample identifiers (specified via \code{pheno_sample_col}, otherwise it is assumed the first column contains identifiers), a column with the resistance interpretation (S/I/R, specified via \code{sir_col}), and optionally a column with the ECOFF interpretation (WT/NWT or S/R, specified via \code{ecoff_col}).}
 
-\item{pheno_drug}{A character string specifying the drug of interest to filter phenotype data. The value must match one of the entries in the \code{drug} column of \code{pheno_table} or be coercible to a match using \link[AMR:as.ab]{AMR::as.ab}.}
+\item{pheno_drug}{A character string specifying the drug of interest to filter phenotype data. The value must match one of the entries in the \code{drug} column of \code{pheno_table} or be coercible to a match using \link[AMR:as.ab]{as.ab}.}
 
 \item{geno_class}{(Optional) A character vector of drug classes to filter genotype markers. Markers in \code{geno_table} will be filtered based on whether their \code{drug_class} matches any value in this list. If not provided, the AMR pkg is used to check what class name/s are associated with \code{pheno_drug} and uses those (these are printed to screen so the user can see what is being filtered).}
 

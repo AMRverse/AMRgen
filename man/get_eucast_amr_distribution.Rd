@@ -24,9 +24,9 @@ compare_mic_with_eucast(mics, ab, mo = NULL)
 compare_disk_with_eucast(disks, ab, mo = NULL)
 }
 \arguments{
-\item{ab}{antimicrobial, can be anything understood by \code{\link[AMR:ab_property]{ab_name()}}}
+\item{ab}{antimicrobial, can be anything understood by \code{\link[AMR:ab_name]{ab_name()}}}
 
-\item{mo}{microorganism, can be anything understood by \code{\link[AMR:mo_property]{mo_name()}} (can be left blank)}
+\item{mo}{microorganism, can be anything understood by \code{\link[AMR:mo_name]{mo_name()}} (can be left blank)}
 
 \item{method}{either \code{"MIC"} or \code{"disk"}/\code{"diff"}}
 

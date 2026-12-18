@@ -22,7 +22,7 @@ summarise_geno(
 
 \item{marker_col}{Character. Name of the column containing marker identifiers. Default is \code{"marker"}.}
 
-\item{drug_col}{Character. Name of the column containing drug agent identifiers. Default is \code{"drug"}. If this is of class 'ab' the entries will be annotated with their full antibiotic names, converted using \link[AMR:as.ab]{AMR::as.ab}. If this is desired behaviour but the class is not 'ab', set \code{force_ab=TRUE}.}
+\item{drug_col}{Character. Name of the column containing drug agent identifiers. Default is \code{"drug"}. If this is of class 'ab' the entries will be annotated with their full antibiotic names, converted using \link[AMR:as.ab]{as.ab}. If this is desired behaviour but the class is not 'ab', set \code{force_ab=TRUE}.}
 
 \item{class_col}{Character. Name of the column containing drug class identifiers. Default is \code{"drug_class"}.}
 
@@ -30,7 +30,7 @@ summarise_geno(
 
 \item{variation_col}{Character. Name of the column containing variation type identifiers. Default is \code{"variation type"}.}
 
-\item{force_ab}{Logical. If \code{TRUE}, attempts to convert entries in \code{drug_col} to antibiotic names using \link[AMR:as.ab]{AMR::as.ab} even if this column is not of class \code{"ab"} Default is \code{FALSE}.}
+\item{force_ab}{Logical. If \code{TRUE}, attempts to convert entries in \code{drug_col} to antibiotic names using \link[AMR:as.ab]{as.ab} even if this column is not of class \code{"ab"} Default is \code{FALSE}.}
 }
 \value{
 A named list with the following elements:

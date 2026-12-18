@@ -204,5 +204,5 @@ result$data \%>\% count(R_pred, pheno)
 }
 }
 \seealso{
-\code{\link[=get_binary_matrix]{get_binary_matrix()}}, \code{\link[=solo_ppv]{solo_ppv()}}, \code{\link[=amr_ppv]{amr_ppv()}}, \code{\link[=amr_logistic]{amr_logistic()}}, \link[yardstick:yardstick-package]{yardstick::yardstick}
+\code{\link[=get_binary_matrix]{get_binary_matrix()}}, \code{\link[=solo_ppv]{solo_ppv()}}, \code{\link[=amr_ppv]{amr_ppv()}}, \code{\link[=amr_logistic]{amr_logistic()}}, \link[yardstick:yardstick]{yardstick}
 }

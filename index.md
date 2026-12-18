@@ -246,7 +246,7 @@ geno-pheno analyses:
   illustrating how to explore the impact of gene deletion variants on
   phenotypes
 - [Analysing meropenem resistance in *Klebsiella
-  pneumoniae*](https://amrgen.org/articles/ComparingGenotypers.html) -
+  pneumoniae*](https://amrgen.org/articles/KlebsiellaMultipleGenotypers.html) -
   exploring combined impacts of acquired genes and mutations, comparing
   genotype calls from Kleborate, CARD RGI, AMRFinderPlus
 

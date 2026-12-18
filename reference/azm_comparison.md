@@ -7,9 +7,12 @@ Minimum inhibitory concentration (MIC) distributions for azithromycin in
 compared with data from three European Gonococcal Antimicrobial
 Surveillance Programme (Euro-GASP) genomic surveys (2013, 2018, 2020),
 see Harris *et al.* (2018)
-<https://doi.org/10.1016/S1473-3099(18)30225-1>, Sánchez-Busó *et al.*
-(2022) <https://doi.org/10.1016/S2666-5247(22)00044-1>, and Golparian
-*et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>.
+[doi:10.1016/S1473-3099(18)30225-1](https://doi.org/10.1016/S1473-3099%2818%2930225-1)
+, Sánchez-Busó *et al.* (2022)
+[doi:10.1016/S2666-5247(22)00044-1](https://doi.org/10.1016/S2666-5247%2822%2900044-1)
+, and Golparian *et al.* (2024)
+[doi:10.1016/S2666-5247(23)00370-1](https://doi.org/10.1016/S2666-5247%2823%2900370-1)
+.
 
 ## Usage
 

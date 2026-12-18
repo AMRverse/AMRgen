@@ -27,7 +27,7 @@ import_pheno(
   containing the phenotype data in a supported format. These files may
   be downloaded from public sources such as the [EBI AMR web
   browser](https://www.ebi.ac.uk/amr/data/?view=experiments), [EBI FTP
-  site](ftp://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/), or
+  site](https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/), or
   [NCBI browser](https://www.ncbi.nlm.nih.gov/pathogens/ast), or using
   the functions
   [`download_ebi()`](https://amrgen.org/reference/download_ebi.md),

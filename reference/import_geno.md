@@ -52,7 +52,7 @@ import_geno(input, format = "amrfp", ...)
   - `"ebi_ftp"` :
     [`import_amrfp_ebi_web()`](https://amrgen.org/reference/import_amrfp_ebi_web.md)
     EBI-processed AMRFinderPlus results, (from [EBI AMR
-    portal](https://ebi.ac.uk/amr))
+    portal](https://www.ebi.ac.uk/amr/))
 
   - `"kleborate"` :
     [`import_kleborate()`](https://amrgen.org/reference/import_kleborate.md)

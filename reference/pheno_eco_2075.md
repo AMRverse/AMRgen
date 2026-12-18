@@ -31,4 +31,4 @@ Columns include:
 
 ## Source
 
-<https://www.ebi.ac.uk/amr>
+<https://www.ebi.ac.uk/amr/>

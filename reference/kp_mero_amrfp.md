@@ -34,5 +34,6 @@ kp_mero_amrfp
 
 ## Source
 
-[EBI AMR Portal](https://www.ebi.ac.uk/amr). See David *et al.* (2019)
-<https://doi.org/10.1038/s41564-019-0492-8>.
+[EBI AMR Portal](https://www.ebi.ac.uk/amr/). See David *et al.* (2019)
+[doi:10.1038/s41564-019-0492-8](https://doi.org/10.1038/s41564-019-0492-8)
+.

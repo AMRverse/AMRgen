@@ -48,4 +48,4 @@ pheno_CLI_public
 
 <https://www.ncbi.nlm.nih.gov/pathogens/ast>
 
-<https://www.ebi.ac.uk/amr>
+<https://www.ebi.ac.uk/amr/>

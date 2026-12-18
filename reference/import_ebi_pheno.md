@@ -4,7 +4,7 @@ This function imports an antibiotic susceptibility testing (AST) dataset
 that has been downloaded from the EBI AMR portal website
 (<https://www.ebi.ac.uk/amr/data/?view=experiments>) Data downloaded
 from the EBI AMR Portal FTP site
-(<ftp://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/>), either
+(<https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/>), either
 directly or via the function
 [`download_ebi()`](https://amrgen.org/reference/download_ebi.md), is
 formatted differently and can instead be processed using the

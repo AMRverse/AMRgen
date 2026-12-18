@@ -42,4 +42,4 @@ btESBL_pheno
 
 ## Source
 
-<https://github.com/joelewis101/blantyreESBL/raw/refs/heads/main/data/btESBL_pheno.rda>
+<https://github.com/joelewis101/blantyreESBL>

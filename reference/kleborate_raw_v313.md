@@ -21,4 +21,6 @@ kleborate_raw_v313
 
 ENA BioProject
 [PRJEB10018](https://www.ebi.ac.uk/ena/browser/view/PRJEB10018). See
-David *et al.* (2019) <https://doi.org/10.1038/s41564-019-0492-8>.
+David *et al.* (2019)
+[doi:10.1038/s41564-019-0492-8](https://doi.org/10.1038/s41564-019-0492-8)
+.

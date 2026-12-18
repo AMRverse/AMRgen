@@ -3,7 +3,7 @@
 This function will import antibiotic susceptibility testing (AST) data
 suitable for downstream use with AMRgen analysis functions. The expected
 input is phenotype data retrieved from the [EBI AMR Portal FTP
-site](ftp://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/) either
+site](https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/) either
 directly or via the function
 [`download_ebi()`](https://amrgen.org/reference/download_ebi.md). Note
 that files downloaded from the [EBI AMR Portal web

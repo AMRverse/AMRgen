@@ -96,8 +96,7 @@ the AMRgen package as a data object `DASSIM_geno`.
 
 We downloaded the AST data from the [blantyreESBL
 Github](https://joelewis101.github.io/blantyreESBL/) from Dr. Joe Lewis
-at
-<https://github.com/joelewis101/blantyreESBL/raw/refs/heads/main/data/btESBL_pheno.rda>.
+at <https://github.com/joelewis101/blantyreESBL>.
 
 This is included in the AMRgen package as a data object: `btESBL_pheno`.
 

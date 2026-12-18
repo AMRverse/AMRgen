@@ -330,7 +330,7 @@ with genotypic data, have a look at the other `AMRgen`
 
 The `download_ebi` function lets you retrieve phenotype or genotype data
 (by setting `data ="genotype'`) from the [EBI AMR
-Portal](https://www.ebi.ac.uk/amr). Genotypes are called using
+Portal](https://www.ebi.ac.uk/amr/). Genotypes are called using
 AMRFinderPlus but processed by EBI. You can optionally filter the
 downloaded file to a specified genus or species, and a specific
 antibiotic (for phenotype data) or NCBI class/subclass (for genotype

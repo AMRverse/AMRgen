@@ -170,6 +170,11 @@ reference:
       - kp_mero_euscape
       - kp_mero_amrfp
       - sirscan_codes
+  - title: "Large example data"
+    desc: >
+      Large example datasets not included in the installed package, loaded with `load_example_data()`.
+    contents:
+      - load_example_data
 
 # Footer configuration
 footer:

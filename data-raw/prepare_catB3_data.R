@@ -20,7 +20,8 @@ usethis::use_data(btESBL_pheno, internal = FALSE, overwrite = TRUE)
 
 # Use import_amrfp() for AMRfinderplus data
 DASSIM_geno <- import_amrfp("data-raw/DASSIM_BSI_Malawi_amrfinder_v4.0.23_geno.tsv")
-usethis::use_data(DASSIM_geno, internal = FALSE, overwrite = TRUE)
+# not included in the package to keep its size small, loaded with load_example_data()
+saveRDS(DASSIM_geno, "data-raw/DASSIM_geno.rds", compress = "gzip")
 
 ####
 # 3. NCBI
@@ -35,4 +36,5 @@ usethis::use_data(NCBI_Ecoli_pheno_chl, internal = FALSE, overwrite = TRUE)
 
 # import genotype
 MICROBIGGE_Ecoli_CHLR <- import_geno("data-raw/CHL-R_Ecoli_microbigge.tsv", format = "amrfp", sample_col = "BioSample")
-usethis::use_data(MICROBIGGE_Ecoli_CHLR, internal = FALSE, overwrite = TRUE)
+# not included in the package to keep its size small, loaded with load_example_data()
+saveRDS(MICROBIGGE_Ecoli_CHLR, "data-raw/MICROBIGGE_Ecoli_CHLR.rds", compress = "gzip")

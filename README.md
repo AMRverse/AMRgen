@@ -141,7 +141,7 @@ ggplot2::autoplot(comparison)
 
 AMRgen includes a set of [vignettes](https://amrgen.org/articles/) to illustrate package functionality.
 
-The overview and task vignettes are included in the installed package and can be opened in R with `browseVignettes("AMRgen")`. The real-world example vignettes are only available on the [AMRgen website](https://amrgen.org/articles/), as they rely on large datasets and figures that would exceed the size limits of CRAN.
+The overview and task vignettes are included in the installed package and can be opened in R with `browseVignettes("AMRgen")`. The real-world example vignettes are only available on the [AMRgen website](https://amrgen.org/articles/), as they rely on large datasets and figures that would exceed the size limits of CRAN. The largest example datasets used in these vignettes can be loaded with `load_example_data()`.
 
 For an overview of available functions, and how they can be used to analyse genotypic and phenotypic data together, see
 

@@ -11,7 +11,8 @@ eurogasp_geno_raw <- read_tsv("data-raw/eurogasps_amrfp.tsv.gz")
 # Load phenotype file
 eurogasp_pheno_raw <- read_tsv("data-raw/eurogasps_MICs.tsv.gz")
 
-usethis::use_data(eurogasp_geno_raw, internal = FALSE, overwrite = TRUE)
+# not included in the package to keep its size small, loaded with load_example_data()
+saveRDS(eurogasp_geno_raw, "data-raw/eurogasp_geno_raw.rds", compress = "gzip")
 usethis::use_data(eurogasp_pheno_raw, internal = FALSE, overwrite = TRUE)
 
 # Load comparison of azithromycin data to EUCAST reference distribution
@@ -49,7 +50,8 @@ ngono_cro_geno_raw <- read_tsv("data-raw/ngono_cro_geno.tsv.gz")
 ngono_cro_pheno_raw <- read_tsv("data-raw/ngono_cro_pheno.tsv.gz")
 
 # Convert to long format
-usethis::use_data(ngono_cro_geno_raw, internal = FALSE, overwrite = TRUE)
+# not included in the package to keep its size small, loaded with load_example_data()
+saveRDS(ngono_cro_geno_raw, "data-raw/ngono_cro_geno_raw.rds", compress = "gzip")
 usethis::use_data(ngono_cro_pheno_raw, internal = FALSE, overwrite = TRUE)
 
 ####

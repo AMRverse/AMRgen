@@ -72,7 +72,7 @@ The genomes are deposited in the European Nucleotide Archive (ENA) under the pro
 
 The fastq files were downloaded, processed with cutadapt, filtered to >Q20 with FASTQC, and assembled with SPAdes v3.11.1 as described in [Graf et al., 2024](https://doi.org/10.1038/s41467-024-53391-2). 
 
-Antimicrobial resistance genes (ARGs) were called with AMRFinderPlus v4.0.23 to produce the data frame (DASSIM_geno), which is included in the AMRgen package as a data object `DASSIM_geno`.
+Antimicrobial resistance genes (ARGs) were called with AMRFinderPlus v4.0.23 to produce the data frame (DASSIM_geno), a copy of which can be loaded with `load_example_data("DASSIM_geno")`.
 
 ### 1.1b DASSIM Phenotype data 
 
@@ -137,6 +137,7 @@ head(DASSIM_pheno)
 ## 2.3 Check the genotype data
 
 ``` {r}
+DASSIM_geno <- load_example_data("DASSIM_geno")
 head(DASSIM_geno)
 ```
 
@@ -278,9 +279,10 @@ Save this as a `tsv` file: `CHL-R_Ecoli_microbigge.tsv`, and import it using the
 MICROBIGGE_Ecoli_CHLR <- import_geno("data-raw/CHL-R_Ecoli_microbigge.tsv", format = "amrfp", sample_col = "BioSample")
 ```
 
-A copy of this imported data (downloaded March 2026) is included in AMRgen as data frame `MICROBIGGE_Ecoli_CHLR`.
+A copy of this imported data (downloaded March 2026) can be loaded with `load_example_data("MICROBIGGE_Ecoli_CHLR")`.
 
 ```{r MICROBIGGE_Ecoli_CHLR}
+MICROBIGGE_Ecoli_CHLR <- load_example_data("MICROBIGGE_Ecoli_CHLR")
 head(MICROBIGGE_Ecoli_CHLR)
 ```
 

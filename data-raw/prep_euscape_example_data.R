@@ -33,4 +33,5 @@ kp_mero_amrfp <- kp_mero_amrfp %>% filter(id %in% kp_mero_euscape$id)
 kp_mero_amrfp <- kp_mero_amrfp %>%
   filter(!id %in% contaminated_assemblies)
 
-usethis::use_data(kp_mero_amrfp, internal = FALSE, overwrite = TRUE)
+# not included in the package to keep its size small, loaded with load_example_data()
+saveRDS(kp_mero_amrfp, "data-raw/kp_mero_amrfp.rds", compress = "gzip")

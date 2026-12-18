@@ -5,7 +5,7 @@
 \alias{rgi_raw}
 \title{Example Resistance Gene Identifier (RGI) v6.0.6 Genotype Data}
 \format{
-\code{rgi_raw} A data frame with 21,203 rows and 28 columns:
+\code{rgi_raw} A data frame with 410 rows and 29 columns:
 \itemize{
 \item \code{ORF_ID}: Sample identifier
 \item ...: RGI results columns
@@ -20,7 +20,9 @@ One genome with rRNA gene variant models detected (GCF_000249055.1).
 rgi_raw
 }
 \description{
-Raw RGI v6.0.6 results file (run with \code{--include_loose}) for 12 genomes of multiple species, one AMR determinant per row.
+Subset of a raw RGI v6.0.6 results file (run with \code{--include_loose}) for 5 genomes, one AMR determinant per row.
+All Perfect and Strict hits are included; of the Loose hits, only the 10 with the highest identity per genome and model type are included, to keep the package size small.
+The full results file is available in the \code{data-raw} folder of the AMRgen GitHub repository.
 Includes multiple species to cover all four model types currently detected by RGI (protein homolog model, protein variant model, protein overexpression model, and rRNA gene variant model)
 Includes Perfect, Strict, and Loose hits to test \code{exclude_loose} parameter
 }

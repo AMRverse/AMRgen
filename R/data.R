@@ -321,7 +321,11 @@
 #' See also Harris *et al.* (2018) \doi{10.1016/S1473-3099(18)30225-1},
 #' Sánchez-Busó *et al.* (2022) \doi{10.1016/S2666-5247(22)00044-1}, and
 #' Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1}.
-"eurogasp_geno_raw"
+#' @section Loading:
+#' This dataset is not included in the installed package, to keep its size small. Load it with `eurogasp_geno_raw <- load_example_data("eurogasp_geno_raw")`, which requires an internet connection. See [load_example_data()].
+#' @name eurogasp_geno_raw
+#' @keywords datasets
+NULL
 
 
 #' N. gonorrhoeae PBP2 Mutations Phenotype Data Use Case 2
@@ -408,7 +412,11 @@
 #' Fifer *et al.* (2024) \doi{10.1093/jac/dkae369},
 #' van der Veen *et al.* (2026) \doi{10.1093/cid/ciaf530},
 #' Unemo *et al.* (2024) \doi{10.1093/jac/dkae176}.
-"ngono_cro_geno_raw"
+#' @section Loading:
+#' This dataset is not included in the installed package, to keep its size small. Load it with `ngono_cro_geno_raw <- load_example_data("ngono_cro_geno_raw")`, which requires an internet connection. See [load_example_data()].
+#' @name ngono_cro_geno_raw
+#' @keywords datasets
+NULL
 
 
 #' N. gonorrhoeae Tetracycline Resistance Phenotype Data Use Case 3
@@ -610,7 +618,11 @@
 #' - `Hierarchy node`: Gene hierarchy node name required for [import_amrfp].
 #' - `variation type`: Type of genetic variation interpreted by [import_amrfp].
 #' @source <https://github.com/AllTheBacteria/AllTheBacteria>
-"afp_CLI_public"
+#' @section Loading:
+#' This dataset is not included in the installed package, to keep its size small. Load it with `afp_CLI_public <- load_example_data("afp_CLI_public")`, which requires an internet connection. See [load_example_data()].
+#' @name afp_CLI_public
+#' @keywords datasets
+NULL
 
 
 #' Clindamycin MIC data for 5914 *Staphylococcus aureus* isolates
@@ -654,7 +666,11 @@
 #' - `tpi allele`: Allele identifier for the `tpi` locus in the PubMLST scheme.
 #' - `yqiL allele`: Allele identifier for the `yqiL` locus in the PubMLST scheme.
 #' @source <https://github.com/AllTheBacteria/AllTheBacteria>
-"ST_data_CLI"
+#' @section Loading:
+#' This dataset is not included in the installed package, to keep its size small. Load it with `ST_data_CLI <- load_example_data("ST_data_CLI")`, which requires an internet connection. See [load_example_data()].
+#' @name ST_data_CLI
+#' @keywords datasets
+NULL
 
 
 #' DASSIM phenotype metadata
@@ -743,7 +759,11 @@
 #' - `variation type`:  variation type.
 #' @source <https://www.ebi.ac.uk/ena/browser/view/PRJEB26677>
 #' @source <https://www.ebi.ac.uk/ena/browser/view/PRJEB36486>
-"DASSIM_geno"
+#' @section Loading:
+#' This dataset is not included in the installed package, to keep its size small. Load it with `DASSIM_geno <- load_example_data("DASSIM_geno")`, which requires an internet connection. See [load_example_data()].
+#' @name DASSIM_geno
+#' @keywords datasets
+NULL
 
 
 #' NCBI AST for Escherichia coli tested against chloramphenicol
@@ -776,16 +796,22 @@
 #' - `% Coverage of reference`:  % Coverage of reference.
 #' - `% Identity to reference`:  % Identity to reference.
 #' - ...: Additional data columns from AMRFinderPlus
-#' #' @source <https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia>
-"MICROBIGGE_Ecoli_CHLR"
+#' @source <https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia>
+#' @section Loading:
+#' This dataset is not included in the installed package, to keep its size small. Load it with `MICROBIGGE_Ecoli_CHLR <- load_example_data("MICROBIGGE_Ecoli_CHLR")`, which requires an internet connection. See [load_example_data()].
+#' @name MICROBIGGE_Ecoli_CHLR
+#' @keywords datasets
+NULL
 
 #' Example Resistance Gene Identifier (RGI) v6.0.6 Genotype Data
 #'
-#' Raw RGI v6.0.6 results file (run with `--include_loose`) for 12 genomes of multiple species, one AMR determinant per row.
+#' Subset of a raw RGI v6.0.6 results file (run with `--include_loose`) for 5 genomes, one AMR determinant per row.
+#' All Perfect and Strict hits are included; of the Loose hits, only the 10 with the highest identity per genome and model type are included, to keep the package size small.
+#' The full results file is available in the `data-raw` folder of the AMRgen GitHub repository.
 #' Includes multiple species to cover all four model types currently detected by RGI (protein homolog model, protein variant model, protein overexpression model, and rRNA gene variant model)
 #' Includes Perfect, Strict, and Loose hits to test `exclude_loose` parameter
 #'
-#' @format `rgi_raw` A data frame with 21,203 rows and 28 columns:
+#' @format `rgi_raw` A data frame with 410 rows and 29 columns:
 #' - `ORF_ID`: Sample identifier
 #' - ...: RGI results columns
 #' @source Four colistin-resistant isolates from Bioproject PRJNA966919 <https://www.ncbi.nlm.nih.gov/datasets/genome/?bioproject=PRJNA966919>.
@@ -842,7 +868,11 @@
 #' - ...: Additional data columns from AMRFinderPlus
 #' @source [EBI AMR Portal](https://www.ebi.ac.uk/amr/).
 #' See David *et al.* (2019) \doi{10.1038/s41564-019-0492-8}.
-"kp_mero_amrfp"
+#' @section Loading:
+#' This dataset is not included in the installed package, to keep its size small. Load it with `kp_mero_amrfp <- load_example_data("kp_mero_amrfp")`, which requires an internet connection. See [load_example_data()].
+#' @name kp_mero_amrfp
+#' @keywords datasets
+NULL
 
 
 #' Meropenem Phenotype Data from EuSCAPE project

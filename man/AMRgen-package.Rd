@@ -18,10 +18,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Kathryn E. Holt \email{drkatholt@gmail.com} (\href{https://orcid.org/0000-0003-3949-2471}{ORCID})
+\strong{Maintainer}: Matthijs S. Berends \email{m.s.berends@umcg.nl} (\href{https://orcid.org/0000-0001-7620-1800}{ORCID})
 
 Authors:
 \itemize{
+  \item Matthijs S. Berends \email{m.s.berends@umcg.nl} (\href{https://orcid.org/0000-0001-7620-1800}{ORCID})
   \item Kathryn E. Holt \email{drkatholt@gmail.com} (\href{https://orcid.org/0000-0003-3949-2471}{ORCID})
   \item Silvia Argimón (\href{https://orcid.org/0000-0002-2884-3857}{ORCID})
   \item Dominique L. Chaput (\href{https://orcid.org/0000-0002-9736-2619}{ORCID})
@@ -35,7 +36,6 @@ Authors:
   \item Arjun B. Prasad (\href{https://orcid.org/0000-0002-1343-8664}{ORCID})
   \item Leonor Sánchez-Busó (\href{https://orcid.org/0000-0002-4162-0228}{ORCID})
   \item Kara K. Tsang (\href{https://orcid.org/0000-0001-7742-8855}{ORCID})
-  \item Matthijs S. Berends \email{m.s.berends@umcg.nl} (\href{https://orcid.org/0000-0001-7620-1800}{ORCID})
 }
 
 }

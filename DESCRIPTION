@@ -3,7 +3,7 @@ Title: Antimicrobial Resistance Genotype-Phenotype Analysis
 Version: 0.1.0.9000
 Date: 2026-12-18
 Authors@R: c(
-    person(family = "Holt",    c("Kathryn", "E."),  comment = c(ORCID = "0000-0003-3949-2471"), email = "drkatholt@gmail.com", role = c("aut", "cre")),
+    person(family = "Holt",    c("Kathryn", "E."),  comment = c(ORCID = "0000-0003-3949-2471"), email = "drkatholt@gmail.com", role = "aut"),
     person(family = "Argimón",  c("Silvia"),        comment = c(ORCID = "0000-0002-2884-3857"), role = "aut"),
     person(family = "Chaput", c("Dominique", "L."), comment = c(ORCID = "0000-0002-9736-2619"), role = "aut"),
     person(family = "Couto",   c("Natacha"),        comment = c(ORCID = "0000-0002-9152-5464"), role = "aut"),
@@ -16,7 +16,7 @@ Authors@R: c(
     person(family = "Prasad",  c("Arjun", "B."),    comment = c(ORCID = "0000-0002-1343-8664"), role = "aut"),
     person(family = "Sánchez-Busó",  c("Leonor"),   comment = c(ORCID = "0000-0002-4162-0228"), role = "aut"),
     person(family = "Tsang",  c("Kara", "K."),      comment = c(ORCID = "0000-0001-7742-8855"), role = "aut"),
-    person(family = "Berends", c("Matthijs", "S."), comment = c(ORCID = "0000-0001-7620-1800"), email = "m.s.berends@umcg.nl", role = "aut")
+    person(family = "Berends", c("Matthijs", "S."), comment = c(ORCID = "0000-0001-7620-1800"), email = "m.s.berends@umcg.nl", role = c("aut", "cre"))
     )
 Description: 
     The AMRgen package provides tools for interpreting antimicrobial resistance (AMR) genes, 

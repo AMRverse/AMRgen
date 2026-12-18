@@ -154,8 +154,8 @@ and <a href="https://www.ebi.ac.uk/ena/browser/view/PRJEB36486" class="external-
 <a href="https://doi.org/10.1038/s41467-024-53391-2" class="external-link">Graf et al.,
 2024</a>.</p>
 <p>Antimicrobial resistance genes (ARGs) were called with AMRFinderPlus
-v4.0.23 to produce the data frame (DASSIM_geno), which is included in
-the AMRgen package as a data object <code>DASSIM_geno</code>.</p>
+v4.0.23 to produce the data frame (DASSIM_geno), a copy of which can be
+loaded with <code>load_example_data("DASSIM_geno")</code>.</p>
 <div class="section level4">
 <h4 id="b-dassim-phenotype-data">1.1b DASSIM Phenotype data<a class="anchor" aria-label="anchor" href="#b-dassim-phenotype-data"></a>
 </h4>
@@ -240,7 +240,8 @@ genotypes.</p>
 <h3 id="check-the-genotype-data">2.3 Check the genotype data<a class="anchor" aria-label="anchor" href="#check-the-genotype-data"></a>
 </h3>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">DASSIM_geno</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">DASSIM_geno</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_example_data.html">load_example_data</a></span><span class="op">(</span><span class="st">"DASSIM_geno"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">DASSIM_geno</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 32</span></span></span>
 <span><span class="co">#&gt;   id          marker      gene  mutation drug drug_class  `variation type` node </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;ab&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
@@ -440,10 +441,11 @@ function <code>import_gheno</code>.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># import phenotype data</span></span>
 <span><span class="va">MICROBIGGE_Ecoli_CHLR</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_geno.html">import_geno</a></span><span class="op">(</span><span class="st">"data-raw/CHL-R_Ecoli_microbigge.tsv"</span>, format <span class="op">=</span> <span class="st">"amrfp"</span>, sample_col <span class="op">=</span> <span class="st">"BioSample"</span><span class="op">)</span></span></code></pre></div>
-<p>A copy of this imported data (downloaded March 2026) is included in
-AMRgen as data frame <code>MICROBIGGE_Ecoli_CHLR</code>.</p>
+<p>A copy of this imported data (downloaded March 2026) can be loaded
+with <code>load_example_data("MICROBIGGE_Ecoli_CHLR")</code>.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">MICROBIGGE_Ecoli_CHLR</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">MICROBIGGE_Ecoli_CHLR</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_example_data.html">load_example_data</a></span><span class="op">(</span><span class="st">"MICROBIGGE_Ecoli_CHLR"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">MICROBIGGE_Ecoli_CHLR</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 27</span></span></span>
 <span><span class="co">#&gt;   id          marker gene  mutation drug_agent drug_class `variation type` node </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;ab&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>

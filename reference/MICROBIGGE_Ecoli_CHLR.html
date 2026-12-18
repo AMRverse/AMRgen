@@ -40,10 +40,6 @@ containing all chloramphenicol resistance gene hits in Escherichia coli genomes,
 containing all chloramphenicol resistance gene hits in Escherichia coli genomes, imported using <code><a href="import_amrfp.html">import_amrfp()</a></code>.</p>
     </div>
 
-    <div class="section level2">
-    <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="va">MICROBIGGE_Ecoli_CHLR</span></span></code></pre></div>
-    </div>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
@@ -53,9 +49,18 @@ containing all chloramphenicol resistance gene hits in Escherichia coli genomes,
 <li><p><code>mutation</code>: mutation within gene, parsed into HGVS nomenclature format from <code>amr_element_symbol</code> field in the downloaded file.</p></li>
 <li><p><code>% Coverage of reference</code>:  % Coverage of reference.</p></li>
 <li><p><code>% Identity to reference</code>:  % Identity to reference.</p></li>
-<li><p>...: Additional data columns from AMRFinderPlus
-#' @source <a href="https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia" class="external-link">https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia</a></p></li>
+<li><p>...: Additional data columns from AMRFinderPlus</p></li>
 </ul></div>
+    <div class="section level2">
+    <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
+    <p><a href="https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia" class="external-link">https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia</a></p>
+    </div>
+    <div class="section level2">
+    <h2 id="loading">Loading<a class="anchor" aria-label="anchor" href="#loading"></a></h2>
+
+
+<p>This dataset is not included in the installed package, to keep its size small. Load it with <code>MICROBIGGE_Ecoli_CHLR &lt;- load_example_data("MICROBIGGE_Ecoli_CHLR")</code>, which requires an internet connection. See <code><a href="load_example_data.html">load_example_data()</a></code>.</p>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

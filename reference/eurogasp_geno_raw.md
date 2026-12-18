@@ -7,12 +7,6 @@ generated with SPAdes v3.15.5 and quality-assessed with QUAST v5.1. This
 object serves as the genotype input for
 [import_amrfp](https://amrgen.org/reference/import_amrfp.md).
 
-## Usage
-
-``` r
-eurogasp_geno_raw
-```
-
 ## Format
 
 `eurogasp_geno_raw` A data frame with 54,764 rows and 24 columns:
@@ -82,3 +76,11 @@ also Harris *et al.* (2018)
 , and Golparian *et al.* (2024)
 [doi:10.1016/S2666-5247(23)00370-1](https://doi.org/10.1016/S2666-5247%2823%2900370-1)
 .
+
+## Loading
+
+This dataset is not included in the installed package, to keep its size
+small. Load it with
+`eurogasp_geno_raw <- load_example_data("eurogasp_geno_raw")`, which
+requires an internet connection. See
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md).

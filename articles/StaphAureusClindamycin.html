@@ -91,14 +91,18 @@ of clinical samples.</p>
 <p>For this example, we have collated genotype-phenotype data from NCBI
 and EBI through the ESGEM-AMR Staphylococcus subgroup. Phenotypic data
 were collated into a single table (one row per isolate). The genotype
-data was generated using AMRFinderPlus. The pre-loaded objects
-<code>pheno_CLI_public</code> and <code>afp_CLI_public</code> serve as
-the <strong>input</strong> for <code>AMRgen</code>. First, we will
-create a new <code>variant.label</code> column that includes the marker
-gene name and its closest accession number, and also indicate whether
-the match to the accession is exact or not.</p>
+data was generated using AMRFinderPlus. The objects
+<code>pheno_CLI_public</code> (included in the package) and
+<code>afp_CLI_public</code> (loaded with
+<code><a href="../reference/load_example_data.html">load_example_data()</a></code>) serve as the <strong>input</strong>
+for <code>AMRgen</code>. First, we will create a new
+<code>variant.label</code> column that includes the marker gene name and
+its closest accession number, and also indicate whether the match to the
+accession is exact or not.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Create the new marker.label column</span></span>
+<code class="sourceCode R"><span><span class="va">afp_CLI_public</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_example_data.html">load_example_data</a></span><span class="op">(</span><span class="st">"afp_CLI_public"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Create the new marker.label column</span></span>
 <span><span class="va">afp_CLI_public</span> <span class="op">&lt;-</span> <span class="va">afp_CLI_public</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>exact_match <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span></span>
 <span>    <span class="va">`% Coverage of reference sequence`</span> <span class="op">==</span> <span class="fl">100</span> <span class="op">&amp;</span></span>
@@ -265,6 +269,7 @@ done by creating a binary matrix for the variants and then visualizing
 the associations with a bubble plot.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Identify "High-Frequency" STs because we have many STs with only a few samples, which can make the plot cluttered and less informative. By filtering to include only STs with a certain number of samples (e.g., n &gt;= 100), we can focus on the most prevalent STs in the dataset, which are likely to provide more meaningful insights into the associations between specific variants and sequence types.</span></span>
+<span><span class="va">ST_data_CLI</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_example_data.html">load_example_data</a></span><span class="op">(</span><span class="st">"ST_data_CLI"</span><span class="op">)</span></span>
 <span><span class="va">high_freq_sts</span> <span class="op">&lt;-</span> <span class="va">ST_data_CLI</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">ST</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;=</span> <span class="fl">100</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>

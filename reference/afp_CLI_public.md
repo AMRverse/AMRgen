@@ -5,12 +5,6 @@ aureus* genome assemblies from AllTheBacteria. This object was processed
 by [import_amrfp](https://amrgen.org/reference/import_amrfp.md) and is
 used to investigate the genetic basis of clindamycin resistance.
 
-## Usage
-
-``` r
-afp_CLI_public
-```
-
 ## Format
 
 `afp_CLI_public` A data frame with 43,287 rows and 42 columns:
@@ -68,3 +62,11 @@ afp_CLI_public
 ## Source
 
 <https://github.com/AllTheBacteria/AllTheBacteria>
+
+## Loading
+
+This dataset is not included in the installed package, to keep its size
+small. Load it with
+`afp_CLI_public <- load_example_data("afp_CLI_public")`, which requires
+an internet connection. See
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md).

@@ -1084,11 +1084,12 @@ kp_mero_amrfp <- kp_mero_amrfp %>%
   filter(!id %in% contaminated_assemblies)
 ```
 
-A copy of this data frame is avaiable in the AMRgen pacakge as
-`kp_mero_amrfp`:
+A copy of this data frame can be loaded with
+`load_example_data("kp_mero_amrfp")`:
 
 ``` r
 
+kp_mero_amrfp <- load_example_data("kp_mero_amrfp")
 head(kp_mero_amrfp)
 #> # A tibble: 6 × 34
 #>   id        marker gene  mutation drug_agent drug_class marker.label assembly_ID

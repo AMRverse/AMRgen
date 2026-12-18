@@ -298,3 +298,12 @@ Example datasets for demonstration and reproducible analysis.
 
 - [`sirscan_codes`](https://amrgen.org/reference/sirscan_codes.md) :
   SIRscan antibiotic code mapping
+
+## Large example data
+
+Large example datasets not included in the installed package, loaded
+with
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md).
+
+- [`load_example_data()`](https://amrgen.org/reference/load_example_data.md)
+  : Load Large Example Datasets

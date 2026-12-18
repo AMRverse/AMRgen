@@ -6,12 +6,6 @@ AllTheBacteria project and STs were determined based one the PubMLST
 scheme for S. aureus <https://pubmlst.org/bigsdb/page/schemes>, using
 bactopia run by Robert Petit.
 
-## Usage
-
-``` r
-ST_data_CLI
-```
-
 ## Format
 
 `ST_data_CLI` A data frame with 37934 rows and 10 columns:
@@ -48,3 +42,10 @@ ST_data_CLI
 ## Source
 
 <https://github.com/AllTheBacteria/AllTheBacteria>
+
+## Loading
+
+This dataset is not included in the installed package, to keep its size
+small. Load it with `ST_data_CLI <- load_example_data("ST_data_CLI")`,
+which requires an internet connection. See
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md).

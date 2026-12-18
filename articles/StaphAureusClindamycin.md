@@ -23,13 +23,17 @@ library(dplyr)
 For this example, we have collated genotype-phenotype data from NCBI and
 EBI through the ESGEM-AMR Staphylococcus subgroup. Phenotypic data were
 collated into a single table (one row per isolate). The genotype data
-was generated using AMRFinderPlus. The pre-loaded objects
-`pheno_CLI_public` and `afp_CLI_public` serve as the **input** for
-`AMRgen`. First, we will create a new `variant.label` column that
-includes the marker gene name and its closest accession number, and also
-indicate whether the match to the accession is exact or not.
+was generated using AMRFinderPlus. The objects `pheno_CLI_public`
+(included in the package) and `afp_CLI_public` (loaded with
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md))
+serve as the **input** for `AMRgen`. First, we will create a new
+`variant.label` column that includes the marker gene name and its
+closest accession number, and also indicate whether the match to the
+accession is exact or not.
 
 ``` r
+
+afp_CLI_public <- load_example_data("afp_CLI_public")
 
 # Create the new marker.label column
 afp_CLI_public <- afp_CLI_public %>%
@@ -223,6 +227,7 @@ associations with a bubble plot.
 ``` r
 
 # Identify "High-Frequency" STs because we have many STs with only a few samples, which can make the plot cluttered and less informative. By filtering to include only STs with a certain number of samples (e.g., n >= 100), we can focus on the most prevalent STs in the dataset, which are likely to provide more meaningful insights into the associations between specific variants and sequence types.
+ST_data_CLI <- load_example_data("ST_data_CLI")
 high_freq_sts <- ST_data_CLI %>%
   count(ST) %>%
   filter(n >= 100) %>%

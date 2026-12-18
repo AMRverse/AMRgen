@@ -112,8 +112,9 @@ All per-sample output files were concatenated into a single table:
 awk 'FNR>1 || NR==1' *_amrfp.tsv > eurogasps_amrfp.tsv
 ```
 
-This concatenated table is pre-loaded as `eurogasp_geno_raw`, the
-**genotype input** for `AMRgen`.
+A copy of this concatenated table can be loaded with
+`load_example_data("eurogasp_geno_raw")`, the **genotype input** for
+`AMRgen`.
 
 #### **Importing genotype and phenotype data into `AMRgen`**
 
@@ -122,6 +123,7 @@ parse the AMRFinderPlus output:
 
 ``` r
 
+eurogasp_geno_raw <- load_example_data("eurogasp_geno_raw")
 eurogasp_geno <- import_amrfp(
   input_table = eurogasp_geno_raw,
   sample_col = "Name"
@@ -1044,6 +1046,7 @@ Import and format the data:
 ``` r
 
 # Genotype file
+ngono_cro_geno_raw <- load_example_data("ngono_cro_geno_raw")
 ngono_cro_geno <- import_amrfp(ngono_cro_geno_raw, "Name")
 #> Input file lacks the expected column: 'Type' (v4.0+) or 'Element type' (pre-v4), assuming all rows report AMR markers.
 

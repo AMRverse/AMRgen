@@ -8,12 +8,6 @@ genomes). This object serves as the genotype input for
 to investigate mosaic PBP2 (*penA*) variants associated with ceftriaxone
 resistance.
 
-## Usage
-
-``` r
-ngono_cro_geno_raw
-```
-
 ## Format
 
 `ngono_cro_geno_raw` A data frame with 23,885 rows and 24 columns:
@@ -90,3 +84,11 @@ Veen *et al.* (2026)
 [doi:10.1093/cid/ciaf530](https://doi.org/10.1093/cid/ciaf530) , Unemo
 *et al.* (2024)
 [doi:10.1093/jac/dkae176](https://doi.org/10.1093/jac/dkae176) .
+
+## Loading
+
+This dataset is not included in the installed package, to keep its size
+small. Load it with
+`ngono_cro_geno_raw <- load_example_data("ngono_cro_geno_raw")`, which
+requires an internet connection. See
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md).

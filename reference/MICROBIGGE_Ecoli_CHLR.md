@@ -6,12 +6,6 @@ chloramphenicol resistance gene hits in Escherichia coli genomes,
 imported using
 [`import_amrfp()`](https://amrgen.org/reference/import_amrfp.md).
 
-## Usage
-
-``` r
-MICROBIGGE_Ecoli_CHLR
-```
-
 ## Format
 
 `MICROBIGGE_Ecoli_CHLR` A data frame with 95,776 rows and 27 columns:
@@ -30,5 +24,16 @@ MICROBIGGE_Ecoli_CHLR
 
 - `% Identity to reference`: % Identity to reference.
 
-- ...: Additional data columns from AMRFinderPlus \#' @source
-  <https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia>
+- ...: Additional data columns from AMRFinderPlus
+
+## Source
+
+<https://www.ncbi.nlm.nih.gov/pathogens/microbigge/#chloramphenicol%20AND%20Escherichia>
+
+## Loading
+
+This dataset is not included in the installed package, to keep its size
+small. Load it with
+`MICROBIGGE_Ecoli_CHLR <- load_example_data("MICROBIGGE_Ecoli_CHLR")`,
+which requires an internet connection. See
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md).

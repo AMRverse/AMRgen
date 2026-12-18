@@ -3,12 +3,6 @@
 The DASSIM dataset screened for Antimicrobial resistance genes (ARGs)
 using AMRFinderPlus v4.0.23
 
-## Usage
-
-``` r
-DASSIM_geno
-```
-
 ## Format
 
 `DASSIM_geno` A data frame with 12414 rows and 31 columns:
@@ -80,3 +74,10 @@ DASSIM_geno
 <https://www.ebi.ac.uk/ena/browser/view/PRJEB26677>
 
 <https://www.ebi.ac.uk/ena/browser/view/PRJEB36486>
+
+## Loading
+
+This dataset is not included in the installed package, to keep its size
+small. Load it with `DASSIM_geno <- load_example_data("DASSIM_geno")`,
+which requires an internet connection. See
+[`load_example_data()`](https://amrgen.org/reference/load_example_data.md).

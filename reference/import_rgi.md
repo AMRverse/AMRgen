@@ -107,26 +107,26 @@ The function performs the following steps:
 ``` r
 # example RGI data (including Perfect, Strict, and Loose hits)
 rgi_raw
-#> # A tibble: 21,203 × 29
-#>    ORF_ID Contig Start  Stop Orientation Cut_Off Pass_Bitscore Best_Hit_Bitscore
-#>    <chr>  <chr>  <dbl> <dbl> <chr>       <chr>           <dbl>             <dbl>
-#>  1 GCA_0… JASER…     2   283 +           Loose            1150              24.3
-#>  2 GCA_0… JASER…   367  1662 +           Loose             700             172. 
-#>  3 GCA_0… JASER…  1666  1989 -           Loose             500              23.5
-#>  4 GCA_0… JASER…  2031  3386 -           Loose            1900              29.3
-#>  5 GCA_0… JASER…  3507  6158 -           Loose             275              30.4
-#>  6 GCA_0… JASER…  6961  7386 -           Loose             910              25.4
-#>  7 GCA_0… JASER…  7590  8675 +           Loose             450              45.8
-#>  8 GCA_0… JASER…  9735 10118 +           Loose             600              25.8
-#>  9 GCA_0… JASER… 10164 11495 -           Loose             500              26.6
-#> 10 GCA_0… JASER… 11627 12364 +           Loose             400              37.7
-#> # ℹ 21,193 more rows
-#> # ℹ 21 more variables: Best_Hit_ARO <chr>, Best_Identities <dbl>, ARO <dbl>,
-#> #   Model_type <chr>, SNPs_in_Best_Hit_ARO <chr>, Other_SNPs <chr>,
-#> #   `Drug Class` <chr>, `Resistance Mechanism` <chr>, `AMR Gene Family` <chr>,
-#> #   Predicted_DNA <chr>, Predicted_Protein <chr>, CARD_Protein_Sequence <chr>,
-#> #   `Percentage Length of Reference Sequence` <dbl>, ID <chr>, Model_ID <dbl>,
-#> #   Nudged <lgl>, Note <lgl>, Hit_Start <dbl>, Hit_End <dbl>, …
+#> # A tibble: 410 × 29
+#>    ORF_ID                 Contig  Start   Stop Orientation Cut_Off Pass_Bitscore
+#>    <chr>                  <chr>   <dbl>  <dbl> <chr>       <chr>           <dbl>
+#>  1 GCA_030248725.1_ASM30… JASER… 120840 123953 -           Strict           1900
+#>  2 GCA_030248725.1_ASM30… JASER… 282658 283998 +           Loose             800
+#>  3 GCA_030248725.1_ASM30… JASER… 290533 293166 +           Strict           1300
+#>  4 GCA_030248725.1_ASM30… JASER… 304405 306048 +           Loose            1050
+#>  5 GCA_030248725.1_ASM30… JASER… 383424 384863 +           Perfect           900
+#>  6 GCA_030248725.1_ASM30… JASER… 426707 427429 -           Strict            450
+#>  7 GCA_030248725.1_ASM30… JASER… 427426 428904 -           Loose             850
+#>  8 GCA_030248725.1_ASM30… JASER… 430318 433395 -           Strict           1800
+#>  9 GCA_030248725.1_ASM30… JASER… 433396 436518 -           Strict           1800
+#> 10 GCA_030248725.1_ASM30… JASER… 215864 218974 +           Loose            1900
+#> # ℹ 400 more rows
+#> # ℹ 22 more variables: Best_Hit_Bitscore <dbl>, Best_Hit_ARO <chr>,
+#> #   Best_Identities <dbl>, ARO <dbl>, Model_type <chr>,
+#> #   SNPs_in_Best_Hit_ARO <chr>, Other_SNPs <chr>, `Drug Class` <chr>,
+#> #   `Resistance Mechanism` <chr>, `AMR Gene Family` <chr>, Predicted_DNA <chr>,
+#> #   Predicted_Protein <chr>, CARD_Protein_Sequence <chr>,
+#> #   `Percentage Length of Reference Sequence` <dbl>, ID <chr>, …
 
 # import using sample_id_sep=`_genomic.fna.txt:` and include Loose hits
 rgi <- import_rgi(rgi_raw, sample_id_sep = "_genomic.fna.txt:", exclude_loose = FALSE)

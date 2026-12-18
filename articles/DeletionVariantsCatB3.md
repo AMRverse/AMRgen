@@ -89,8 +89,8 @@ The fastq files were downloaded, processed with cutadapt, filtered to
 [Graf et al., 2024](https://doi.org/10.1038/s41467-024-53391-2).
 
 Antimicrobial resistance genes (ARGs) were called with AMRFinderPlus
-v4.0.23 to produce the data frame (DASSIM_geno), which is included in
-the AMRgen package as a data object `DASSIM_geno`.
+v4.0.23 to produce the data frame (DASSIM_geno), a copy of which can be
+loaded with `load_example_data("DASSIM_geno")`.
 
 #### 1.1b DASSIM Phenotype data
 
@@ -179,6 +179,7 @@ head(DASSIM_pheno)
 
 ``` r
 
+DASSIM_geno <- load_example_data("DASSIM_geno")
 head(DASSIM_geno)
 #> # A tibble: 6 × 32
 #>   id          marker      gene  mutation drug drug_class  `variation type` node 
@@ -427,11 +428,12 @@ using the AMRgen function `import_gheno`.
 MICROBIGGE_Ecoli_CHLR <- import_geno("data-raw/CHL-R_Ecoli_microbigge.tsv", format = "amrfp", sample_col = "BioSample")
 ```
 
-A copy of this imported data (downloaded March 2026) is included in
-AMRgen as data frame `MICROBIGGE_Ecoli_CHLR`.
+A copy of this imported data (downloaded March 2026) can be loaded with
+`load_example_data("MICROBIGGE_Ecoli_CHLR")`.
 
 ``` r
 
+MICROBIGGE_Ecoli_CHLR <- load_example_data("MICROBIGGE_Ecoli_CHLR")
 head(MICROBIGGE_Ecoli_CHLR)
 #> # A tibble: 6 × 27
 #>   id          marker gene  mutation drug_agent drug_class `variation type` node 

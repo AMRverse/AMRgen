@@ -180,9 +180,9 @@ enabled to include gene hierarchy node names in the output.</p>
 <p>All per-sample output files were concatenated into a single
 table:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">awk</span> <span class="st">'FNR&gt;1 || NR==1'</span> <span class="pp">*</span>_amrfp.tsv <span class="op">&gt;</span> eurogasps_amrfp.tsv</span></code></pre></div>
-<p>This concatenated table is pre-loaded as
-<code>eurogasp_geno_raw</code>, the <strong>genotype input</strong> for
-<code>AMRgen</code>.</p>
+<p>A copy of this concatenated table can be loaded with
+<code>load_example_data("eurogasp_geno_raw")</code>, the
+<strong>genotype input</strong> for <code>AMRgen</code>.</p>
 </div>
 <div class="section level4">
 <h4 id="importing-genotype-and-phenotype-data-into-amrgen">
@@ -192,7 +192,8 @@ table:</p>
 <p>Use <code><a href="../reference/import_amrfp.html">import_amrfp()</a></code> to parse the AMRFinderPlus
 output:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">eurogasp_geno</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_amrfp.html">import_amrfp</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">eurogasp_geno_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_example_data.html">load_example_data</a></span><span class="op">(</span><span class="st">"eurogasp_geno_raw"</span><span class="op">)</span></span>
+<span><span class="va">eurogasp_geno</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_amrfp.html">import_amrfp</a></span><span class="op">(</span></span>
 <span>  input_table <span class="op">=</span> <span class="va">eurogasp_geno_raw</span>,</span>
 <span>  sample_col <span class="op">=</span> <span class="st">"Name"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -970,6 +971,7 @@ n=29 genomes.</li>
 <p>Import and format the data:</p>
 <div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Genotype file</span></span>
+<span><span class="va">ngono_cro_geno_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_example_data.html">load_example_data</a></span><span class="op">(</span><span class="st">"ngono_cro_geno_raw"</span><span class="op">)</span></span>
 <span><span class="va">ngono_cro_geno</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_amrfp.html">import_amrfp</a></span><span class="op">(</span><span class="va">ngono_cro_geno_raw</span>, <span class="st">"Name"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Input file lacks the expected column: 'Type' (v4.0+) or 'Element type' (pre-v4), assuming all rows report AMR markers.</span></span>
 <span></span>

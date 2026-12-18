@@ -2,8 +2,7 @@
 
 ## Authors
 
-- **Kathryn E. Holt**. Author, maintainer.
-  [](https://orcid.org/0000-0003-3949-2471)
+- **Kathryn E. Holt**. Author. [](https://orcid.org/0000-0003-3949-2471)
 
 - **Silvia Argimón**. Author. [](https://orcid.org/0000-0002-2884-3857)
 
@@ -33,7 +32,7 @@
 
 - **Kara K. Tsang**. Author. [](https://orcid.org/0000-0001-7742-8855)
 
-- **Matthijs S. Berends**. Author.
+- **Matthijs S. Berends**. Author, maintainer.
   [](https://orcid.org/0000-0001-7620-1800)
 
 ## Citation

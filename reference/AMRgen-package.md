@@ -22,10 +22,13 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Kathryn E. Holt <drkatholt@gmail.com>
-([ORCID](https://orcid.org/0000-0003-3949-2471))
+**Maintainer**: Matthijs S. Berends <m.s.berends@umcg.nl>
+([ORCID](https://orcid.org/0000-0001-7620-1800))
 
 Authors:
+
+- Matthijs S. Berends <m.s.berends@umcg.nl>
+  ([ORCID](https://orcid.org/0000-0001-7620-1800))
 
 - Kathryn E. Holt <drkatholt@gmail.com>
   ([ORCID](https://orcid.org/0000-0003-3949-2471))
@@ -56,6 +59,3 @@ Authors:
 - Leonor Sánchez-Busó ([ORCID](https://orcid.org/0000-0002-4162-0228))
 
 - Kara K. Tsang ([ORCID](https://orcid.org/0000-0001-7742-8855))
-
-- Matthijs S. Berends <m.s.berends@umcg.nl>
-  ([ORCID](https://orcid.org/0000-0001-7620-1800))

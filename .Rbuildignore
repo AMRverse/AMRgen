@@ -28,3 +28,8 @@
 ^logo\.png$
 ^\.claude$
 ^docs$
+^vignettes/NeisseriaGonoExamples\.Rmd$
+^vignettes/SalmonellaExamples\.Rmd$
+^vignettes/StaphAureusClindamycin\.Rmd$
+^vignettes/KlebsiellaMultipleGenotypers\.Rmd$
+^vignettes/DeletionVariantsCatB3\.Rmd$

@@ -59,10 +59,16 @@ navbar:
 
 articles:
   - title: "Vignettes"
+    desc: >
+      Overview and task vignettes, also included in the installed package.
     contents:
       - AnalysingGenoPhenoData
       - DownloadGenoPhenoData
       - Concordance
+  - title: "Real-world examples"
+    desc: >
+      Worked examples on real-world datasets, available on this website only.
+    contents:
       - NeisseriaGonoExamples
       - SalmonellaExamples
       - StaphAureusClindamycin

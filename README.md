@@ -141,6 +141,8 @@ ggplot2::autoplot(comparison)
 
 AMRgen includes a set of [vignettes](https://amrgen.org/articles/) to illustrate package functionality.
 
+The overview and task vignettes are included in the installed package and can be opened in R with `browseVignettes("AMRgen")`. The real-world example vignettes are only available on the [AMRgen website](https://amrgen.org/articles/), as they rely on large datasets and figures that would exceed the size limits of CRAN.
+
 For an overview of available functions, and how they can be used to analyse genotypic and phenotypic data together, see
 
 - [Analysing Geno-Pheno Data](http://amrgen.org/articles/AnalysingGenoPhenoData.html).
@@ -150,7 +152,7 @@ Vignettes for specific tasks:
 - [Downloading Geno-Pheno Data](http://amrgen.org/articles/DownloadGenoPhenoData.html) from EBI or NCBI databases
 - [Assessing Geno-Pheno Concordance](https://amrgen.org/articles/Concordance.html)
 
-Vignettes using real-world examples to illustrate more complex geno-pheno analyses:
+Vignettes using real-world examples to illustrate more complex geno-pheno analyses (website only):
 
 - [Large-scale surveillance data for *Neisseria gonorrhoeae*](http://amrgen.org/articles/NeisseriaGonoExamples.html)
 - [Example with multiple *Salmonella enterica* serovars](http://amrgen.org/articles/SalmonellaExamples.html) - illustrating different ways to explore geno-pheno data by source, genotypic marker count, etc

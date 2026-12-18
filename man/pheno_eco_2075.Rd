@@ -17,7 +17,7 @@ Columns include:
 }
 }
 \source{
-\url{https://www.ebi.ac.uk/amr}
+\url{https://www.ebi.ac.uk/amr/}
 }
 \usage{
 pheno_eco_2075

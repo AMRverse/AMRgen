@@ -18,8 +18,8 @@
 }
 }
 \source{
-\href{https://www.ebi.ac.uk/amr}{EBI AMR Portal}.
-See David \emph{et al.} (2019) \url{https://doi.org/10.1038/s41564-019-0492-8}.
+\href{https://www.ebi.ac.uk/amr/}{EBI AMR Portal}.
+See David \emph{et al.} (2019) \doi{10.1038/s41564-019-0492-8}.
 }
 \usage{
 kp_mero_euscape

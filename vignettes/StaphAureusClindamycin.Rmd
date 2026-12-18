@@ -17,7 +17,7 @@ knitr::opts_chunk$set(
   fig.width = 15,
   fig.height = 15,
   fig.retina = 2,
-  dpi = 300,
+  dpi = 72,
   out.width = "100%"
 )
 # If the package is not installed, load the development version

@@ -920,7 +920,7 @@ convert_aa_code <- function(input_code) {
 #' @param ... Format-specific arguments. See
 #' - `"amrfp"` : [import_amrfp()] AMRFinderPlus output
 #' - `"ebi_web"` : [import_amrfp_ebi_ftp()] EBI-processed AMRFinderPlus results (from [FTP](https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/) or [download_ebi()])
-#' - `"ebi_ftp"` : [import_amrfp_ebi_web()] EBI-processed AMRFinderPlus results, (from [EBI AMR portal](https://ebi.ac.uk/amr))
+#' - `"ebi_ftp"` : [import_amrfp_ebi_web()] EBI-processed AMRFinderPlus results, (from [EBI AMR portal](https://www.ebi.ac.uk/amr/))
 #' - `"kleborate"` : [import_kleborate()] Kleborate output
 #' - `"abricate"` : [import_abricate()] ABRicate output
 #' - `"rgi"` : [import_rgi()] CARD RGI output

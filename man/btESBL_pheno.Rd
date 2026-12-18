@@ -19,7 +19,7 @@
 }
 }
 \source{
-\url{https://github.com/joelewis101/blantyreESBL/raw/refs/heads/main/data/btESBL_pheno.rda}
+\url{https://github.com/joelewis101/blantyreESBL}
 }
 \usage{
 btESBL_pheno

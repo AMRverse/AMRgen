@@ -156,7 +156,7 @@ Vignettes using real-world examples to illustrate more complex geno-pheno analys
 - [Example with multiple *Salmonella enterica* serovars](http://amrgen.org/articles/SalmonellaExamples.html) - illustrating different ways to explore geno-pheno data by source, genotypic marker count, etc
 - [Analysing clindamycin resistance in *Staphylococcus aureus*](http://amrgen.org/articles/StaphAureusClindamycin.html) - illustrating how to dig further into AMRFinderPlus genotype calls and explore how different types of hits relate differently to phenotype
 - [Exploring *catB3* deletion variants and impact on chloramphenicol susceptibility in *Escherichia coli*](https://amrgen.org/articles/DeletionVariantsCatB3.html) - illustrating how to explore the impact of gene deletion variants on phenotypes
-- [Analysing meropenem resistance in *Klebsiella pneumoniae*](https://amrgen.org/articles/ComparingGenotypers.html) - exploring combined impacts of acquired genes and mutations, comparing genotype calls from Kleborate, CARD RGI, AMRFinderPlus
+- [Analysing meropenem resistance in *Klebsiella pneumoniae*](https://amrgen.org/articles/KlebsiellaMultipleGenotypers.html) - exploring combined impacts of acquired genes and mutations, comparing genotype calls from Kleborate, CARD RGI, AMRFinderPlus
 
 ## Contributions
 

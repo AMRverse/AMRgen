@@ -15,7 +15,7 @@ import_geno(input, format = "amrfp", ...)
 \itemize{
 \item \code{"amrfp"} : \code{\link[=import_amrfp]{import_amrfp()}} AMRFinderPlus output
 \item \code{"ebi_web"} : \code{\link[=import_amrfp_ebi_ftp]{import_amrfp_ebi_ftp()}} EBI-processed AMRFinderPlus results (from \href{https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/}{FTP} or \code{\link[=download_ebi]{download_ebi()}})
-\item \code{"ebi_ftp"} : \code{\link[=import_amrfp_ebi_web]{import_amrfp_ebi_web()}} EBI-processed AMRFinderPlus results, (from \href{https://ebi.ac.uk/amr}{EBI AMR portal})
+\item \code{"ebi_ftp"} : \code{\link[=import_amrfp_ebi_web]{import_amrfp_ebi_web()}} EBI-processed AMRFinderPlus results, (from \href{https://www.ebi.ac.uk/amr/}{EBI AMR portal})
 \item \code{"kleborate"} : \code{\link[=import_kleborate]{import_kleborate()}} Kleborate output
 \item \code{"abricate"} : \code{\link[=import_abricate]{import_abricate()}} ABRicate output
 \item \code{"rgi"} : \code{\link[=import_rgi]{import_rgi()}} CARD RGI output

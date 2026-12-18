@@ -14,7 +14,7 @@ import_pheno(
 )
 }
 \arguments{
-\item{input}{A string representing a dataframe, or a path to an input file, containing the phenotype data in a supported format. These files may be downloaded from public sources such as the \href{https://www.ebi.ac.uk/amr/data/?view=experiments}{EBI AMR web browser}, \href{ftp://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/}{EBI FTP site}, or \href{https://www.ncbi.nlm.nih.gov/pathogens/ast}{NCBI browser}, or using the functions \code{\link[=download_ebi]{download_ebi()}}, \code{\link[=download_ncbi_pheno]{download_ncbi_pheno()}}, or \code{\link[=query_ncbi_bq_geno]{query_ncbi_bq_geno()}}; or the files may be exported from supported AST instruments.}
+\item{input}{A string representing a dataframe, or a path to an input file, containing the phenotype data in a supported format. These files may be downloaded from public sources such as the \href{https://www.ebi.ac.uk/amr/data/?view=experiments}{EBI AMR web browser}, \href{https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/}{EBI FTP site}, or \href{https://www.ncbi.nlm.nih.gov/pathogens/ast}{NCBI browser}, or using the functions \code{\link[=download_ebi]{download_ebi()}}, \code{\link[=download_ncbi_pheno]{download_ncbi_pheno()}}, or \code{\link[=query_ncbi_bq_geno]{query_ncbi_bq_geno()}}; or the files may be exported from supported AST instruments.}
 
 \item{format}{A string indicating the format of the data: \code{"ebi"} (default), \code{"ebi_web"}, \code{"ebi_ftp"}, \code{"ncbi"}, \code{"ncbi_biosample"}, \code{"vitek"}, \code{"microscan"}, \code{"phoenix"}, \code{"sensititre"}, or \code{"whonet"}. This determines which importer function the data is passed on to for processing (see below).}
 

@@ -52,7 +52,7 @@ A data frame with the processed AST data, including additional columns:
 }
 \description{
 This function imports an antibiotic susceptibility testing (AST) dataset that has been downloaded from the EBI AMR portal website (\url{https://www.ebi.ac.uk/amr/data/?view=experiments})
-Data downloaded from the EBI AMR Portal FTP site (\url{ftp://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/}), either directly or via the function \code{\link[=download_ebi]{download_ebi()}}, is formatted differently and can instead be processed using the \code{\link[=import_ebi_pheno_ftp]{import_ebi_pheno_ftp()}} function.
+Data downloaded from the EBI AMR Portal FTP site (\url{https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/}), either directly or via the function \code{\link[=download_ebi]{download_ebi()}}, is formatted differently and can instead be processed using the \code{\link[=import_ebi_pheno_ftp]{import_ebi_pheno_ftp()}} function.
 }
 \details{
 This function will process the data, and optionally interpret the results based on MIC or disk diffusion data. It assumes that the input file is a tab-delimited text file (e.g., TSV) or CSV (which may be compressed) and parses relevant columns (antibiotic names, species names, MIC or disk measures) into suitable classes using the AMR package. It optionally can use the AMR package to interpret MIC/disk zone measures into susceptibility phenotypes (SIR) based on EUCAST or CLSI guidelines (human breakpoints and/or ECOFF).

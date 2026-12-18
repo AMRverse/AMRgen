@@ -175,7 +175,7 @@ For more guidance on how to visulaise phenotypic data and combine it with genoty
 
 
 ## Option 2: Download data from EBI
-The `download_ebi` function lets you retrieve phenotype or genotype data (by setting `data ="genotype'`) from the [EBI AMR Portal](https://www.ebi.ac.uk/amr). Genotypes are called using AMRFinderPlus but processed by EBI. You can optionally filter the downloaded file to a specified genus or species, and a specific antibiotic (for phenotype data) or NCBI class/subclass (for genotype data; check the [NCBI AMR Class-Subclass Reference](https://github.com/ncbi/amr/wiki/class-subclass) for valid terms). The function can also reformat and re-interpret the retrieved results with the breakpoint standards of your choosing.
+The `download_ebi` function lets you retrieve phenotype or genotype data (by setting `data ="genotype'`) from the [EBI AMR Portal](https://www.ebi.ac.uk/amr/). Genotypes are called using AMRFinderPlus but processed by EBI. You can optionally filter the downloaded file to a specified genus or species, and a specific antibiotic (for phenotype data) or NCBI class/subclass (for genotype data; check the [NCBI AMR Class-Subclass Reference](https://github.com/ncbi/amr/wiki/class-subclass) for valid terms). The function can also reformat and re-interpret the retrieved results with the breakpoint standards of your choosing.
 
 Note that while NCBI and EBI AST databases have a lot of overlapping content, they are not identical and each includes biosamples that the other does not.
 

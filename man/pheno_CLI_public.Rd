@@ -23,7 +23,7 @@
 \source{
 \url{https://www.ncbi.nlm.nih.gov/pathogens/ast}
 
-\url{https://www.ebi.ac.uk/amr}
+\url{https://www.ebi.ac.uk/amr/}
 }
 \usage{
 pheno_CLI_public

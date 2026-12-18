@@ -172,7 +172,7 @@
 #' - `disk`: Disk diffusion zone diameter data, as class 'disk'.
 #' - `pheno_provided`, `pheno_eucast`, `pheno_clsi`, `ecoff`: S/I/R phenotypes as downloaded from EBI, and as re-interpreted from mic/disk measures against EUCAST 2024 breakpoints.
 #' - ...: Additional data columns from EBI.
-#' @source <https://www.ebi.ac.uk/amr>
+#' @source <https://www.ebi.ac.uk/amr/>
 "staph_pheno_ebi"
 
 
@@ -188,7 +188,7 @@
 #' - `mutation`: mutation within gene, parsed into HGVS nomenclature format from `amr_element_symbol` field in the downloaded file.
 #' - `marker.label`: label for genotype marker, combining `gene` and `mutation` information (deletion variants represented as `"gene:-"`).
 #' - ...: Additional data columns from EBI.
-#' @source <https://www.ebi.ac.uk/amr>
+#' @source <https://www.ebi.ac.uk/amr/>
 "staph_geno_ebi"
 
 
@@ -244,7 +244,7 @@
 #' - `mic`: MIC data, as class 'mic'.
 #' - `pheno_provided`: S/I/R phenotypes as downloaded from EBI.
 #' - ...: Additional data columns from EBI.
-#' @source <https://www.ebi.ac.uk/amr>
+#' @source <https://www.ebi.ac.uk/amr/>
 "pheno_eco_2075"
 
 
@@ -269,9 +269,9 @@
 #' Minimum inhibitory concentration (MIC) data for *Neisseria gonorrhoeae* isolates
 #' from three European Gonococcal Antimicrobial Surveillance Programme (Euro-GASP)
 #' genomic surveys (2013, 2018, 2020), from
-#' Harris *et al.* (2018) <https://doi.org/10.1016/S1473-3099(18)30225-1>,
-#' Sánchez-Busó *et al.* (2022) <https://doi.org/10.1016/S2666-5247(22)00044-1>, and
-#' Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>.
+#' Harris *et al.* (2018) \doi{10.1016/S1473-3099(18)30225-1},
+#' Sánchez-Busó *et al.* (2022) \doi{10.1016/S2666-5247(22)00044-1}, and
+#' Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1}.
 #'
 #' @format `eurogasp_pheno_raw` A data frame with 5,361 rows and 5 columns:
 #' - `id`: Sample identifier (ENA run accession).
@@ -318,9 +318,9 @@
 #' @source ENA projects [PRJEB9227](https://www.ebi.ac.uk/ena/browser/view/PRJEB9227),
 #' [PRJEB34068](https://www.ebi.ac.uk/ena/browser/view/PRJEB34068),
 #' [PRJEB58139](https://www.ebi.ac.uk/ena/browser/view/PRJEB58139).
-#' See also Harris *et al.* (2018) <https://doi.org/10.1016/S1473-3099(18)30225-1>,
-#' Sánchez-Busó *et al.* (2022) <https://doi.org/10.1016/S2666-5247(22)00044-1>, and
-#' Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>.
+#' See also Harris *et al.* (2018) \doi{10.1016/S1473-3099(18)30225-1},
+#' Sánchez-Busó *et al.* (2022) \doi{10.1016/S2666-5247(22)00044-1}, and
+#' Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1}.
 "eurogasp_geno_raw"
 
 
@@ -352,11 +352,11 @@
 #' [PRJNA1161034](https://www.ebi.ac.uk/ena/browser/view/PRJNA1161034),
 #' [PRJNA1189294](https://www.ebi.ac.uk/ena/browser/view/PRJNA1189294),
 #' [PRJNA1067895](https://www.ebi.ac.uk/ena/browser/view/PRJNA1067895).
-#' See also Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>,
-#' Day *et al.* (2022) <https://doi.org/10.2807/1560-7917.ES.2022.27.46.2200803>,
-#' Fifer *et al.* (2024) <https://doi.org/10.1093/jac/dkae369>,
-#' van der Veen *et al.* (2026) <https://doi.org/10.1093/cid/ciaf530>,
-#' Unemo *et al.* (2024) <https://doi.org/10.1093/jac/dkae176>.
+#' See also Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1},
+#' Day *et al.* (2022) \doi{10.2807/1560-7917.ES.2022.27.46.2200803},
+#' Fifer *et al.* (2024) \doi{10.1093/jac/dkae369},
+#' van der Veen *et al.* (2026) \doi{10.1093/cid/ciaf530},
+#' Unemo *et al.* (2024) \doi{10.1093/jac/dkae176}.
 "ngono_cro_pheno_raw"
 
 #' N. gonorrhoeae PBP2 Mutations Genotype Data Use Case 2
@@ -403,11 +403,11 @@
 #' [PRJNA1161034](https://www.ebi.ac.uk/ena/browser/view/PRJNA1161034),
 #' [PRJNA1189294](https://www.ebi.ac.uk/ena/browser/view/PRJNA1189294),
 #' [PRJNA1067895](https://www.ebi.ac.uk/ena/browser/view/PRJNA1067895).
-#' See also Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>,
-#' Day *et al.* (2022) <https://doi.org/10.2807/1560-7917.ES.2022.27.46.2200803>,
-#' Fifer *et al.* (2024) <https://doi.org/10.1093/jac/dkae369>,
-#' van der Veen *et al.* (2026) <https://doi.org/10.1093/cid/ciaf530>,
-#' Unemo *et al.* (2024) <https://doi.org/10.1093/jac/dkae176>.
+#' See also Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1},
+#' Day *et al.* (2022) \doi{10.2807/1560-7917.ES.2022.27.46.2200803},
+#' Fifer *et al.* (2024) \doi{10.1093/jac/dkae369},
+#' van der Veen *et al.* (2026) \doi{10.1093/cid/ciaf530},
+#' Unemo *et al.* (2024) \doi{10.1093/jac/dkae176}.
 "ngono_cro_geno_raw"
 
 
@@ -423,7 +423,7 @@
 #' - `Tetracycline`: MIC value in mg/L for tetracycline (numeric).
 #'
 #' @source ENA project [PRJEB83795](https://www.ebi.ac.uk/ena/browser/view/PRJEB83795).
-#' See Sánchez-Serrano *et al.* (2026) <https://doi.org/10.1016/j.cmi.2025.12.026>.
+#' See Sánchez-Serrano *et al.* (2026) \doi{10.1016/j.cmi.2025.12.026}.
 "ngono_tet_pheno_raw"
 
 
@@ -457,7 +457,7 @@
 #' - `Hierarchy node`: Gene hierarchy node name required for [import_amrfp].
 #'
 #' @source ENA BioProject [PRJEB83795](https://www.ebi.ac.uk/ena/browser/view/PRJEB83795).
-#' See Sánchez-Serrano *et al.* (2026) <https://doi.org/10.1016/j.cmi.2025.12.026>.
+#' See Sánchez-Serrano *et al.* (2026) \doi{10.1016/j.cmi.2025.12.026}.
 "ngono_tet_geno_raw"
 
 
@@ -468,9 +468,9 @@
 #' March 2026 using [compare_mic_with_eucast()]) compared with data from three
 #' European Gonococcal Antimicrobial
 #' Surveillance Programme (Euro-GASP) genomic surveys (2013, 2018, 2020), see
-#' Harris *et al.* (2018) <https://doi.org/10.1016/S1473-3099(18)30225-1>,
-#' Sánchez-Busó *et al.* (2022) <https://doi.org/10.1016/S2666-5247(22)00044-1>, and
-#' Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>.
+#' Harris *et al.* (2018) \doi{10.1016/S1473-3099(18)30225-1},
+#' Sánchez-Busó *et al.* (2022) \doi{10.1016/S2666-5247(22)00044-1}, and
+#' Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1}.
 #'
 #' @format `azm_comparison` A data frame with 20 rows and 3 columns:
 #' - `value`: MIC value
@@ -487,9 +487,9 @@
 #' March 2026 using [compare_mic_with_eucast()]) compared with data from three
 #' European Gonococcal Antimicrobial
 #' Surveillance Programme (Euro-GASP) genomic surveys (2013, 2018, 2020), see
-#' Harris *et al.* (2018) <https://doi.org/10.1016/S1473-3099(18)30225-1>,
-#' Sánchez-Busó *et al.* (2022) <https://doi.org/10.1016/S2666-5247(22)00044-1>, and
-#' Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>.
+#' Harris *et al.* (2018) \doi{10.1016/S1473-3099(18)30225-1},
+#' Sánchez-Busó *et al.* (2022) \doi{10.1016/S2666-5247(22)00044-1}, and
+#' Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1}.
 #'
 #' @format `cip_comparison` A data frame with 20 rows and 3 columns:
 #' - `value`: MIC value
@@ -506,9 +506,9 @@
 #' March 2026 using [compare_mic_with_eucast()]) compared with data from three
 #' European Gonococcal Antimicrobial
 #' Surveillance Programme (Euro-GASP) genomic surveys (2013, 2018, 2020), see
-#' Harris *et al.* (2018) <https://doi.org/10.1016/S1473-3099(18)30225-1>,
-#' Sánchez-Busó *et al.* (2022) <https://doi.org/10.1016/S2666-5247(22)00044-1>, and
-#' Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>.
+#' Harris *et al.* (2018) \doi{10.1016/S1473-3099(18)30225-1},
+#' Sánchez-Busó *et al.* (2022) \doi{10.1016/S2666-5247(22)00044-1}, and
+#' Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1}.
 #'
 #' @format `cro_comparison` A data frame with 14 rows and 3 columns:
 #' - `value`: MIC value
@@ -525,9 +525,9 @@
 #' March 2026 using [compare_mic_with_eucast()]) compared with data from three
 #' European Gonococcal Antimicrobial
 #' Surveillance Programme (Euro-GASP) genomic surveys (2013, 2018, 2020), see
-#' Harris *et al.* (2018) <https://doi.org/10.1016/S1473-3099(18)30225-1>,
-#' Sánchez-Busó *et al.* (2022) <https://doi.org/10.1016/S2666-5247(22)00044-1>, and
-#' Golparian *et al.* (2024) <https://doi.org/10.1016/S2666-5247(23)00370-1>.
+#' Harris *et al.* (2018) \doi{10.1016/S1473-3099(18)30225-1},
+#' Sánchez-Busó *et al.* (2022) \doi{10.1016/S2666-5247(22)00044-1}, and
+#' Golparian *et al.* (2024) \doi{10.1016/S2666-5247(23)00370-1}.
 #'
 #' @format `cfm_comparison` A data frame with 15 rows and 3 columns:
 #' - `value`: MIC value
@@ -557,7 +557,7 @@
 #' - `strain`: Sample identifier
 #' - ...: Kleborate results columns
 #' @source ENA BioProject [PRJEB10018](https://www.ebi.ac.uk/ena/browser/view/PRJEB10018).
-#' See David *et al.* (2019) <https://doi.org/10.1038/s41564-019-0492-8>.
+#' See David *et al.* (2019) \doi{10.1038/s41564-019-0492-8}.
 "kleborate_raw"
 
 #' Example Kleborate v3.1.3 Genotype Data from EuSCAPE project
@@ -568,7 +568,7 @@
 #' - `strain`: Sample identifier
 #' - ...: Kleborate results columns
 #' @source ENA BioProject [PRJEB10018](https://www.ebi.ac.uk/ena/browser/view/PRJEB10018).
-#' See David *et al.* (2019) <https://doi.org/10.1038/s41564-019-0492-8>.
+#' See David *et al.* (2019) \doi{10.1038/s41564-019-0492-8}.
 "kleborate_raw_v313"
 
 #' Table mapping Kleborate drug class columns
@@ -631,7 +631,7 @@
 #' - `pheno_provided`: S/I/R interpretation as provided in the raw input.
 #' - `spp_pheno`: Species identifier, interpreted from `Scientific name` using `as.mo`, used to interpret `ecoff` and `pheno` columns.
 #' @source <https://www.ncbi.nlm.nih.gov/pathogens/ast>
-#' @source <https://www.ebi.ac.uk/amr>
+#' @source <https://www.ebi.ac.uk/amr/>
 "pheno_CLI_public"
 
 
@@ -701,7 +701,7 @@
 #' - `cotrimoxazole`:  cotrimoxazole antimicrobial susceptibility phenotype (S/R)
 #' - `gentamicin`:  gentamicin antimicrobial susceptibility phenotype (S/R)
 #' - `meropenem`:  meropenem antimicrobial susceptibility phenotype (S/R)
-#' @source <https://github.com/joelewis101/blantyreESBL/raw/refs/heads/main/data/btESBL_pheno.rda>
+#' @source <https://github.com/joelewis101/blantyreESBL>
 "btESBL_pheno"
 
 
@@ -824,7 +824,7 @@
 #' - `ORF_ID`: Sample identifier
 #' - ...: RGI results columns
 #' @source ENA BioProject [PRJEB10018](https://www.ebi.ac.uk/ena/browser/view/PRJEB10018).
-#' See David *et al.* (2019) <https://doi.org/10.1038/s41564-019-0492-8>.
+#' See David *et al.* (2019) \doi{10.1038/s41564-019-0492-8}.
 "rgi_EuSCAPE_raw"
 
 
@@ -840,8 +840,8 @@
 #' - `% Coverage of reference`:  % Coverage of reference.
 #' - `% Identity to reference`:  % Identity to reference.
 #' - ...: Additional data columns from AMRFinderPlus
-#' @source [EBI AMR Portal](https://www.ebi.ac.uk/amr).
-#' See David *et al.* (2019) <https://doi.org/10.1038/s41564-019-0492-8>.
+#' @source [EBI AMR Portal](https://www.ebi.ac.uk/amr/).
+#' See David *et al.* (2019) \doi{10.1038/s41564-019-0492-8}.
 "kp_mero_amrfp"
 
 
@@ -858,6 +858,6 @@
 #' - `pheno_provided`: S/I/R interpretation as provided in the raw input.
 #' - `spp_pheno`: Species identifier, interpreted from `Scientific name` using `as.mo`, used to interpret `ecoff` and `pheno` columns.
 #' - ...: Additional data columns from EBI AMR Portal
-#' @source [EBI AMR Portal](https://www.ebi.ac.uk/amr).
-#' See David *et al.* (2019) <https://doi.org/10.1038/s41564-019-0492-8>.
+#' @source [EBI AMR Portal](https://www.ebi.ac.uk/amr/).
+#' See David *et al.* (2019) \doi{10.1038/s41564-019-0492-8}.
 "kp_mero_euscape"

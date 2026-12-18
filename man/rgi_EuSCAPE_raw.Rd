@@ -13,7 +13,7 @@
 }
 \source{
 ENA BioProject \href{https://www.ebi.ac.uk/ena/browser/view/PRJEB10018}{PRJEB10018}.
-See David \emph{et al.} (2019) \url{https://doi.org/10.1038/s41564-019-0492-8}.
+See David \emph{et al.} (2019) \doi{10.1038/s41564-019-0492-8}.
 }
 \usage{
 rgi_EuSCAPE_raw

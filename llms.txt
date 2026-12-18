@@ -213,6 +213,12 @@ ggplot2::autoplot(comparison)
 AMRgen includes a set of [vignettes](https://amrgen.org/articles/) to
 illustrate package functionality.
 
+The overview and task vignettes are included in the installed package
+and can be opened in R with `browseVignettes("AMRgen")`. The real-world
+example vignettes are only available on the [AMRgen
+website](https://amrgen.org/articles/), as they rely on large datasets
+and figures that would exceed the size limits of CRAN.
+
 For an overview of available functions, and how they can be used to
 analyse genotypic and phenotypic data together, see
 
@@ -228,7 +234,7 @@ Vignettes for specific tasks:
   Concordance](https://amrgen.org/articles/Concordance.html)
 
 Vignettes using real-world examples to illustrate more complex
-geno-pheno analyses:
+geno-pheno analyses (website only):
 
 - [Large-scale surveillance data for *Neisseria
   gonorrhoeae*](http://amrgen.org/articles/NeisseriaGonoExamples.md)
@@ -565,12 +571,19 @@ Example datasets for demonstration and reproducible analysis.
 
 ### Vignettes
 
+Overview and task vignettes, also included in the installed package.
+
 - [Analysing Geno-Pheno
   Data](https://amrgen.org/articles/AnalysingGenoPhenoData.md):
 - [Downloading geno-pheno data from NCBI and
   EBI](https://amrgen.org/articles/DownloadGenoPhenoData.md):
 - [Assessing geno-pheno
   concordance](https://amrgen.org/articles/Concordance.md):
+
+### Real-world examples
+
+Worked examples on real-world datasets, available on this website only.
+
 - [Example using large-scale regional/national surveillance
   data](https://amrgen.org/articles/NeisseriaGonoExamples.md):
 - [Example with custom stratification by isolate

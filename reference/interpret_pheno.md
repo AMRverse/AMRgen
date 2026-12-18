@@ -83,12 +83,12 @@ A copy of the input table, with additional columns:
   WT/NWT), based on the MIC or disk diffusion data.
 
 - `spp_pheno`: The species phenotype, formatted using the
-  [`AMR::as.mo()`](https://amr-for-r.org/reference/as.mo.html) function
+  [`as.mo()`](https://amr-for-r.org/reference/as.mo.html) function
   (either taken from field `spp_pheno` in the input table, or the single
   value specified by `species` parameter).
 
 - `drug`: The antibiotic used in the test, formatted using the
-  [`AMR::as.ab()`](https://amr-for-r.org/reference/as.ab.html) function
+  [`as.ab()`](https://amr-for-r.org/reference/as.ab.html) function
   (either taken from field `drug` in the input table, or the single
   value specified by `ab` parameter).
 

@@ -54,7 +54,7 @@ solo_ppv(
   specifying the drug of interest to filter phenotype data. The value
   must match one of the entries in the `drug` column of `pheno_table` or
   be coercible to a match using
-  [AMR::as.ab](https://amr-for-r.org/reference/as.ab.html).
+  [as.ab](https://amr-for-r.org/reference/as.ab.html).
 
 - geno_class:
 
@@ -164,7 +164,7 @@ solo_ppv(
   should be the phenotype categories (e.g., `"R"`, `"I"`, `"S"`), and
   the values should be valid colour names or hexadecimal colour codes.
   Default values are those used in the AMR package
-  [`AMR::scale_fill_sir()`](https://amr-for-r.org/reference/plot.html).
+  [`scale_fill_sir()`](https://amr-for-r.org/reference/plot.html).
 
 - colours_ppv:
 

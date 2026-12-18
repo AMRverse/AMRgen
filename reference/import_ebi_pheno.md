@@ -95,19 +95,17 @@ A data frame with the processed AST data, including additional columns:
   `phenotype-BioSample_ID` or specified column).
 
 - `spp_pheno`: The species phenotype, formatted using the
-  [`AMR::as.mo()`](https://amr-for-r.org/reference/as.mo.html) function.
+  [`as.mo()`](https://amr-for-r.org/reference/as.mo.html) function.
 
 - `drug`: The antibiotic used in the test, formatted using the
-  [`AMR::as.ab()`](https://amr-for-r.org/reference/as.ab.html) function.
+  [`as.ab()`](https://amr-for-r.org/reference/as.ab.html) function.
 
 - `mic`: The minimum inhibitory concentration (MIC) value, formatted
-  using the
-  [`AMR::as.mic()`](https://amr-for-r.org/reference/as.mic.html)
+  using the [`as.mic()`](https://amr-for-r.org/reference/as.mic.html)
   function.
 
 - `disk`: The disk diffusion measurement (in mm), formatted using the
-  [`AMR::as.disk()`](https://amr-for-r.org/reference/as.disk.html)
-  function.
+  [`as.disk()`](https://amr-for-r.org/reference/as.disk.html) function.
 
 - `method`: The AST method (e.g., `"broth dilution"`,
   `"disk diffusion"`, `"Etest"`, `"agar dilution"`). Expected values are

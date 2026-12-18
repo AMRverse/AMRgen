@@ -92,19 +92,17 @@ A data frame with the processed AST data, including additional columns:
   specified column).
 
 - `spp_pheno`: The species phenotype, formatted using the
-  [`AMR::as.mo()`](https://amr-for-r.org/reference/as.mo.html) function.
+  [`as.mo()`](https://amr-for-r.org/reference/as.mo.html) function.
 
 - `drug`: The antibiotic used in the test, formatted using the
-  [`AMR::as.ab()`](https://amr-for-r.org/reference/as.ab.html) function.
+  [`as.ab()`](https://amr-for-r.org/reference/as.ab.html) function.
 
 - `mic`: The minimum inhibitory concentration (MIC) value, formatted
-  using the
-  [`AMR::as.mic()`](https://amr-for-r.org/reference/as.mic.html)
+  using the [`as.mic()`](https://amr-for-r.org/reference/as.mic.html)
   function.
 
 - `disk`: The disk diffusion measurement (in mm), formatted using the
-  [`AMR::as.disk()`](https://amr-for-r.org/reference/as.disk.html)
-  function.
+  [`as.disk()`](https://amr-for-r.org/reference/as.disk.html) function.
 
 - `method`: The AST method (e.g., `"broth dilution"`,
   `"disk diffusion"`, `"Etest"`, `"agar dilution"`). Expected values are
@@ -196,7 +194,7 @@ head(pheno)
 #> 2 SAMN05729964 CIP   64.00    NA   R           NWT  CLSI      Etest     Etest   
 #> 3 SAMN10620111 CIP  >=4.00    NA   R           NWT  CLSI      broth di… NA      
 #> 4 SAMN10620168 CIP  >=4.00    NA   R           NWT  CLSI      broth di… NA      
-#> 5 SAMN10620104 CIP  <=0.25    NA   S            NI  CLSI      broth di… NA      
+#> 5 SAMN10620104 CIP  <=0.25    NA   NI           NI  CLSI      broth di… NA      
 #> 6 SAMN10620102 CIP  >=4.00    NA   R           NWT  CLSI      broth di… NA      
 #> # ℹ 24 more variables: pheno_provided <sir>, spp_pheno <mo>,
 #> #   `Organism group` <chr>, `Scientific name` <chr>, `Isolation type` <chr>,

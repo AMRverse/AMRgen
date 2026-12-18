@@ -66,7 +66,7 @@ get_binary_matrix(
   A character string specifying the drug of interest to filter phenotype
   data. The value must match one of the entries in the `drug` column of
   `pheno_table` or be coercible to a match using
-  [AMR::as.ab](https://amr-for-r.org/reference/as.ab.html).
+  [as.ab](https://amr-for-r.org/reference/as.ab.html).
 
 - geno_class:
 

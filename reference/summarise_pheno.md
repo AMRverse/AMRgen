@@ -35,7 +35,7 @@ summarise_pheno(
   Character. Name of the column containing drug agent identifiers.
   Default is `"drug"`. If this is of class 'ab' the entries will be
   annotated with their full antibiotic names, converted using
-  [AMR::as.ab](https://amr-for-r.org/reference/as.ab.html). If this is
+  [as.ab](https://amr-for-r.org/reference/as.ab.html). If this is
   desired behaviour but the class is not 'ab', set `force_ab=TRUE`.
 
 - mic_col:
@@ -69,7 +69,7 @@ summarise_pheno(
 
   Logical. If `TRUE`, attempts to convert entries in `drug_col` to
   antibiotic names using
-  [AMR::as.ab](https://amr-for-r.org/reference/as.ab.html) even if this
+  [as.ab](https://amr-for-r.org/reference/as.ab.html) even if this
   column is not of class `"ab"` Default is `FALSE`.
 
 ## Value

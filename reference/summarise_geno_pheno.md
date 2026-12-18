@@ -59,7 +59,7 @@ summarise_geno_pheno(
   Character. Name of the column in the phenotype table containing drug
   agent identifiers. Default is `"drug"`. Entries will be annotated with
   their full antibiotic names, converted using
-  [`AMR::as.ab()`](https://amr-for-r.org/reference/as.ab.html). If the
+  [`as.ab()`](https://amr-for-r.org/reference/as.ab.html). If the
   genotype table contains a column indicating individual agents it
   should share this same name.
 

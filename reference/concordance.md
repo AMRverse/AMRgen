@@ -202,7 +202,7 @@ report without 95% CIs).
 [`solo_ppv()`](https://amrgen.org/reference/solo_ppv.md),
 [`amr_ppv()`](https://amrgen.org/reference/amr_ppv.md),
 [`amr_logistic()`](https://amrgen.org/reference/amr_logistic.md),
-[yardstick::yardstick](https://yardstick.tidymodels.org/reference/yardstick-package.html)
+[yardstick](https://yardstick.tidymodels.org/reference/yardstick-package.html)
 
 ## Examples
 

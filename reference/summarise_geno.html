@@ -68,7 +68,7 @@
 
 
 <dt id="arg-drug-col">drug_col<a class="anchor" aria-label="anchor" href="#arg-drug-col"></a></dt>
-<dd><p>Character. Name of the column containing drug agent identifiers. Default is <code>"drug"</code>. If this is of class 'ab' the entries will be annotated with their full antibiotic names, converted using <a href="https://amr-for-r.org/reference/as.ab.html" class="external-link">AMR::as.ab</a>. If this is desired behaviour but the class is not 'ab', set <code>force_ab=TRUE</code>.</p></dd>
+<dd><p>Character. Name of the column containing drug agent identifiers. Default is <code>"drug"</code>. If this is of class 'ab' the entries will be annotated with their full antibiotic names, converted using <a href="https://amr-for-r.org/reference/as.ab.html" class="external-link">as.ab</a>. If this is desired behaviour but the class is not 'ab', set <code>force_ab=TRUE</code>.</p></dd>
 
 
 <dt id="arg-class-col">class_col<a class="anchor" aria-label="anchor" href="#arg-class-col"></a></dt>
@@ -84,7 +84,7 @@
 
 
 <dt id="arg-force-ab">force_ab<a class="anchor" aria-label="anchor" href="#arg-force-ab"></a></dt>
-<dd><p>Logical. If <code>TRUE</code>, attempts to convert entries in <code>drug_col</code> to antibiotic names using <a href="https://amr-for-r.org/reference/as.ab.html" class="external-link">AMR::as.ab</a> even if this column is not of class <code>"ab"</code> Default is <code>FALSE</code>.</p></dd>
+<dd><p>Logical. If <code>TRUE</code>, attempts to convert entries in <code>drug_col</code> to antibiotic names using <a href="https://amr-for-r.org/reference/as.ab.html" class="external-link">as.ab</a> even if this column is not of class <code>"ab"</code> Default is <code>FALSE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

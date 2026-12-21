@@ -14,6 +14,8 @@
 #  the Free Software Foundation.                                        #
 # ===================================================================== #
 
-test_that("multiplication works", {
-  expect_equal(2 * 2, 4)
-})
+
+# Several AMRgen functions print their plots as a side effect. Send all
+# graphics to a null device, so that running the tests does not leave an
+# Rplots.pdf behind in this folder.
+grDevices::pdf(NULL)

@@ -274,8 +274,21 @@ print.model_summary <- function(x, ...) {
 #' # Plot model summary
 #' ggplot2::autoplot(model_details)
 glm_details <- function(model) {
-  # get CI data
-  ci <- stats::confint(model) %>%
+  # get CI data; profile likelihood intervals cannot be computed under
+  # (quasi-)separation, in which case fall back to Wald intervals
+  ci <- tryCatch(
+    stats::confint(model),
+    error = function(e) {
+      warning("Profile likelihood confidence intervals could not be computed (",
+        conditionMessage(e), "), so Wald intervals are reported instead. ",
+        "This usually indicates separation in the data; consider Firth's penalised ",
+        "regression via logistf::logistf() and logistf_details() instead.",
+        call. = FALSE
+      )
+      stats::confint.default(model)
+    }
+  )
+  ci <- ci %>%
     as_tibble(rownames = "marker") %>%
     rename(ci.lower = `2.5 %`, ci.upper = `97.5 %`)
 
@@ -300,7 +313,7 @@ glm_details <- function(model) {
 #' @importFrom dplyr filter full_join
 #' @return A list containing:
 #' - `combined`: A merged data frame of logistic regression and PPV statistics.
-#' - `plot`: A ggplot object showing the relationship between model estimates and PPV.
+#' - `plot`: A ggplot object showing the relationship between model estimates and PPV, or `NULL` if `plot = FALSE`.
 #' @export
 #' @examples
 #' \dontrun{
@@ -323,6 +336,7 @@ merge_logreg_soloppv <- function(model, solo_stats, title = NULL, plot = TRUE) {
     full_join(solo_stats, by = "marker", suffix = c(".est", ".ppv")) %>%
     filter(marker != "(Intercept)")
 
+  to_plot <- NULL
   if (plot) {
     to_plot <- plot_combined_stats(combined, title = paste(title))
     print(to_plot)

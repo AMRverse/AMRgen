@@ -748,17 +748,20 @@ concordance_from_tables <- function(pheno_table,
   if (!is.null(pred_ecoff) && pred_ecoff %in% colnames(obs_pred)) {
     if (!is.null(true_ecoff_col) && true_ecoff_col %in% colnames(obs_pred)) {
       # we have observed and pred for NWT, proceed
+      # predictions may be coded as NWT/WT (as output by import_amrrules_predictions())
+      # or as nonwildtype/wildtype (raw AMRrules output); a missing prediction is
+      # taken as wildtype, in line with missing S/I/R predictions being taken as S
       obs_pred <- obs_pred %>%
-        mutate(!!sym(pred_ecoff) := if_else(is.na(!!sym(pred_ecoff)), "NWT", !!sym(pred_ecoff))) %>%
+        mutate(predNWT = case_when(
+          is.na(!!sym(pred_ecoff)) ~ 0,
+          as.character(!!sym(pred_ecoff)) %in% c("NWT", "nonwildtype") ~ 1,
+          as.character(!!sym(pred_ecoff)) %in% c("WT", "wildtype") ~ 0,
+          TRUE ~ NA
+        )) %>%
+        mutate(!!sym(pred_ecoff) := if_else(is.na(!!sym(pred_ecoff)), "WT", as.character(!!sym(pred_ecoff)))) %>%
         mutate(NWT = case_when(
           !!sym(true_ecoff_col) == "NWT" ~ 1,
           !!sym(true_ecoff_col) == "WT" ~ 0,
-          TRUE ~ NA
-        )) %>%
-        mutate(predNWT = case_when(
-          !!sym(pred_ecoff) == "nonwildtype" ~ 1,
-          !!sym(pred_ecoff) == "wildtype" ~ 0,
-          is.na(!!sym(pred_ecoff)) ~ 0,
           TRUE ~ NA
         ))
       drugs_NWT <- obs_pred %>%
@@ -826,6 +829,7 @@ concordance_from_tables <- function(pheno_table,
     }
   }
 
+  metrics <- concordance_metrics
   if (nrow(concordance_metrics) > 0) {
     metrics <- concordance_metrics %>% pivot_wider(names_from = metric, values_from = estimate)
   }

@@ -44,13 +44,14 @@ eucast_supported_ab_distributions <- function(...) {
     select_names_AMR <- ab_lookup$index
     names(select_names_AMR) <- as.character(ab_lookup$ab_abbrev)
     AMRgen_env$eucast_ab_select_list <- select_names_AMR
+    AMRgen_env$eucast_ab_lookup <- ab_lookup
     if (interactive()) message("OK")
   }
 
   if (isTRUE(list(...)$invisible)) {
     return(invisible())
   }
-  return(ab_lookup)
+  return(AMRgen_env$eucast_ab_lookup)
 }
 
 #' Get and Compare Antimicrobial Wild Type Distributions from EUCAST

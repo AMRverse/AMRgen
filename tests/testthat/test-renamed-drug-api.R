@@ -14,6 +14,9 @@
 #  the Free Software Foundation.                                        #
 # ===================================================================== #
 
+# These tests are not run on CRAN, to keep the CRAN check time short.
+skip_on_cran()
+
 test_that("get_binary_matrix supports drug, pheno_drug, and geno_class", {
   pheno_table <- dplyr::tibble(
     id = c("s1", "s2"),

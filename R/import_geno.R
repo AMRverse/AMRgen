@@ -238,7 +238,7 @@ import_amrfp <- function(input_table,
 #' }
 import_amrfp_ebi_ftp <- function(input_table) {
   input_table <- process_input(input_table) %>%
-    rename(id2 = id) # to avoid clash when creating id from BioSample_ID via import_amrfp
+    rename(any_of(c(id2 = "id"))) # to avoid clash when creating id from BioSample_ID via import_amrfp
 
   input_table <- import_amrfp(input_table,
     sample_col = "BioSample_ID",
@@ -288,6 +288,8 @@ import_amrfp_ebi_web <- function(input_table) {
   input_table <- process_input(input_table)
 
   colnames(input_table) <- sub("genotype-", "", colnames(input_table))
+  # to avoid clash when creating id from BioSample_ID via import_amrfp
+  input_table <- input_table %>% rename(any_of(c(id2 = "id")))
 
   input_table <- import_amrfp(input_table,
     sample_col = "BioSample_ID",
@@ -1018,8 +1020,8 @@ import_geno <- function(input,
 # registry of geno data import functions, to be dispatched via import_geno()
 .geno_importers <- list(
   amrfp = "import_amrfp",
-  ebi_ftp = "import_amrfp_ebi_web",
-  ebi_web = "import_amrfp_ebi_ftp",
+  ebi_ftp = "import_amrfp_ebi_ftp",
+  ebi_web = "import_amrfp_ebi_web",
   kleborate = "import_kleborate",
   abricate = "import_abricate",
   rgi = "import_rgi"

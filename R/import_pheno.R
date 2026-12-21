@@ -577,10 +577,10 @@ import_ncbi_pheno <- function(input, sample_col = "BioSample", source = NULL, sp
     if ("intermediate" %in% ast$`Resistance phenotype`) {
       message('Manually setting `pheno_provided` to "I" where `Resistance phenotype` was "intermediate"')
       ast <- ast %>%
-        mutate(pheno_provided = if_else(`Resistance phenotype` == "intermediate",
+        mutate(pheno_provided = as.sir(if_else(`Resistance phenotype` == "intermediate",
           "I",
           `Resistance phenotype`
-        ))
+        )))
     }
   } else {
     warning("Expected phenotype SIR column 'Resistance phenotype' not found in input")
@@ -717,11 +717,12 @@ import_ebi_pheno <- function(input, sample_col = "phenotype-BioSample_ID", sourc
 
   # parse disk data
   if ("phenotype-gen_measurement" %in% colnames(ast)) {
+    # as.disk() does not accept units, so strip 'mm' before conversion
     ast <- ast %>%
-      mutate(disk = if_else(grepl("mm", `phenotype-gen_measurement`),
-        as.disk(`phenotype-gen_measurement`), NA
-      )) %>%
-      mutate(disk = as.disk(disk))
+      mutate(disk = as.disk(if_else(grepl("mm", `phenotype-gen_measurement`, fixed = TRUE),
+        trimws(gsub("mm", "", `phenotype-gen_measurement`, fixed = TRUE)),
+        NA_character_
+      )))
   } else {
     ast <- ast %>% mutate(disk = as.disk(NA))
     message("No disk data (units 'mm') found in input")
@@ -730,10 +731,10 @@ import_ebi_pheno <- function(input, sample_col = "phenotype-BioSample_ID", sourc
   # parse mic data
   if ("phenotype-gen_measurement" %in% colnames(ast)) {
     ast <- ast %>%
-      mutate(mic = if_else(grepl("mg/L", `phenotype-gen_measurement`),
-        as.mic(`phenotype-gen_measurement`), NA
-      )) %>%
-      mutate(mic = as.mic(mic))
+      mutate(mic = as.mic(if_else(grepl("mg/L", `phenotype-gen_measurement`, fixed = TRUE),
+        `phenotype-gen_measurement`,
+        NA_character_
+      )))
   } else {
     ast <- ast %>% mutate(mic = as.mic(NA))
     message("No MIC data (units 'mg/L') found in input")
@@ -2290,7 +2291,7 @@ import_sirscan_pheno <- function(
   species = NULL,
   ab = NULL,
   instrument_guideline = NULL,
-  sirscan_codes = sirscan_codes,
+  sirscan_codes = AMRgen::sirscan_codes,
   interpret_eucast = FALSE,
   interpret_clsi = FALSE,
   interpret_ecoff = FALSE
@@ -2529,9 +2530,9 @@ import_sirscan_pheno <- function(
 #' head(staph_pheno_ncbi_cloud_raw)
 #' pheno <- import_pheno(staph_pheno_ncbi_cloud_raw, format = "ncbi")
 #'
-#' # import NCBI data where biosample column has been renamed to 'id'
+#' # import NCBI BioSample data previously downloaded with download_ncbi_pheno()
 #' head(staph_pheno_ncbi_raw)
-#' import_pheno(staph_pheno_ncbi_raw, "ncbi", sample_col = "id")
+#' pheno <- import_pheno(staph_pheno_ncbi_raw, format = "ncbi_biosample")
 #'
 #' # import NCBI data and re-interpret resistance (S/I/R) and WT/NWT (vs ECOFF)
 #' head(ecoli_pheno_raw)

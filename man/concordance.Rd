@@ -78,7 +78,7 @@ logistic regression p-value >= this value. Requires \code{logreg_results}.}
 \value{
 An S3 object of class \code{"amr_concordance"}, a list containing:
 \itemize{
-\item \code{conf_mat}: Named list of yardstick confusion matrix objects (e.g.
+\item \code{conf_mat}: Named list of confusion matrices as \link{table} objects, with predictions in rows and truth in columns (e.g.
 \verb{list(R = <cm>, NWT = <cm>)}).
 \item \code{metrics}: A tibble with columns \code{outcome}, \code{metric}, \code{estimate}.
 \item \code{data}: The input binary matrix with added \code{R_pred} and/or \code{NWT_pred} columns.
@@ -99,7 +99,7 @@ predictive value (PPV);  predictions from a logistic regression model; or a
 user-defined field providing predictions).
 This genotypic prediction is then
 compared to the observed phenotypes using standard classification metrics
-(via the \code{yardstick} pkg) and AMR-specific error rates (major error, ME
+and AMR-specific error rates (major error, ME
 and very major error, VME) per ISO 20776-2 (and see
 \href{https://www.fda.gov/medical-devices/guidance-documents-medical-devices-and-radiation-emitting-products/antimicrobial-susceptibility-test-ast-systems-class-ii-special-controls-guidance-industry-and-fda}{FDA definitions}).
 Supports evaluating both R and NWT outcomes
@@ -127,8 +127,9 @@ outcome PPV >= \code{ppv_threshold} are predicted positive. The unique individua
 markers contributing to passing combinations are reported in \code{markers_used}.
 
 Standard metrics (sensitivity, specificity, PPV, NPV, accuracy, kappa,
-F-measure) are calculated using pkg \code{yardstick}. AMR-specific error rates are
-computed internally:
+F-measure) are calculated from the confusion matrix, with resistance (\code{1}) as
+the positive class. Kappa is Cohen's unweighted kappa and the F-measure is
+the F1 score. AMR-specific error rates are computed as:
 \itemize{
 \item \strong{VME} (Very Major Error): FN / (TP + FN) = 1 - sensitivity. Proportion of
 truly resistant isolates not predicted as such from genotype.
@@ -204,5 +205,5 @@ result$data \%>\% count(R_pred, pheno)
 }
 }
 \seealso{
-\code{\link[=get_binary_matrix]{get_binary_matrix()}}, \code{\link[=solo_ppv]{solo_ppv()}}, \code{\link[=amr_ppv]{amr_ppv()}}, \code{\link[=amr_logistic]{amr_logistic()}}, \link[yardstick:yardstick]{yardstick}
+\code{\link[=get_binary_matrix]{get_binary_matrix()}}, \code{\link[=solo_ppv]{solo_ppv()}}, \code{\link[=amr_ppv]{amr_ppv()}}, \code{\link[=amr_logistic]{amr_logistic()}}
 }

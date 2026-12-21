@@ -36,8 +36,6 @@
 #' @param interpret_clsi (Optional) Logical specifying whether to re-interpret the susceptibility phenotype (SIR) for each row based on the MIC or disk diffusion values, against CLSI human breakpoints. These will be reported in a new column `pheno_clsi`, of class `sir`. Only used when downloading phenotype data, with reformat set to `TRUE`.
 #' @param interpret_ecoff (Optional) Logical specifying whether to re-interpret the wildtype vs nonwildtype status for each row based on the MIC or disk diffusion values, against epidemiological cut-off (ECOFF) values. These will be reported in a new column `ecoff`, of class `sir` and coded as `R` (nonwildtype) or `S` (wildtype). Only used when downloading phenotype data, with reformat set to `TRUE`.
 #' @param release (Optional) String specifying the data release to download (default NULL, will pull latest release).
-#' @importFrom arrow read_parquet
-#' @importFrom RCurl getBinaryURL getURL
 #' @return A data frame containing the phenotype or genotype data retrieved from EBI, optionally reformatted to AMRgen standard formats and classes.
 #' @export
 #' @examples
@@ -114,6 +112,8 @@ download_ebi <- function(data = "phenotype",
                          interpret_eucast = FALSE,
                          interpret_clsi = FALSE,
                          interpret_ecoff = FALSE) {
+  check_suggested("arrow", "download_ebi")
+
   # EBI source url
   ebi_url <- "https://ftp.ebi.ac.uk/pub/databases/amr_portal/releases/"
 
@@ -125,11 +125,9 @@ download_ebi <- function(data = "phenotype",
     user_release <- release
     message(" Requesting data from user-specified release ", user_release)
   } else {
-    # get list of releases
-    folders <- str_split(RCurl::getURL(ebi_url, dirlistonly = TRUE), "\n")[[1]]
     # get latest
     release_list_url <- paste0(ebi_url, "releases.yml")
-    lines <- RCurl::getURL(release_list_url) %>% readr::read_lines()
+    lines <- readr::read_lines(release_list_url)
     user_release <- sub("latest: ", "", lines[1])
     message("...Requesting data from latest release ", user_release)
   }

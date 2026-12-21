@@ -83,19 +83,9 @@ importFrom(AMR,
   scale_fill_sir,
   scale_y_mic
 )
-importFrom(RCurl,
-  getBinaryURL,
-  getURL
-)
-importFrom(XML,xmlToList)
-importFrom(arrow,read_parquet)
-importFrom(bigrquery,
-  bq_project_query,
-  bq_table_download
-)
-importFrom(cli,ansi_has_hyperlink_support)
 importFrom(dplyr,
   "%>%",
+  .data,
   across,
   all_of,
   anti_join,
@@ -132,12 +122,10 @@ importFrom(dplyr,
   slice_head,
   starts_with,
   summarise,
+  sym,
+  tibble,
   ungroup,
   where
-)
-importFrom(forcats,
-  fct_relevel,
-  fct_rev
 )
 importFrom(ggplot2,
   aes,
@@ -184,20 +172,12 @@ importFrom(ggplot2,
   ylab,
   ylim
 )
-importFrom(jsonlite,write_json)
 importFrom(logistf,logistf)
-importFrom(methods,is)
 importFrom(patchwork,
   plot_annotation,
   plot_layout,
   plot_spacer,
   wrap_plots
-)
-importFrom(purrr,
-  map,
-  map_chr,
-  modify_tree,
-  pluck
 )
 importFrom(readr,
   locale,
@@ -205,44 +185,11 @@ importFrom(readr,
   read_tsv,
   write_tsv
 )
-importFrom(rentrez,
-  entrez_fetch,
-  entrez_search
-)
-importFrom(rlang,
-  ":=",
-  .data,
-  is_string,
-  sym
-)
-importFrom(rsample,
-  analysis,
-  bootstraps
-)
-importFrom(rvest,
-  html_attr,
-  html_children,
-  html_element,
-  html_table,
-  html_text,
-  read_html
-)
 importFrom(stats,
   glm,
   median,
   predict,
   quantile
-)
-importFrom(stringr,
-  str_match,
-  str_remove_all,
-  str_split,
-  str_trim
-)
-importFrom(tibble,
-  add_column,
-  as_tibble,
-  tibble
 )
 importFrom(tidyr,
   matches,
@@ -251,14 +198,4 @@ importFrom(tidyr,
   separate,
   separate_longer_delim,
   unite
-)
-importFrom(yardstick,
-  accuracy,
-  conf_mat,
-  f_meas,
-  kap,
-  npv,
-  ppv,
-  sens,
-  spec
 )

@@ -501,7 +501,11 @@ import_rgi <- function(input_table,
   in_table <- left_join(in_table, rgi_short_name, by = c("Model_ID" = "Model ID")) %>%
     mutate(id = sub(paste0(sample_id_sep, ".*"), "", .data[[orf_id_col]]))
 
-  in_table[(in_table == "n/a") | (in_table == "")] <- NA
+  # set "n/a" and empty values to NA, column by column (much faster than comparing the whole data frame)
+  in_table[] <- lapply(in_table, function(col) {
+    if (is.character(col) || is.factor(col)) col[as.character(col) %in% c("n/a", "")] <- NA
+    col
+  })
 
   # Exclude Loose parameter
   if (exclude_loose) { # exclude Loose hits
@@ -580,9 +584,10 @@ import_rgi <- function(input_table,
       mutate(
         drug_to_parse = if_else(!is.na(drug_internal), NA, !!sym(antibiotic_col))
       ) %>%
+      # translate each unique value only once, as AMR::as.ab() is costly on long vectors
       mutate(
-        drug = AMR::as.ab(drug_to_parse),
-        drug_class_agent = AMR::ab_group(drug_to_parse)
+        drug = ab_unique(drug_to_parse, AMR::as.ab),
+        drug_class_agent = ab_unique(drug_to_parse, AMR::ab_group)
       ) %>%
       mutate(
         drug = coalesce(drug_internal, as.character(drug)),

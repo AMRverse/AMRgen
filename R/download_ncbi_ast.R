@@ -189,15 +189,8 @@ download_ncbi_pheno <- function(species,
         # add col names here to prevent data mismatches when binding rows
         names(temp_entry) <- c(as.character(data_names))
 
-        # Extract BioProject accession while accounting for two varying flattened
-        # xml node structures with duplicated identifiers
-        bioproj <- purrr::pluck(data_list[record], "BioSample", "Links", 2, "Link", ".attrs", 3, .default = NA)
-
-        if (is.na(bioproj)) {
-          bioproj <- purrr::pluck(data_list[record], "BioSample", "Links", "Link", ".attrs", 3, .default = NA)
-        } else {
-          bioproj <- NA # when no data listed - very rare
-        }
+        # Extract BioProject accession from the record's links
+        bioproj <- get_bioproject_accession(data_list[[record]])
 
         # Extract organism name while accounting for two varied flattened
         # xml node structures
@@ -255,4 +248,24 @@ download_ncbi_pheno <- function(species,
 
   # return data
   return(all_ast_data)
+}
+
+# Get the BioProject accession from a BioSample record flattened with XML::xmlToList().
+# A record can hold several <Link> elements (e.g. to a URL or another database), so
+# the link targeting "bioproject" is selected explicitly. Returns NA if there is none.
+get_bioproject_accession <- function(biosample_record) {
+  links <- biosample_record$Links
+  if (is.null(links)) {
+    return(NA_character_)
+  }
+  for (link in links) {
+    attrs <- if (is.list(link)) link$.attrs else NULL
+    if (!is.null(attrs) && identical(unname(attrs["target"]), "bioproject")) {
+      label <- unname(attrs["label"])
+      if (!is.na(label) && nzchar(label)) {
+        return(label)
+      }
+    }
+  }
+  NA_character_
 }

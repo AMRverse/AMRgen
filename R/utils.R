@@ -368,3 +368,11 @@ fct_last <- function(x, level) {
   lvls <- levels(x)
   factor(x, levels = c(setdiff(lvls, level), intersect(lvls, level)))
 }
+
+# apply an AMR translation function (such as AMR::as.ab() or AMR::ab_group()) to the
+# unique values of x only and map the results back, which is much faster for long
+# vectors with many repeated values
+ab_unique <- function(x, FUN, ...) {
+  ux <- unique(x)
+  FUN(ux, ...)[match(x, ux)]
+}

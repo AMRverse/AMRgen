@@ -9,7 +9,7 @@ predictive value (PPV);  predictions from a logistic regression model; or a
 user-defined field providing predictions).
 This genotypic prediction is then
 compared to the observed phenotypes using standard classification metrics
-(via the yardstick pkg) and AMR-specific error rates (major error, ME
+and AMR-specific error rates (major error, ME
 and very major error, VME) per ISO 20776-2 (and see
 FDA definitions).
 Supports evaluating both R and NWT outcomes
@@ -23,7 +23,7 @@ predictive value (PPV);  predictions from a logistic regression model; or a
 user-defined field providing predictions).
 This genotypic prediction is then
 compared to the observed phenotypes using standard classification metrics
-(via the yardstick pkg) and AMR-specific error rates (major error, ME
+and AMR-specific error rates (major error, ME
 and very major error, VME) per ISO 20776-2 (and see
 FDA definitions).
 Supports evaluating both R and NWT outcomes
@@ -72,7 +72,7 @@ predictive value (PPV);  predictions from a logistic regression model; or a
 user-defined field providing predictions).
 This genotypic prediction is then
 compared to the observed phenotypes using standard classification metrics
-(via the <code>yardstick</code> pkg) and AMR-specific error rates (major error, ME
+and AMR-specific error rates (major error, ME
 and very major error, VME) per ISO 20776-2 (and see
 <a href="https://www.fda.gov/medical-devices/guidance-documents-medical-devices-and-radiation-emitting-products/antimicrobial-susceptibility-test-ast-systems-class-ii-special-controls-guidance-industry-and-fda" class="external-link">FDA definitions</a>).
 Supports evaluating both R and NWT outcomes
@@ -184,7 +184,7 @@ logistic regression p-value &gt;= this value. Requires <code>logreg_results</cod
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An S3 object of class <code>"amr_concordance"</code>, a list containing:</p><ul><li><p><code>conf_mat</code>: Named list of yardstick confusion matrix objects (e.g.
+    <p>An S3 object of class <code>"amr_concordance"</code>, a list containing:</p><ul><li><p><code>conf_mat</code>: Named list of confusion matrices as <a href="https://rdrr.io/r/base/table.html" class="external-link">table</a> objects, with predictions in rows and truth in columns (e.g.
 <code>list(R = &lt;cm&gt;, NWT = &lt;cm&gt;)</code>).</p></li>
 <li><p><code>metrics</code>: A tibble with columns <code>outcome</code>, <code>metric</code>, <code>estimate</code>.</p></li>
 <li><p><code>data</code>: The input binary matrix with added <code>R_pred</code> and/or <code>NWT_pred</code> columns.</p></li>
@@ -212,8 +212,9 @@ combination identifier matches any entry in <code>ppv_results$summary</code> wit
 outcome PPV &gt;= <code>ppv_threshold</code> are predicted positive. The unique individual
 markers contributing to passing combinations are reported in <code>markers_used</code>.</p>
 <p>Standard metrics (sensitivity, specificity, PPV, NPV, accuracy, kappa,
-F-measure) are calculated using pkg <code>yardstick</code>. AMR-specific error rates are
-computed internally:</p><ul><li><p><strong>VME</strong> (Very Major Error): FN / (TP + FN) = 1 - sensitivity. Proportion of
+F-measure) are calculated from the confusion matrix, with resistance (<code>1</code>) as
+the positive class. Kappa is Cohen's unweighted kappa and the F-measure is
+the F1 score. AMR-specific error rates are computed as:</p><ul><li><p><strong>VME</strong> (Very Major Error): FN / (TP + FN) = 1 - sensitivity. Proportion of
 truly resistant isolates not predicted as such from genotype.</p></li>
 <li><p><strong>ME</strong> (Major Error): FP / (TN + FP) = 1 - specificity. Proportion of
 truly susceptible isolates incorrectly predicted resistant from genotype.</p></li>
@@ -223,7 +224,7 @@ or set to <code>NULL</code> to turn off bootstrapping and report without 95% CIs
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="get_binary_matrix.html">get_binary_matrix()</a></code>, <code><a href="solo_ppv.html">solo_ppv()</a></code>, <code><a href="amr_ppv.html">amr_ppv()</a></code>, <code><a href="amr_logistic.html">amr_logistic()</a></code>, <a href="https://yardstick.tidymodels.org/reference/yardstick-package.html" class="external-link">yardstick</a></p></div>
+    <div class="dont-index"><p><code><a href="get_binary_matrix.html">get_binary_matrix()</a></code>, <code><a href="solo_ppv.html">solo_ppv()</a></code>, <code><a href="amr_ppv.html">amr_ppv()</a></code>, <code><a href="amr_logistic.html">amr_logistic()</a></code></p></div>
     </div>
 
     <div class="section level2">

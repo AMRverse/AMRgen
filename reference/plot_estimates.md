@@ -76,7 +76,7 @@ differently.
 ## Examples
 
 ``` r
-tbl <- tibble::tibble(
+tbl <- dplyr::tibble(
   marker = c("(Intercept)", "var1", "var2", "var3"),
   pval = c(0.1, 0.03, 0.2, 0.04),
   ci.lower = c(-0.2, 0.1, -0.3, 0.2),

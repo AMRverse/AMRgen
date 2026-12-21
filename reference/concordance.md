@@ -9,9 +9,9 @@ any/all/minimum number of markers; specifically those markers or
 combinations exceeding a threshold positive predictive value (PPV);
 predictions from a logistic regression model; or a user-defined field
 providing predictions). This genotypic prediction is then compared to
-the observed phenotypes using standard classification metrics (via the
-`yardstick` pkg) and AMR-specific error rates (major error, ME and very
-major error, VME) per ISO 20776-2 (and see [FDA
+the observed phenotypes using standard classification metrics and
+AMR-specific error rates (major error, ME and very major error, VME) per
+ISO 20776-2 (and see [FDA
 definitions](https://www.fda.gov/medical-devices/guidance-documents-medical-devices-and-radiation-emitting-products/antimicrobial-susceptibility-test-ast-systems-class-ii-special-controls-guidance-industry-and-fda)).
 Supports evaluating both R and NWT outcomes in a single call, with
 flexible prediction rules and marker inclusion options.
@@ -136,8 +136,9 @@ concordance(
 
 An S3 object of class `"amr_concordance"`, a list containing:
 
-- `conf_mat`: Named list of yardstick confusion matrix objects (e.g.
-  `list(R = <cm>, NWT = <cm>)`).
+- `conf_mat`: Named list of confusion matrices as
+  [table](https://rdrr.io/r/base/table.html) objects, with predictions
+  in rows and truth in columns (e.g. `list(R = <cm>, NWT = <cm>)`).
 
 - `metrics`: A tibble with columns `outcome`, `metric`, `estimate`.
 
@@ -180,8 +181,9 @@ individual markers contributing to passing combinations are reported in
 `markers_used`.
 
 Standard metrics (sensitivity, specificity, PPV, NPV, accuracy, kappa,
-F-measure) are calculated using pkg `yardstick`. AMR-specific error
-rates are computed internally:
+F-measure) are calculated from the confusion matrix, with resistance
+(`1`) as the positive class. Kappa is Cohen's unweighted kappa and the
+F-measure is the F1 score. AMR-specific error rates are computed as:
 
 - **VME** (Very Major Error): FN / (TP + FN) = 1 - sensitivity.
   Proportion of truly resistant isolates not predicted as such from
@@ -201,8 +203,7 @@ report without 95% CIs).
 [`get_binary_matrix()`](https://amrgen.org/reference/get_binary_matrix.md),
 [`solo_ppv()`](https://amrgen.org/reference/solo_ppv.md),
 [`amr_ppv()`](https://amrgen.org/reference/amr_ppv.md),
-[`amr_logistic()`](https://amrgen.org/reference/amr_logistic.md),
-[yardstick](https://yardstick.tidymodels.org/reference/yardstick-package.html)
+[`amr_logistic()`](https://amrgen.org/reference/amr_logistic.md)
 
 ## Examples
 

@@ -26,12 +26,10 @@ function.
 
 This genotypic prediction (the “test”) is then compared to the observed
 phenotypes (the “truth” or “gold standard”) using standard
-classification metrics calculated with the yardstick package
-(<https://yardstick.tidymodels.org/reference/index.html>). These are
-Sensitivity, Specificity, PPV, Negative Predictive Value (NPV),
-Accuracy, Kappa, and F-measure. Error rates (major error - ME, and very
-major error - VME) are calculated as per ISO 20776-2 (see FDA
-definitions). The
+classification metrics. These are Sensitivity, Specificity, PPV,
+Negative Predictive Value (NPV), Accuracy, Kappa, and F-measure. Error
+rates (major error - ME, and very major error - VME) are calculated as
+per ISO 20776-2 (see FDA definitions). The
 [`concordance()`](https://amrgen.org/reference/concordance.md) function
 supports evaluating both R and NWT outcomes in a single call, with
 flexible prediction rules and marker inclusion options.

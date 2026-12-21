@@ -86,13 +86,12 @@ Value (PPV, see <code><a href="../reference/solo_ppv.html">solo_ppv()</a></code>
 p-values (see <code><a href="../reference/amr_logistic.html">amr_logistic()</a></code> function.</p>
 <p>This genotypic prediction (the “test”) is then compared to the
 observed phenotypes (the “truth” or “gold standard”) using standard
-classification metrics calculated with the yardstick package (<a href="https://yardstick.tidymodels.org/reference/index.html" class="external-link uri">https://yardstick.tidymodels.org/reference/index.html</a>).
-These are Sensitivity, Specificity, PPV, Negative Predictive Value
-(NPV), Accuracy, Kappa, and F-measure. Error rates (major error - ME,
-and very major error - VME) are calculated as per ISO 20776-2 (see FDA
-definitions). The <code><a href="../reference/concordance.html">concordance()</a></code> function supports
-evaluating both R and NWT outcomes in a single call, with flexible
-prediction rules and marker inclusion options.</p>
+classification metrics. These are Sensitivity, Specificity, PPV,
+Negative Predictive Value (NPV), Accuracy, Kappa, and F-measure. Error
+rates (major error - ME, and very major error - VME) are calculated as
+per ISO 20776-2 (see FDA definitions). The <code><a href="../reference/concordance.html">concordance()</a></code>
+function supports evaluating both R and NWT outcomes in a single call,
+with flexible prediction rules and marker inclusion options.</p>
 <p>This vignette walks through a workflow to analyse phenotype-genotype
 concordance using example datasets taken from “A one-year genomic
 investigation of <em>Escherichia coli</em> epidemiology and nosocomial

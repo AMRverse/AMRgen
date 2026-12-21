@@ -907,7 +907,8 @@ regression implemented in the `logistf` package. The default is to use
 Firth’s regression, as standard logistic regression can fail if there
 are too few observations in some subgroups, which happens quite often
 with this kind of data. To use
-[`glm()`](https://rdrr.io/r/stats/glm.html) instead, set `glm=TRUE`.
+[`glm()`](https://rdrr.io/r/stats/glm.html) instead, set
+`fit_glm = TRUE`.
 
 The function also filters out markers with too few observations in the
 combined genotype/phenotype dataset. The default minimum is 10 but this

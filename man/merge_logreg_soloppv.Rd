@@ -19,7 +19,7 @@ merge_logreg_soloppv(model, solo_stats, title = NULL, plot = TRUE)
 A list containing:
 \itemize{
 \item \code{combined}: A merged data frame of logistic regression and PPV statistics.
-\item \code{plot}: A ggplot object showing the relationship between model estimates and PPV.
+\item \code{plot}: A ggplot object showing the relationship between model estimates and PPV, or \code{NULL} if \code{plot = FALSE}.
 }
 }
 \description{

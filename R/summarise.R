@@ -248,7 +248,7 @@ summarise_pheno <- function(pheno_table,
       pheno_counts <- pheno_table %>%
         select(any_of(c(drug_col, spp_col, pheno_col))) %>%
         count(across(everything())) %>%
-        tidyr::pivot_wider(names_from = pheno_col, values_from = n)
+        tidyr::pivot_wider(names_from = dplyr::all_of(pheno_col), values_from = n)
       if (inherits(pheno_counts[[1]], "ab") | force_ab) {
         pheno_counts <- pheno_counts %>%
           mutate(drug_name = ab_name(!!sym(drug_col)), .after = !!sym(drug_col))

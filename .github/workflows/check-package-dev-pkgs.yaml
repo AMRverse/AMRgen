@@ -70,5 +70,7 @@ jobs:
 
       - uses: r-lib/actions/check-r-package@v2
         env:
+          # run the full test suite on CI; all tests are skipped on CRAN
+          NOT_CRAN: true
           _R_CHECK_LENGTH_1_CONDITION_: verbose
           _R_CHECK_LENGTH_1_LOGIC2_: verbose

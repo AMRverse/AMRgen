@@ -96,13 +96,9 @@
 #' )
 #' }
 #'
-#' @importFrom rentrez entrez_search entrez_fetch
-#' @importFrom tibble as_tibble tibble
-#' @importFrom XML xmlToList
+#' @importFrom dplyr as_tibble tibble
 #' @importFrom AMR ab_name as.ab
-#' @importFrom purrr modify_tree pluck
 #' @importFrom dplyr bind_rows select filter mutate
-#' @importFrom stringr str_trim
 #' @export
 download_ncbi_pheno <- function(species,
                                 pheno_drug = NULL,
@@ -114,15 +110,17 @@ download_ncbi_pheno <- function(species,
                                 interpret_eucast = FALSE,
                                 interpret_clsi = FALSE,
                                 interpret_ecoff = FALSE) {
+  check_suggested(c("rentrez", "XML", "purrr"), "download_ncbi_pheno")
+
   if (is.null(species)) {
     stop("`species` must be provided.")
   }
 
   # Build query term for entrez
-  entrez_term <- paste0(str_trim(tolower(species)), "[orgn] AND antibiogram[filter]")
+  entrez_term <- paste0(trimws(tolower(species)), "[orgn] AND antibiogram[filter]")
 
   # Search for phenotype entries by pathogen
-  search <- entrez_search(
+  search <- rentrez::entrez_search(
     db = "biosample",
     term = entrez_term,
     retmax = max_records
@@ -145,7 +143,7 @@ download_ncbi_pheno <- function(species,
   for (sample in seq(1, length(ids), by = batch_size)) {
     # account for remainder when batching
     if ((sample - 1 + batch_size > length(ids))) {
-      data_xml <- entrez_fetch(
+      data_xml <- rentrez::entrez_fetch(
         db = "biosample",
         id = ids[sample:(length(ids))],
         rettype = "xml",
@@ -154,7 +152,7 @@ download_ncbi_pheno <- function(species,
 
       message("Downloading and processing records ", sample, " to ", length(ids), "...")
     } else {
-      data_xml <- entrez_fetch(
+      data_xml <- rentrez::entrez_fetch(
         db = "biosample",
         id = ids[sample:(sample - 1 + batch_size)],
         rettype = "xml",
@@ -165,7 +163,7 @@ download_ncbi_pheno <- function(species,
     }
 
     # Flatten XML
-    data_list <- xmlToList(data_xml)
+    data_list <- XML::xmlToList(data_xml)
 
     # extract records
     for (record in 1:length(data_list)) {
@@ -181,7 +179,7 @@ download_ncbi_pheno <- function(species,
 
         # Preserve null data points by converting to NA (for headers)
         temp_entry <- temp_entry %>%
-          modify_tree(
+          purrr::modify_tree(
             leaf = \(x) if (is.null(x)) NA else x,
             post = unlist
           ) %>%
@@ -196,10 +194,10 @@ download_ncbi_pheno <- function(species,
 
         # Extract organism name while accounting for two varied flattened
         # xml node structures
-        organism_name <- pluck(data_list[record], "BioSample", "Description", "Organism", "OrganismName", .default = NA)
+        organism_name <- purrr::pluck(data_list[record], "BioSample", "Description", "Organism", "OrganismName", .default = NA)
 
         if (is.na(organism_name)) {
-          organism_name <- pluck(data_list[record], "BioSample", "Description", "Organism", "taxonomy_name", .default = NA)
+          organism_name <- purrr::pluck(data_list[record], "BioSample", "Description", "Organism", "taxonomy_name", .default = NA)
         }
 
         # Add accessions and organism cols to AST data

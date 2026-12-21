@@ -36,7 +36,6 @@
 #' @param rename_cols A logical value (default is `TRUE`). If `TRUE`, the function will rename the provided columns (specified by `sample_col`, `ab_col`, `mic_col`, `disk_col`, `species_col`) to the default names expected by AMRgen functions (`id`, `drug`, `mic`, `disk`, `spp_pheno`), to match those output by the other [import_pheno()] functions.
 #' @importFrom AMR as.ab as.disk as.mic as.mo as.sir
 #' @importFrom dplyr any_of mutate relocate
-#' @importFrom rlang is_string :=
 #' @return A data frame with the processed AST data, including additional columns:
 #' @export
 #' @examples
@@ -143,7 +142,7 @@ format_pheno <- function(input,
   }
 
   if (!is.null(pheno_cols)) {
-    if (is_string(pheno_cols)) { # single column
+    if (is_single_string(pheno_cols)) { # single column
       if (pheno_cols %in% colnames(ast)) {
         ast <- ast %>% mutate(!!sym(pheno_cols) := as.sir(!!sym(pheno_cols)))
         message("Parsing column ", pheno_cols, " as class 'sir'")
@@ -604,7 +603,6 @@ import_ncbi_pheno <- function(input, sample_col = "BioSample", source = NULL, sp
 #' @param interpret_ecoff A logical value (default is `FALSE`). If `TRUE`, the function will interpret the wildtype vs nonwildtype status for each row based on the MIC or disk diffusion values, against epidemiological cut-off (ECOFF) values. These will be reported in a new column `ecoff`, of class `sir` and coded as `NWT` (nonwildtype) or `WT` (wildtype).
 #' @importFrom AMR as.ab as.disk as.mic as.mo as.sir
 #' @importFrom dplyr any_of mutate relocate
-#' @importFrom rlang is_string :=
 #' @return A data frame with the processed AST data, including additional columns:
 #' @export
 #' @examples
@@ -806,7 +804,6 @@ import_ebi_pheno <- function(input, sample_col = "phenotype-BioSample_ID", sourc
 #' @param interpret_ecoff A logical value (default is `FALSE`). If `TRUE`, the function will interpret the wildtype vs nonwildtype status for each row based on the MIC or disk diffusion values, against epidemiological cut-off (ECOFF) values. These will be reported in a new column `ecoff`, of class `sir` and coded as `NWT` (nonwildtype) or `WT` (wildtype).
 #' @importFrom AMR as.ab as.disk as.mic as.mo as.sir
 #' @importFrom dplyr any_of mutate relocate
-#' @importFrom rlang is_string :=
 #' @return A data frame with the processed AST data, including additional columns:
 #' @export
 #' @examples
@@ -873,8 +870,7 @@ import_ebi_pheno_ftp <- function(input,
 #' @importFrom AMR as.ab as.mic as.mo as.sir
 #' @importFrom dplyr across any_of case_when coalesce mutate relocate rename
 #' @importFrom tidyr pivot_longer matches
-#' @importFrom stringr str_match
-#' @importFrom rlang sym
+#' @importFrom dplyr sym
 #' @return Standardised AST data frame
 #' @export
 import_vitek_pheno <- function(input,
@@ -914,8 +910,8 @@ import_vitek_pheno <- function(input,
   }
 
   # Extract antibiotic codes and names from column headers
-  ab_codes <- stringr::str_match(mic_cols, "^([A-Z0-9]+)-")[, 2]
-  ab_names <- stringr::str_match(mic_cols, "^[A-Z0-9]+-(.*)$")[, 2]
+  ab_codes <- str_match_base(mic_cols, "^([A-Z0-9]+)-")[, 2]
+  ab_names <- str_match_base(mic_cols, "^[A-Z0-9]+-(.*)$")[, 2]
 
   # Metadata columns to preserve
   metadata_cols <- c(
@@ -1088,8 +1084,7 @@ import_vitek_pheno <- function(input,
 #' @importFrom AMR as.ab as.disk as.mic as.mo as.sir
 #' @importFrom dplyr across any_of case_when coalesce filter mutate relocate rename select
 #' @importFrom tidyr pivot_longer
-#' @importFrom stringr str_match
-#' @importFrom rlang sym
+#' @importFrom dplyr sym
 #' @return Standardised AST data frame
 #' @export
 import_microscan_pheno <- function(input,
@@ -1107,7 +1102,7 @@ import_microscan_pheno <- function(input,
   if (ncol(ast) <= 1 && is.character(input) && file.exists(input)) {
     message("Re-reading as CSV (file appears to be comma-separated despite .txt extension)")
     ast <- readr::read_csv(input, show_col_types = FALSE)
-    ast <- ast %>% dplyr::rename_with(~ stringr::str_remove(.x, "#"))
+    ast <- ast %>% dplyr::rename_with(~ sub("#", "", .x, fixed = TRUE))
   }
 
   # Strip leading/trailing single quotes from column names (some MicroScan exports)
@@ -1563,8 +1558,7 @@ import_sensititre_pheno <- function(input,
 #' @importFrom AMR as.ab as.disk as.mic as.mo as.sir
 #' @importFrom dplyr across any_of case_when coalesce mutate relocate rename
 #' @importFrom tidyr pivot_longer matches
-#' @importFrom stringr str_match
-#' @importFrom rlang sym
+#' @importFrom dplyr sym
 #' @return Standardised AST data frame
 #' @examples
 #' # Built-in AMR package WHONET example dataset (standard uppercase format)
@@ -1720,7 +1714,7 @@ import_whonet_pheno <- function(input,
   #
   # Reference: https://whonet.org/WebDocs/WHONET%202.Laboratory%20configuration.html
   ast_long <- ast_long %>%
-    mutate(method_code = toupper(stringr::str_match(ab_col, "(?i)^[A-Za-z]{2,4}_(.*)$")[, 2])) %>%
+    mutate(method_code = toupper(str_match_base(ab_col, "(?i)^[A-Za-z]{2,4}_(.*)$")[, 2])) %>%
     # Parse guideline (for standard codes N/E/D)
     mutate(guideline = case_when(
       grepl("^N", method_code) ~ "CLSI",
@@ -1981,6 +1975,7 @@ import_phoenix_pheno <- function(input,
   # 1. Read raw data
   # -------------------------------------------------------------------
   if (is_file && ext %in% c("xls", "xlsx")) {
+    check_suggested("readxl", "import_phoenix_pheno")
     # Peek at column names to determine whether the file has a header row
     peek <- tryCatch(
       readxl::read_excel(input, col_names = TRUE, .name_repair = "minimal", n_max = 0),
@@ -2262,7 +2257,7 @@ import_phoenix_pheno <- function(input,
 #' @importFrom AMR as.ab as.disk as.mic as.mo as.sir
 #' @importFrom dplyr any_of left_join mutate relocate rename select
 #' @importFrom readr read_delim locale
-#' @importFrom rlang sym
+#' @importFrom dplyr sym
 #' @importFrom tidyr pivot_longer
 #' @return A standardised long-format data frame with columns:
 #'   \code{id}, \code{drug}, \code{mic}, \code{disk},

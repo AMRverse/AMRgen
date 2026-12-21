@@ -15,7 +15,7 @@
 # ===================================================================== #
 
 test_that("get_binary_matrix supports drug, pheno_drug, and geno_class", {
-  pheno_table <- tibble::tibble(
+  pheno_table <- dplyr::tibble(
     id = c("s1", "s2"),
     drug = AMR::as.ab(c("Ciprofloxacin", "Ciprofloxacin")),
     pheno_clsi = AMR::as.sir(c("R", "S")),
@@ -23,7 +23,7 @@ test_that("get_binary_matrix supports drug, pheno_drug, and geno_class", {
     mic = AMR::as.mic(c("4", "0.25"))
   )
 
-  geno_table <- tibble::tibble(
+  geno_table <- dplyr::tibble(
     id = c("s1", "s2"),
     marker = c("gyrA_S83F", "parC_S80I"),
     drug_class = c("Quinolones", "Quinolones"),
@@ -47,7 +47,7 @@ test_that("get_binary_matrix supports drug, pheno_drug, and geno_class", {
 })
 
 test_that("assay_by_var filters on drug via pheno_drug", {
-  pheno_table <- tibble::tibble(
+  pheno_table <- dplyr::tibble(
     id = c("s1", "s2"),
     drug = AMR::as.ab(c("Ciprofloxacin", "Ciprofloxacin")),
     mic = AMR::as.mic(c("4", "0.25")),

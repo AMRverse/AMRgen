@@ -18,6 +18,7 @@ AMRgen_env <- new.env()
 
 utils::globalVariables(c(
   ".",
+  ":=",
   "..count..",
   ".data",
   ".estimate",
@@ -269,11 +270,6 @@ utils::globalVariables(c(
 ))
 
 
-# dummy function to stop note 'All declared Imports should be used'
-ignore_unused_imports <- function() {
-  rlang::sym
-}
-
 #' @importFrom readr read_tsv read_delim
 process_input <- function(input) {
   if (is.character(input) && file.exists(input)) {
@@ -295,24 +291,22 @@ process_input <- function(input) {
     stop("Input must be either a valid file path or a dataframe.")
   }
   # strip any leading hash (e.g. NCBI AST)
-  data <- data %>% dplyr::rename_with(~ stringr::str_remove(.x, "#"))
+  data <- data %>% dplyr::rename_with(~ sub("#", "", .x, fixed = TRUE))
   # Return the dataframe
   return(data)
 }
 
-#' @importFrom cli ansi_has_hyperlink_support
 font_url <- function(url, txt = url) {
-  if (tryCatch(isTRUE(ansi_has_hyperlink_support()), error = function(e) FALSE)) {
+  if (tryCatch(isTRUE(cli::ansi_has_hyperlink_support()), error = function(e) FALSE)) {
     paste0("\033]8;;", url, "\a", txt, "\033]8;;\a")
   } else {
     url
   }
 }
 
-#' @importFrom cli ansi_has_hyperlink_support
 font_italic <- function(..., collapse = " ") {
   txt <- paste0(c(...), collapse = collapse)
-  if (tryCatch(isTRUE(ansi_has_hyperlink_support()), error = function(e) FALSE)) {
+  if (tryCatch(isTRUE(cli::ansi_has_hyperlink_support()), error = function(e) FALSE)) {
     if (is.null(collapse)) {
       paste0("\033[3m", txt, "\033[23m", collapse = NULL)
     } else {
@@ -336,34 +330,43 @@ safe_execute <- function(expr) {
   )
 }
 
-# TODO REMOVE THIS CODE FOR CRAN SUBMISSION
-send_to_github <- function() {
-  cli::cli_alert_info("Styling code using {.fn styler::style_pkg}...")
-  st <- utils::capture.output(styler::style_pkg(style = styler::tidyverse_style))
-
-  cli::cli_alert_info("Documenting code using {.fn devtools::document}...")
-  doc <- devtools::document(quiet = TRUE)
-
-  cli::cli_alert_info("Checking code using {.fn devtools::check}...")
-  ch <- devtools::check(quiet = TRUE)
-
-  if (length(ch$errors) > 0 || length(ch$warnings) > 0) {
-    print(ch)
-    cli::cli_alert_danger("Errors, warnings, and notes must be fixed before pushing to GitHub. You're almost there!")
-    return(invisible())
+# check that a package from Suggests is installed, otherwise stop with an informative message
+check_suggested <- function(pkg, fn) {
+  missing <- pkg[!vapply(pkg, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(missing) > 0) {
+    stop("Package", ifelse(length(missing) > 1, "s ", " "),
+      paste0("'", missing, "'", collapse = " and "),
+      " must be installed to use `", fn, "()`. Install with:\n  install.packages(c(",
+      paste0('"', missing, '"', collapse = ", "), "))",
+      call. = FALSE
+    )
   }
+  invisible(TRUE)
+}
 
-  cli::cli_alert_success("All tests passed!")
-  commit_msg <- readline("Your commit message: ")
-  q <- utils::askYesNo("Ready to push to GitHub?", prompts = c("Yes", "No", "Cancel"))
-  if (isTRUE(q)) {
-    system2("git", args = "add .")
-    system2("git", args = paste("commit -m '", commit_msg, "'"))
-    system2("git", args = "push")
-    cli::cli_alert_success("Pushed to GitHub.")
-  } else {
-    cli::cli_alert_danger("Cancelled.")
-  }
+# is x a single, non-missing character value
+is_single_string <- function(x) {
+  is.character(x) && length(x) == 1 && !is.na(x)
+}
+
+# base R equivalent of stringr::str_match(): returns a character matrix with
+# the full match in column 1 and capture groups in subsequent columns
+str_match_base <- function(x, pattern, ignore.case = FALSE) {
+  x <- as.character(x)
+  n_groups <- ncol(attr(regexpr(pattern, "", perl = TRUE, ignore.case = ignore.case), "capture.start"))
+  if (is.null(n_groups)) n_groups <- 0L
+  out <- matrix(NA_character_, nrow = length(x), ncol = n_groups + 1L)
+  m <- regmatches(x, regexec(pattern, x, perl = TRUE, ignore.case = ignore.case))
+  matched <- lengths(m) > 0 & !is.na(x)
+  if (any(matched)) out[matched, ] <- do.call(rbind, m[matched])
+  out
+}
+
+# base R equivalent of forcats::fct_relevel(x, level, after = Inf): move a level to the end
+fct_last <- function(x, level) {
+  x <- factor(x)
+  lvls <- levels(x)
+  factor(x, levels = c(setdiff(lvls, level), intersect(lvls, level)))
 }
 
 # apply an AMR translation function (such as AMR::as.ab() or AMR::ab_group()) to the

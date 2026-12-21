@@ -47,7 +47,6 @@
 #' - `character vector`: vector of markers in the order in which they should appear
 #' @importFrom AMR as.mic as.ab as.mo as.disk scale_color_sir scale_fill_sir scale_y_mic
 #' @importFrom dplyr any_of arrange desc distinct filter group_by if_else left_join right_join mutate n pull relocate row_number select summarise ungroup
-#' @importFrom forcats fct_rev fct_relevel
 #' @importFrom ggplot2 aes after_stat coord_flip element_blank geom_bar geom_boxplot geom_col geom_point geom_segment geom_text ggplot labs position_fill scale_size_continuous scale_x_discrete scale_y_discrete scale_y_reverse theme theme_bw theme_light ylab ylim position_dodge geom_hline geom_linerange element_text scale_colour_manual
 #' @importFrom patchwork plot_layout plot_spacer
 #' @importFrom stats median quantile
@@ -482,7 +481,7 @@ combo_stats <- function(binary_matrix, min_set_size = 2,
 
   g3 <- binary_matrix <- binary_matrix %>%
     mutate(binary_comb = if_else(value > 0, 1, 0)) %>%
-    ggplot(aes(x = combination_id, y = fct_rev(genes))) +
+    ggplot(aes(x = combination_id, y = factor(genes, levels = rev(levels(factor(genes)))))) +
     geom_point(aes(size = binary_comb), show.legend = FALSE) +
     theme_bw() +
     scale_size_continuous(range = c(-1, 2)) +
@@ -498,7 +497,7 @@ combo_stats <- function(binary_matrix, min_set_size = 2,
 
   ### Plot gene prev / set size
   g4 <- gene.prev %>%
-    ggplot(aes(x = fct_rev(genes), y = gene.prev)) +
+    ggplot(aes(x = factor(genes, levels = rev(levels(factor(genes)))), y = gene.prev)) +
     geom_col() +
     theme_bw() +
     coord_flip() +
@@ -513,7 +512,7 @@ combo_stats <- function(binary_matrix, min_set_size = 2,
     filter(combination_id %in% comb_enough_strains) %>%
     pivot_longer(cols = starts_with(c("R", "I", "NWT")), names_to = c("category", "stat"), values_to = "value", names_pattern = "(.*)\\.(.*)") %>%
     pivot_wider(names_from = "stat", values_from = "value", id_cols = combination_id:category) %>%
-    mutate(category = forcats::fct_relevel(category, "NWT", after = Inf)) %>%
+    mutate(category = fct_last(category, "NWT")) %>%
     ggplot(aes(x = combination_id, group = category, col = category)) +
     geom_hline(yintercept = 0.5, linetype = 2) +
     geom_linerange(aes(ymin = ci_lower, ymax = ci_upper), position = pd) +

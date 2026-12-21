@@ -39,7 +39,6 @@
 #' @param colour_legend_label (optional) String to label the colour legend (default `NULL`, which results in plotting the variable name specified via the 'colour_by' parameter). Also used to label the x-axis if boxplot=`TRUE`.
 #' @param plot_title (optional) String to title the plot (default indicates whether MIC or disk distribution is plotted, prefixed with the antibiotic name if provided, e.g. 'Ciprofloxacin MIC distribution')
 #' @importFrom ggplot2 aes element_text facet_wrap geom_bar geom_vline ggplot labs theme scale_fill_manual sym geom_jitter
-#' @importFrom methods is
 #' @return If boxplot=`FALSE`, the plot is returned as a single unnamed value. If boxplot=`TRUE`, the plot is returned ($plot) along with the summary statistics ($stats).
 #' @examples
 #' # plot MIC distribution, highlighting values expressed as ranges
@@ -213,7 +212,7 @@ assay_by_var <- function(pheno_table, pheno_drug = NULL, measure = "mic",
         theme_bw() +
         theme(axis.text.x = element_text(angle = 60, vjust = 1, hjust = 1))
 
-      if (is(pheno_table[[colour_by]], "sir")) {
+      if (inherits(pheno_table[[colour_by]], "sir")) {
         plot_all <- plot_all +
           geom_bar(aes(fill = !!sym(colour_by))) # don't treat as factor, will colour automatically by SIR
       } else { # treat as factor and apply manual colours if provided
@@ -251,7 +250,7 @@ assay_by_var <- function(pheno_table, pheno_drug = NULL, measure = "mic",
 
       if (!is.null(colours)) {
         plot_all <- plot_all + scale_colour_manual(values = colours)
-      } else if (is(pheno_table[[colour_by]], "sir")) {
+      } else if (inherits(pheno_table[[colour_by]], "sir")) {
         plot_all <- plot_all + scale_color_sir()
       }
 

@@ -26,7 +26,7 @@
 #' user-defined field providing predictions).
 #' This genotypic prediction is then
 #' compared to the observed phenotypes using standard classification metrics
-#' (via the `yardstick` pkg) and AMR-specific error rates (major error, ME
+#' and AMR-specific error rates (major error, ME
 #' and very major error, VME) per ISO 20776-2 (and see
 #' [FDA definitions](https://www.fda.gov/medical-devices/guidance-documents-medical-devices-and-radiation-emitting-products/antimicrobial-susceptibility-test-ast-systems-class-ii-special-controls-guidance-industry-and-fda)).
 #' Supports evaluating both R and NWT outcomes
@@ -96,8 +96,9 @@
 #' markers contributing to passing combinations are reported in `markers_used`.
 #'
 #' Standard metrics (sensitivity, specificity, PPV, NPV, accuracy, kappa,
-#' F-measure) are calculated using pkg `yardstick`. AMR-specific error rates are
-#' computed internally:
+#' F-measure) are calculated from the confusion matrix, with resistance (`1`) as
+#' the positive class. Kappa is Cohen's unweighted kappa and the F-measure is
+#' the F1 score. AMR-specific error rates are computed as:
 #' - **VME** (Very Major Error): FN / (TP + FN) = 1 - sensitivity. Proportion of
 #'   truly resistant isolates not predicted as such from genotype.
 #' - **ME** (Major Error): FP / (TN + FP) = 1 - specificity. Proportion of
@@ -108,7 +109,7 @@
 #' or set to `NULL` to turn off bootstrapping and report without 95% CIs).
 #'
 #' @return An S3 object of class `"amr_concordance"`, a list containing:
-#' - `conf_mat`: Named list of yardstick confusion matrix objects (e.g.
+#' - `conf_mat`: Named list of confusion matrices as [table] objects, with predictions in rows and truth in columns (e.g.
 #'   `list(R = <cm>, NWT = <cm>)`).
 #' - `metrics`: A tibble with columns `outcome`, `metric`, `estimate`.
 #' - `data`: The input binary matrix with added `R_pred` and/or `NWT_pred` columns.
@@ -117,12 +118,10 @@
 #' - `n`: Named integer vector of sample counts per outcome.
 #' - `prediction_rule`: The prediction rule used.
 #'
-#' @importFrom dplyr across all_of any_of bind_rows filter mutate pull select
+#' @importFrom dplyr across all_of any_of bind_rows filter mutate pull select .data
 #' @importFrom stats predict
-#' @importFrom tibble tibble
-#' @importFrom yardstick conf_mat sens spec ppv npv accuracy kap f_meas
-#' @importFrom rsample bootstraps analysis
-#' @seealso [get_binary_matrix()], [solo_ppv()], [amr_ppv()], [amr_logistic()], [yardstick]
+#' @importFrom dplyr tibble
+#' @seealso [get_binary_matrix()], [solo_ppv()], [amr_ppv()], [amr_logistic()]
 #' @export
 #' @examples
 #' \dontrun{
@@ -416,7 +415,7 @@ concordance <- function(binary_matrix,
       )
     }
 
-    # --- set up factors for yardstick ---
+    # --- set up factors (positive class first) ---
     df <- df %>%
       mutate(
         truth_value = factor(get(outcome), levels = c(1, 0)),
@@ -424,53 +423,23 @@ concordance <- function(binary_matrix,
       )
 
     # --- compute confusion matrix ---
-    cm <- yardstick::conf_mat(df, truth = truth_value, estimate = geno_prediction)
-    conf_mat_list[[outcome]] <- cm
-
-    # --- function to calculate all metrics ---
-    calc_metrics <- function(data) {
-      ys_metrics <- dplyr::bind_rows(
-        yardstick::sens(data, truth = truth_value, estimate = geno_prediction),
-        yardstick::spec(data, truth = truth_value, estimate = geno_prediction),
-        yardstick::ppv(data, truth = truth_value, estimate = geno_prediction),
-        yardstick::npv(data, truth = truth_value, estimate = geno_prediction),
-        yardstick::accuracy(data, truth = truth_value, estimate = geno_prediction),
-        yardstick::kap(data, truth = truth_value, estimate = geno_prediction),
-        yardstick::f_meas(data, truth = truth_value, estimate = geno_prediction)
-      )
-
-      # --- AMR-specific metrics ---
-      sensitivity <- ys_metrics$.estimate[ys_metrics$.metric == "sens"]
-      specificity <- ys_metrics$.estimate[ys_metrics$.metric == "spec"]
-
-      amr_metrics <- tibble::tibble(
-        .metric = c("VME", "ME"),
-        .estimator = c("binary", "binary"),
-        .estimate = c(1 - sensitivity, 1 - specificity)
-      )
-
-      dplyr::bind_rows(ys_metrics, amr_metrics)
-    }
-
+    conf_mat_list[[outcome]] <- table(
+      Prediction = df$geno_prediction,
+      Truth = df$truth_value
+    )
 
     # --- calculate original point estimates ---
-    ys_metrics <- calc_metrics(df)
+    ys_metrics <- binary_metrics(df$truth_value, df$geno_prediction)
 
     if (!is.null(N_boot)) {
       # --- generate 1000 bootstrap samples ---
       set.seed(123)
 
-      boot_metrics <- rsample::bootstraps(df, times = N_boot) %>%
-        dplyr::mutate(
-          metrics = purrr::map(
-            splits,
-            ~ suppressWarnings(
-              calc_metrics(rsample::analysis(.x))
-            )
-          )
-        ) %>%
-        dplyr::select(id, metrics) %>%
-        tidyr::unnest(metrics)
+      # resampling is identical to rsample::bootstraps(df, times = N_boot)
+      boot_idx <- lapply(rep(nrow(df), N_boot), sample, replace = TRUE)
+      boot_metrics <- dplyr::bind_rows(lapply(boot_idx, function(idx) {
+        binary_metrics(df$truth_value[idx], df$geno_prediction[idx])
+      }))
 
       # --- calculate 95% bootstrap confidence intervals ---
       metric_ci <- boot_metrics %>%
@@ -647,9 +616,9 @@ print.amr_concordance <- function(x, ...) {
 #'
 #' @return A named list with the following elements:
 #' * `obs_pred`: A copy of the `pheno_table` with the predictions from `pheno_pred_table` merged in.
-#' * `metrics`: A [tibble][tibble::tibble] listing concordance metrics, comparing observed vs predicted R and/or NWT calls, for all drugs with matched samples in both input tables.
-#' * `drugs_R`: A long-form [tibble][tibble::tibble] listing the number of samples with each combination of observed and predicted binary calls for R, for all drugs with matched samples in both input tables.
-#' * `drugs_NWT`: A long-form [tibble][tibble::tibble] listing the number of samples with each combination of observed and predicted binary calls for NWT, for all drugs with matched samples in both input tables.
+#' * `metrics`: A [tibble][dplyr::tibble] listing concordance metrics, comparing observed vs predicted R and/or NWT calls, for all drugs with matched samples in both input tables.
+#' * `drugs_R`: A long-form [tibble][dplyr::tibble] listing the number of samples with each combination of observed and predicted binary calls for R, for all drugs with matched samples in both input tables.
+#' * `drugs_NWT`: A long-form [tibble][dplyr::tibble] listing the number of samples with each combination of observed and predicted binary calls for NWT, for all drugs with matched samples in both input tables.
 #' * `plot_R`: A [list] containing two-panel plots summarising observed vs predicted clinical categories, one for each drug.
 #' * `plot_NWT`: A [list] containing two-panel plots summarising observed vs predicted WT/NWT categories, one for each drug.
 #' * `plot_R_dist`: A [list] containing plots of the assay value distributions (MIC or disk zones), coloured by S/I/R prediction, one for each drug.
@@ -871,4 +840,47 @@ concordance_from_tables <- function(pheno_table,
     plot_R_dist = dist_plot_R,
     plot_NWT_dist = dist_plot_NWT
   ))
+}
+
+# Binary classification metrics from a confusion matrix, with the first factor
+# level of `truth` and `estimate` as the positive class. Returns the same metrics
+# (and the same column layout) as previously obtained with the yardstick package:
+# sens, spec, ppv, npv, accuracy, kap, f_meas, plus the AMR-specific VME and ME.
+binary_metrics <- function(truth, estimate) {
+  keep <- !is.na(truth) & !is.na(estimate)
+  pos <- levels(truth)[1]
+  truth_pos <- truth[keep] == pos
+  est_pos <- estimate[keep] == pos
+  tp <- sum(truth_pos & est_pos)
+  fp <- sum(!truth_pos & est_pos)
+  fn <- sum(truth_pos & !est_pos)
+  tn <- sum(!truth_pos & !est_pos)
+  n <- tp + fp + fn + tn
+  safe_div <- function(a, b) if (b == 0) NA_real_ else a / b
+
+  sens <- safe_div(tp, tp + fn)
+  spec <- safe_div(tn, tn + fp)
+  # PPV and NPV via sensitivity, specificity and prevalence, as in yardstick
+  # (so undefined when the truth contains only one class)
+  prev <- safe_div(tp + fn, n)
+  ppv <- if (anyNA(c(sens, spec, prev))) NA_real_ else safe_div(sens * prev, sens * prev + (1 - spec) * (1 - prev))
+  npv <- if (anyNA(c(sens, spec, prev))) NA_real_ else safe_div(spec * (1 - prev), spec * (1 - prev) + (1 - sens) * prev)
+  accuracy <- safe_div(tp + tn, n)
+  p_exp <- safe_div((tp + fp) * (tp + fn) + (fn + tn) * (fp + tn), n^2)
+  kap <- if (is.na(p_exp)) NA_real_ else safe_div(accuracy - p_exp, 1 - p_exp)
+  # F1 from precision and recall; 0 when both are 0, as in yardstick
+  precision <- safe_div(tp, tp + fp)
+  f_meas <- if (is.na(precision) || is.na(sens)) {
+    NA_real_
+  } else if (precision + sens == 0) {
+    0
+  } else {
+    2 * precision * sens / (precision + sens)
+  }
+
+  tibble(
+    .metric = c("sens", "spec", "ppv", "npv", "accuracy", "kap", "f_meas", "VME", "ME"),
+    .estimator = "binary",
+    .estimate = c(sens, spec, ppv, npv, accuracy, kap, f_meas, 1 - sens, 1 - spec)
+  )
 }

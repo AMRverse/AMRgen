@@ -321,7 +321,6 @@ summarise_pheno <- function(pheno_table,
 #' The `force_ab` parameter allows the addition of full antibiotic names using the `ab_name()` function even when the first column is not recognized as an `"ab"` object.
 #' @importFrom dplyr count mutate intersect bind_rows left_join rowwise
 #' @importFrom tidyr separate_longer_delim
-#' @importFrom purrr map
 #' @examples
 #' staph_geno_pheno <- summarise_geno_pheno(staph_geno_ebi, staph_pheno_ebi,
 #'   pheno_cols = c("pheno_clsi", "pheno_provided")
@@ -415,7 +414,7 @@ summarise_geno_pheno <- function(geno_table, pheno_table,
   drugs_with_pheno <- pheno_drugs %>% left_join(pheno_info, by = drug_col)
   pheno_counts <- pheno_counts %>%
     split(names(pheno_counts)) %>%
-    purrr::map(bind_rows)
+    lapply(bind_rows)
 
   return(list(
     overlapping_samples = n_ids,

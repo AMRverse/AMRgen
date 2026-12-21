@@ -43,7 +43,7 @@
 #' @importFrom ggplot2 aes after_stat element_text geom_bar geom_linerange geom_point geom_text geom_vline ggplot ggtitle labs position_dodge position_fill scale_colour_manual scale_y_discrete theme theme_bw theme_light xlim
 #' @importFrom tidyr pivot_longer pivot_wider
 #' @importFrom patchwork plot_layout
-#' @importFrom tibble tibble
+#' @importFrom dplyr tibble
 #' @return A list containing the following elements:
 #' - `solo_stats`: A data frame summarizing the PPV for resistance (R vs S/I) and NWT (R/I vs S), including the number of positive hits, sample size, PPV, and 95% confidence intervals for each marker.
 #' - `combined_plot`: A combined ggplot object showing the PPV plot for the solo markers, and a bar plot for the phenotype distribution.
@@ -317,7 +317,7 @@ solo_ppv <- function(geno_table, pheno_table,
 
   suppressWarnings(solo_stats_toplot <- solo_stats %>%
     filter(marker %in% markers_to_plot) %>%
-    mutate(category = forcats::fct_relevel(category, "NWT", after = Inf)))
+    mutate(category = fct_last(category, "NWT")))
 
   ppv_plot <- solo_stats_toplot %>%
     ggplot(aes(y = marker, group = category, col = category)) +

@@ -54,7 +54,6 @@
 #'
 #' @importFrom AMR ab_name
 #' @importFrom dplyr mutate if_else case_when select any_of
-#' @importFrom stringr str_match
 #' @importFrom readr write_tsv
 #' @export
 #' @examples
@@ -101,9 +100,9 @@ export_ncbi_pheno <- function(data, file = NULL, overwrite = FALSE,
   # --- build measurement columns ---
   if (has_mic) {
     mic_str <- as.character(data$mic)
-    mic_sign <- stringr::str_match(mic_str, "^(<=?|>=?)")[, 2]
+    mic_sign <- str_match_base(mic_str, "^(<=?|>=?)")[, 2]
     mic_sign <- dplyr::if_else(is.na(mic_sign) & !is.na(mic_str) & mic_str != "NA", "=", mic_sign)
-    mic_value <- stringr::str_match(mic_str, "([0-9./]+)$")[, 2]
+    mic_value <- str_match_base(mic_str, "([0-9./]+)$")[, 2]
   }
 
   if (has_disk) {
@@ -269,7 +268,6 @@ export_ncbi_pheno <- function(data, file = NULL, overwrite = FALSE,
 #'
 #' @importFrom AMR ab_name mo_name
 #' @importFrom dplyr if_else case_when
-#' @importFrom stringr str_match
 #' @importFrom readr write_tsv
 #' @export
 #' @examples
@@ -307,9 +305,9 @@ export_ebi_pheno <- function(data,
   # --- build measurement columns ---
   if (has_mic) {
     mic_str <- as.character(data$mic)
-    mic_sign <- stringr::str_match(mic_str, "^(<=?|>=?)")[, 2]
+    mic_sign <- str_match_base(mic_str, "^(<=?|>=?)")[, 2]
     mic_sign <- dplyr::if_else(is.na(mic_sign) & !is.na(mic_str) & mic_str != "NA", "=", mic_sign)
-    mic_value <- stringr::str_match(mic_str, "([0-9./]+)$")[, 2]
+    mic_value <- str_match_base(mic_str, "([0-9./]+)$")[, 2]
   }
 
   if (has_disk) {
@@ -464,12 +462,12 @@ export_ebi_pheno <- function(data,
 #' )
 #' }
 #'
-#' @importFrom jsonlite write_json
 #' @export
 format_ebi_json <- function(ebi_antibiogram_table,
                             submission_account,
                             output_dir,
                             domain = NULL) {
+  check_suggested("jsonlite", "format_ebi_json")
   if (!dir.exists(output_dir)) {
     safe_execute(dir.create(output_dir, recursive = TRUE))
     message("Directory '", output_dir, "' created successfully.")
@@ -536,7 +534,7 @@ format_ebi_json <- function(ebi_antibiogram_table,
 
     json_outfile <- file.path(output_dir, paste0(biosample, ".json"))
 
-    safe_execute(write_json(
+    safe_execute(jsonlite::write_json(
       biosample_amr_record,
       json_outfile,
       pretty = TRUE,

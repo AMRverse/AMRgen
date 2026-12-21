@@ -19,24 +19,25 @@
 #' Run this function to get an updated list of antimicrobial distributions currently supported by EUCAST. This retrieves live info from <https://mic.eucast.org>.
 #' @param ... Arguments passed on to the function, currently unused.
 #' @importFrom AMR ab_name as.ab
-#' @importFrom rvest html_attr html_children html_element read_html html_text
+#' @importFrom dplyr filter mutate tibble
 #' @export
 #' @examples
 #' \dontrun{
 #' eucast_supported_ab_distributions()
 #' }
 eucast_supported_ab_distributions <- function(...) {
+  check_suggested("rvest", "eucast_supported_ab_distributions")
   if (is.null(AMRgen_env$eucast_ab_select_list)) {
     if (interactive()) message("Retrieving list of antimicrobials from ", font_url("https://mic.eucast.org", "mic.eucast.org"), "...", appendLF = FALSE)
     url <- "https://mic.eucast.org/search/?search[method]=mic"
-    page <- read_html(url)
+    page <- rvest::read_html(url)
     select_list <- page %>%
-      html_element("#search_antibiotic") %>%
-      html_children()
+      rvest::html_element("#search_antibiotic") %>%
+      rvest::html_children()
     # convert to table with index for each antibiotic
     ab_lookup <- tibble(
-      index = as.integer(html_attr(select_list, "value")),
-      ab_name = html_text(select_list, trim = TRUE)
+      index = as.integer(rvest::html_attr(select_list, "value")),
+      ab_name = rvest::html_text(select_list, trim = TRUE)
     ) %>%
       filter(index != -1) %>%
       mutate(ab_abbrev = as.ab(ab_name))
@@ -73,7 +74,6 @@ eucast_supported_ab_distributions <- function(...) {
 #' For the current list, run [eucast_supported_ab_distributions()].
 #' @importFrom AMR ab_atc ab_name as.ab as.disk as.mic as.mo mo_name
 #' @importFrom dplyr filter matches mutate select
-#' @importFrom rvest html_element html_table read_html
 #' @importFrom tidyr pivot_longer
 #' @rdname get_eucast_amr_distribution
 #' @export
@@ -105,6 +105,7 @@ eucast_supported_ab_distributions <- function(...) {
 #' ggplot2::autoplot(comparison)
 #' }
 get_eucast_amr_distribution <- function(ab, mo = NULL, method = "MIC", as_freq_table = TRUE) {
+  check_suggested("rvest", "get_eucast_amr_distribution")
   # retrieve available antimicrobials online
   eucast_supported_ab_distributions(invisible = TRUE)
 
@@ -132,9 +133,9 @@ get_eucast_amr_distribution <- function(ab, mo = NULL, method = "MIC", as_freq_t
   url <- paste0("https://mic.eucast.org/search/?search[method]=", method, "&search[antibiotic]=", ab_index, "&search[limit]=999")
 
   if (interactive()) message("From: ", font_url(url))
-  tbl <- read_html(url) %>%
-    html_element("#search-results-table") %>%
-    html_table()
+  tbl <- rvest::read_html(url) %>%
+    rvest::html_element("#search-results-table") %>%
+    rvest::html_table()
   colnames(tbl)[1] <- "microorganism"
   tbl <- tbl %>%
     mutate(

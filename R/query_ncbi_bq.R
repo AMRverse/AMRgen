@@ -39,7 +39,6 @@
 #'
 #' @return A tibble containing phenotype data with columns renamed to match
 #' `import_ncbi_pheno()` expectations.
-#' @importFrom bigrquery bq_project_query bq_table_download
 #' @importFrom dplyr rename mutate
 #' @export
 #' @examples
@@ -59,6 +58,7 @@ query_ncbi_bq_pheno <- function(taxgroup,
                                 project_id = NULL) {
   if (missing(taxgroup)) stop("Argument 'taxgroup' is required.")
 
+  check_suggested("bigrquery", "query_ncbi_bq_pheno")
   project_id <- get_bq_project_id(project_id)
 
   # Base query
@@ -138,7 +138,6 @@ query_ncbi_bq_pheno <- function(taxgroup,
 #'
 #' @return A tibble containing genotype data with columns renamed to match
 #' `import_amrfp()` expectations.
-#' @importFrom bigrquery bq_project_query bq_table_download
 #' @importFrom dplyr rename
 #' @export
 #' @examples
@@ -162,6 +161,7 @@ query_ncbi_bq_geno <- function(taxgroup,
                                project_id = NULL) {
   if (missing(taxgroup)) stop("Argument 'taxgroup' is required.")
 
+  check_suggested("bigrquery", "query_ncbi_bq_geno")
   project_id <- get_bq_project_id(project_id)
 
   # Base query with CTE to filter for samples with AST data
@@ -261,7 +261,7 @@ bq_query_with_auth_check <- function(project_id, query, params) {
     },
     error = function(e) {
       if (grepl("authentication|credentials|401", e$message, ignore.case = TRUE)) {
-        stop("BigQuery authentication failed. Please run `gcloud auth application-default login --no-launch-browser` at the command-line or use bq_auth() to authenticate.", call. = FALSE)
+        stop("BigQuery authentication failed. Please run `gcloud auth application-default login --no-launch-browser` at the command-line or use bigrquery::bq_auth() to authenticate.", call. = FALSE)
       }
       stop(e)
     }

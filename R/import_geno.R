@@ -29,11 +29,9 @@
 #' @param class_col Character string specifying the AMRFinderPlus class column.
 #' @importFrom AMR as.ab ab_group
 #' @importFrom dplyr all_of everything filter left_join mutate select case_when if_else relocate any_of
-#' @importFrom tibble tibble add_column
+#' @importFrom dplyr tibble
 #' @importFrom tidyr separate_longer_delim separate
-#' @importFrom stringr str_match
-#' @importFrom rlang sym
-#' @importFrom purrr map_chr
+#' @importFrom dplyr sym
 #' @return A data frame with the processed genotype data, with harmonised gene names, mapped drug agents, and drug classes which can be used for other functions of the ARMgen package. The output retains the original columns from the AMRFinderPlus table along with the newly mapped variables:
 #' - `id`: The sample identifier (`character`).
 #' - `marker`: The name of the genotype marker as it appears in the input (e.g. `gyrA_S83F`) (`character`).
@@ -127,7 +125,7 @@ import_amrfp <- function(input_table,
     in_table_mutation <- in_table %>%
       separate(!!sym(element_symbol_col), into = c("gene", "mutation"), sep = "_", remove = FALSE, fill = "right") %>%
       mutate(gene = if_else(startsWith(!!sym(element_subtype_col), "POINT"), gene, marker)) %>%
-      mutate(mutation = if_else(startsWith(!!sym(element_subtype_col), "POINT"), purrr::map_chr(marker, convert_mutation, NULL), "-"))
+      mutate(mutation = if_else(startsWith(!!sym(element_subtype_col), "POINT"), vapply(marker, function(m) as.character(convert_mutation(m, NULL)), character(1), USE.NAMES = FALSE), "-"))
   } else {
     message("Need method column: ", method_col, " or element subtype column: ", element_subtype_col, " columns to parse mutations.")
     in_table_mutation <- in_table %>% mutate(gene = NA, mutation = NA)
@@ -363,8 +361,7 @@ import_amrfp_ebi <- function(input_table, web = FALSE) {
 #' @param hgvs Logical indicating whether to expect mutations in [HGVS nomenclature](https://hgvs-nomenclature.org/stable/) syntax (used in Kleborate releases since v3.1.3). Default `TRUE`, which expects mutations formatted as e.g. "GyrA:p.S83F". Set to `FALSE` if your results were generated using older versions where mutations were formatted as e.g. "GyrA_83F".
 #' @importFrom dplyr filter left_join mutate select bind_rows rename_with join_by
 #' @importFrom tidyr separate_longer_delim separate
-#' @importFrom rlang sym
-#' @importFrom stringr str_remove_all
+#' @importFrom dplyr sym
 #' @return A data frame with the processed genotype data, with harmonised gene names, mapped drug agents, and drug classes which can be used for other functions of the ARMgen package:
 #' - `id`: The sample identifier (`character`).
 #' - `marker`: The name of the genotype marker as it appears in the input (e.g. `GyrA:p.S83F` for recent versions of Kleborate, or `GyrA-83F` for earlier versions not using [HGVS nomenclature](https://hgvs-nomenclature.org/stable/)) (`character`).
@@ -405,7 +402,7 @@ import_kleborate <- function(input_table,
     filter(marker != "-") %>%
     tidyr::separate_longer_delim(marker, delim = ";") %>%
     left_join(kleborate_class_table, by = join_by(Kleborate_Class)) %>%
-    mutate(marker = str_remove_all(marker, "\\^"))
+    mutate(marker = gsub("^", "", marker, fixed = TRUE))
 
   # version-specific processing
 
@@ -465,7 +462,6 @@ import_kleborate <- function(input_table,
 #' @importFrom AMR as.ab ab_group
 #' @importFrom dplyr filter left_join mutate select bind_rows anti_join
 #' @importFrom tidyr separate_longer_delim
-#' @importFrom stringr str_remove_all
 #' @return A tibble containing the processed AMR determinants and drug classes that is AMRgen compatible. The output retains the original columns from the RGI output along with the newly mapped variables.
 #' @details
 #' The function performs the following steps:
@@ -668,7 +664,7 @@ import_rgi <- function(input_table,
 #' @importFrom AMR as.ab
 #' @importFrom dplyr mutate filter relocate any_of everything rename
 #' @importFrom tidyr separate_longer_delim
-#' @importFrom rlang := sym .data
+#' @importFrom dplyr sym .data
 #' @return A data frame with the processed genotype data, with harmonised gene names, mapped drug agents, and drug classes which can be used for other functions of the ARMgen package:
 #' - `id`: The sample identifier (`character`).
 #' - `marker`: The name of the genotype marker, as it appears in the `GENE` column of the input file (`character`).
@@ -791,7 +787,7 @@ convert_mutation <- function(symbol_col, method_col) {
 
   # Apply str_match to the entire gene_symbol_col vector.
   # str_match is already vectorized, so it handles all rows at once.
-  result_matrix <- stringr::str_match(symbol_col, regex_pattern)
+  result_matrix <- str_match_base(symbol_col, regex_pattern)
 
   # Convert the result matrix to a tibble immediately
   extracted_data <- tibble(
@@ -855,7 +851,6 @@ check_mixed_case_grepl <- function(s) {
 #'
 #' @param input_code A character string (e.g., "A", "MAG") or a vector of
 #'                   character strings (e.g., c("A", "G", "C")).
-#' @importFrom stringr str_split
 #' @return A character string (or vector of strings) with the three-letter
 #'         amino acid code(s). For multi-character input strings, a single
 #'         concatenated string is returned. Returns NA for individual unmatched codes.
@@ -895,7 +890,7 @@ convert_aa_code <- function(input_code) {
     }
 
     # Split the input string into individual characters
-    chars <- stringr::str_split(single_input_str, pattern = "")[[1]]
+    chars <- strsplit(single_input_str, split = "")[[1]]
 
     # Perform the lookup for each character
     converted_chars <- aa_mapping[chars]

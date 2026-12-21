@@ -46,7 +46,7 @@ A ggplot object showing the logistic regression coefficients with confidence int
 This function creates a ggplot object visualizing logistic regression coefficients with their 95\% confidence intervals. Significant markers are highlighted based on a specified p-value threshold.
 }
 \examples{
-tbl <- tibble::tibble(
+tbl <- dplyr::tibble(
   marker = c("(Intercept)", "var1", "var2", "var3"),
   pval = c(0.1, 0.03, 0.2, 0.04),
   ci.lower = c(-0.2, 0.1, -0.3, 0.2),

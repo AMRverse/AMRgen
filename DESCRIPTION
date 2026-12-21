@@ -29,37 +29,31 @@ Description:
 Depends: R (>= 4.1.0)
 Imports:
     AMR (>= 3.1.0),
+    dplyr (>= 1.1.0),
+    ggplot2 (>= 3.1.0),
+    logistf (>= 1.26.0),
+    patchwork (>= 1.3.0),
+    readr (>= 2.1.0),
+    tidyr (>= 1.1.0)
+Suggests:
     arrow,
     bigrquery,
     cli (>= 3.6.0),
-    dplyr (>= 1.1.0),
-    forcats (>= 1.0.0),
-    ggplot2 (>= 3.1.0),
+    devtools,
+    gggenes,
     jsonlite,
-    logistf (>= 1.26.0),
-    methods,
-    patchwork (>= 1.3.0),
+    knitr,
     purrr,
-    RCurl,
-    readr (>= 2.1.0),
     readxl (>= 1.4.0),
     rentrez,
     rlang (>= 1.0.0),
-    rsample,
+    rmarkdown,
+    roxygen2 (>= 8.1.1),
     rvest (>= 1.0.0),
     stringr (>= 1.5.1),
-    tibble (>= 3.1.0),
-    tidyr (>= 1.1.0),
-    XML,
-    yardstick (>= 1.2.0)
-Suggests:
-    devtools,
-    gggenes,
-    knitr,
-    rmarkdown,
-    styler,
     testthat (>= 3.0.0),
-    viridisLite
+    viridisLite,
+    XML
 License: GPL-3 | file LICENSE
 URL: https://amrgen.org, https://github.com/AMRverse/AMRgen
 BugReports: https://github.com/AMRverse/AMRgen/issues

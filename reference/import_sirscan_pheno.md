@@ -18,7 +18,7 @@ import_sirscan_pheno(
   species = NULL,
   ab = NULL,
   instrument_guideline = NULL,
-  sirscan_codes = sirscan_codes,
+  sirscan_codes = AMRgen::sirscan_codes,
   interpret_eucast = FALSE,
   interpret_clsi = FALSE,
   interpret_ecoff = FALSE

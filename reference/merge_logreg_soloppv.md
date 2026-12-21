@@ -35,7 +35,7 @@ A list containing:
   statistics.
 
 - `plot`: A ggplot object showing the relationship between model
-  estimates and PPV.
+  estimates and PPV, or `NULL` if `plot = FALSE`.
 
 ## Examples
 

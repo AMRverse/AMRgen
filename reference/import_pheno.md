@@ -161,9 +161,9 @@ if (FALSE) { # \dontrun{
 head(staph_pheno_ncbi_cloud_raw)
 pheno <- import_pheno(staph_pheno_ncbi_cloud_raw, format = "ncbi")
 
-# import NCBI data where biosample column has been renamed to 'id'
+# import NCBI BioSample data previously downloaded with download_ncbi_pheno()
 head(staph_pheno_ncbi_raw)
-import_pheno(staph_pheno_ncbi_raw, "ncbi", sample_col = "id")
+pheno <- import_pheno(staph_pheno_ncbi_raw, format = "ncbi_biosample")
 
 # import NCBI data and re-interpret resistance (S/I/R) and WT/NWT (vs ECOFF)
 head(ecoli_pheno_raw)

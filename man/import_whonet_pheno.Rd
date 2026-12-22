@@ -13,21 +13,23 @@ import_whonet_pheno(
   interpret_eucast = FALSE,
   interpret_clsi = FALSE,
   interpret_ecoff = FALSE,
-  include_patient_info = FALSE
+  include_patient_info = FALSE,
+  unspecified_method = c("mic", "disk"),
+  keep_cols = NULL
 )
 }
 \arguments{
-\item{input}{A dataframe or path to a CSV file containing WHONET AST output data}
+\item{input}{A dataframe, or a path to a CSV, TSV, TXT or Excel (\code{.xlsx}/\code{.xls}, requires the \code{readxl} package) file, containing WHONET AST output data}
 
 \item{sample_col}{Column name for sample identifiers. If \code{NULL} (default), the function
 auto-detects from known WHONET column names: \code{"Identification number"}, \code{"Identification"},
-\code{"laboratory"}, \code{"patient_id"}. Supply a column name explicitly to override.}
+\code{"laboratory"}, \code{"patient_id"}, \code{"Specimen number"}. Supply a column name explicitly to override.}
 
 \item{source}{Optional string value to record in the \code{source} column for all data points (e.g., dataset name or study identifier)}
 
 \item{species}{Optional string indicating a single species to use for phenotype interpretation (otherwise this is inferred per-sample from the input)}
 
-\item{ab}{Optional string indicating a single antibiotic to use for phenotype interpretation (otherwise this is inferred per-sample from the input)}
+\item{ab}{Optional string indicating a single antibiotic to use for phenotype interpretation (otherwise this is inferred per-sample from the input). Do not use this when the input contains results for more than one antimicrobial, as all results would then be interpreted as this antimicrobial.}
 
 \item{interpret_eucast}{A logical value (default is \code{FALSE}). If \code{TRUE}, the function will re-interpret the susceptibility phenotype (SIR) for each observation based on the MIC or disk diffusion values, against EUCAST human breakpoints. These will be reported in a new column \code{pheno_eucast}, of class \code{sir}.}
 
@@ -36,13 +38,31 @@ auto-detects from known WHONET column names: \code{"Identification number"}, \co
 \item{interpret_ecoff}{A logical value (default is \code{FALSE}). If \code{TRUE}, the function will re-interpret the wildtype vs nonwildtype status for each observation based on the MIC or disk diffusion values, against epidemiological cut-off (ECOFF) values. These will be reported in a new column \code{ecoff}, of class \code{sir} and coded as \code{NWT} (nonwildtype) or \code{WT} (wildtype).}
 
 \item{include_patient_info}{Include patient demographic columns in output}
+
+\item{unspecified_method}{How to treat numeric values in antimicrobial columns without a test-method suffix (bare WHONET codes such as \code{AMK}, as found in isolate listings): \code{"mic"} (default) for MIC values, or \code{"disk"} for zone diameters.}
+
+\item{keep_cols}{Optional character vector of additional input columns to retain in the output (e.g. \code{"ENZYME"} or \code{"Carbapenemase"}).}
 }
 \value{
 Standardised AST data frame
 }
 \description{
-This function imports antimicrobial susceptibility testing (AST) data from WHONET software output files (wide CSV format)
+This function imports antimicrobial susceptibility testing (AST) data from WHONET software output files (wide format)
 and converts it to the standardised long-format used by AMRgen.
+}
+\details{
+WHONET output comes in several shapes, all of which are supported:
+\itemize{
+\item \strong{Data files} (e.g. the \link[AMR:WHONET]{AMR::WHONET} data set), where each antimicrobial column carries a test-method suffix, e.g. \code{AMP_ND10} (CLSI disk diffusion, 10 ug), \code{AMC_EM} (EUCAST MIC) or \code{CIP_EE} (EUCAST Etest). Lowercase variants with separate interpretation columns (e.g. \code{amc_nd20} and \code{amc_nd20_SIR}) are also recognised.
+\item \strong{Isolate listings} saved to disk from WHONET (CSV or Excel), which may start with several lines of report information (macro name, organism, data files, number of isolates) above the actual column headers. These lines are skipped automatically.
+\item \strong{Isolate listings copied and pasted} from WHONET into a spreadsheet.
+}
+
+In isolate listings, antimicrobial columns are named by their bare WHONET code (e.g. \code{AMK}, \code{CIP}), without a test-method suffix. Such columns are only recognised if the name is an exact, uppercase antimicrobial code known to the AMR package (see \link[AMR:antimicrobials]{AMR::antimicrobials}), and if all values look like AST results (MIC values, zone diameters, or S/I/R). Since these columns carry no information on the test method, their values are treated as MIC values by default; use \code{unspecified_method = "disk"} for zone diameters. Guideline and method are then left empty (\code{NA}).
+
+Columns that are not antimicrobial results are dropped from the output, except for a set of standard WHONET metadata columns (specimen and identification number, organism, organism type, country, laboratory, location, department, specimen type, specimen or collection date, isolate number, and date of data entry), patient information if \code{include_patient_info = TRUE}, and any columns named in \code{keep_cols}. Column names are matched irrespective of case, spaces, dots and underscores, so data read with \code{\link[utils:read.csv]{utils::read.csv()}} (e.g. \code{Specimen.number}) works the same as data read with \code{\link[readr:read_csv]{readr::read_csv()}} (e.g. \verb{Specimen number}).
+
+Antimicrobial results that are empty are not included in the long-format output.
 }
 \examples{
 # Built-in AMR package WHONET example dataset (standard uppercase format)
@@ -50,8 +70,8 @@ result <- import_whonet_pheno(AMR::WHONET)
 head(result)
 
 \dontrun{
-# WHONET file with lowercase columns and _SIR suffix (e.g. amc_nd20, amc_nd20_SIR)
-# import_whonet_pheno("path/to/whonet_export.csv", sample_col = "patient_id")
+# WHONET isolate listing, saved to disk or copied into a spreadsheet
+import_whonet_pheno("path/to/isolate_listing.xlsx", sample_col = "Specimen number")
 
 # Include patient demographics in output
 import_whonet_pheno("path/to/whonet_export.csv",

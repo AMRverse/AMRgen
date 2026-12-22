@@ -1542,20 +1542,34 @@ import_sensititre_pheno <- function(input,
 
 #' Import and process antimicrobial phenotype data from WHONET files
 #'
-#' This function imports antimicrobial susceptibility testing (AST) data from WHONET software output files (wide CSV format)
+#' This function imports antimicrobial susceptibility testing (AST) data from WHONET software output files (wide format)
 #' and converts it to the standardised long-format used by AMRgen.
 #'
-#' @param input A dataframe or path to a CSV file containing WHONET AST output data
+#' @details
+#' WHONET output comes in several shapes, all of which are supported:
+#'
+#' - **Data files** (e.g. the [AMR::WHONET] data set), where each antimicrobial column carries a test-method suffix, e.g. `AMP_ND10` (CLSI disk diffusion, 10 ug), `AMC_EM` (EUCAST MIC) or `CIP_EE` (EUCAST Etest). Lowercase variants with separate interpretation columns (e.g. `amc_nd20` and `amc_nd20_SIR`) are also recognised.
+#' - **Isolate listings** saved to disk from WHONET (CSV or Excel), which may start with several lines of report information (macro name, organism, data files, number of isolates) above the actual column headers. These lines are skipped automatically.
+#' - **Isolate listings copied and pasted** from WHONET into a spreadsheet.
+#'
+#' In isolate listings, antimicrobial columns are named by their bare WHONET code (e.g. `AMK`, `CIP`), without a test-method suffix. Such columns are only recognised if the name is an exact, uppercase antimicrobial code known to the AMR package (see [AMR::antimicrobials]), and if all values look like AST results (MIC values, zone diameters, or S/I/R). Since these columns carry no information on the test method, their values are treated as MIC values by default; use `unspecified_method = "disk"` for zone diameters. Guideline and method are then left empty (`NA`).
+#'
+#' Columns that are not antimicrobial results are dropped from the output, except for a set of standard WHONET metadata columns (specimen and identification number, organism, organism type, country, laboratory, location, department, specimen type, specimen or collection date, isolate number, and date of data entry), patient information if `include_patient_info = TRUE`, and any columns named in `keep_cols`. Column names are matched irrespective of case, spaces, dots and underscores, so data read with [utils::read.csv()] (e.g. `Specimen.number`) works the same as data read with [readr::read_csv()] (e.g. `Specimen number`).
+#'
+#' Antimicrobial results that are empty are not included in the long-format output.
+#' @param input A dataframe, or a path to a CSV, TSV, TXT or Excel (`.xlsx`/`.xls`, requires the `readxl` package) file, containing WHONET AST output data
 #' @param sample_col Column name for sample identifiers. If `NULL` (default), the function
 #'   auto-detects from known WHONET column names: `"Identification number"`, `"Identification"`,
-#'   `"laboratory"`, `"patient_id"`. Supply a column name explicitly to override.
+#'   `"laboratory"`, `"patient_id"`, `"Specimen number"`. Supply a column name explicitly to override.
 #' @param source Optional string value to record in the `source` column for all data points (e.g., dataset name or study identifier)
 #' @param species Optional string indicating a single species to use for phenotype interpretation (otherwise this is inferred per-sample from the input)
-#' @param ab Optional string indicating a single antibiotic to use for phenotype interpretation (otherwise this is inferred per-sample from the input)
+#' @param ab Optional string indicating a single antibiotic to use for phenotype interpretation (otherwise this is inferred per-sample from the input). Do not use this when the input contains results for more than one antimicrobial, as all results would then be interpreted as this antimicrobial.
 #' @param interpret_eucast A logical value (default is `FALSE`). If `TRUE`, the function will re-interpret the susceptibility phenotype (SIR) for each observation based on the MIC or disk diffusion values, against EUCAST human breakpoints. These will be reported in a new column `pheno_eucast`, of class `sir`.
 #' @param interpret_clsi A logical value (default is `FALSE`). If `TRUE`, the function will re-interpret the susceptibility phenotype (SIR) for each observation based on the MIC or disk diffusion values, against CLSI human breakpoints. These will be reported in a new column `pheno_clsi`, of class `sir`.
 #' @param interpret_ecoff A logical value (default is `FALSE`). If `TRUE`, the function will re-interpret the wildtype vs nonwildtype status for each observation based on the MIC or disk diffusion values, against epidemiological cut-off (ECOFF) values. These will be reported in a new column `ecoff`, of class `sir` and coded as `NWT` (nonwildtype) or `WT` (wildtype).
 #' @param include_patient_info Include patient demographic columns in output
+#' @param unspecified_method How to treat numeric values in antimicrobial columns without a test-method suffix (bare WHONET codes such as `AMK`, as found in isolate listings): `"mic"` (default) for MIC values, or `"disk"` for zone diameters.
+#' @param keep_cols Optional character vector of additional input columns to retain in the output (e.g. `"ENZYME"` or `"Carbapenemase"`).
 #' @importFrom AMR as.ab as.disk as.mic as.mo as.sir
 #' @importFrom dplyr across any_of case_when coalesce mutate relocate rename
 #' @importFrom tidyr pivot_longer matches
@@ -1567,8 +1581,8 @@ import_sensititre_pheno <- function(input,
 #' head(result)
 #'
 #' \dontrun{
-#' # WHONET file with lowercase columns and _SIR suffix (e.g. amc_nd20, amc_nd20_SIR)
-#' # import_whonet_pheno("path/to/whonet_export.csv", sample_col = "patient_id")
+#' # WHONET isolate listing, saved to disk or copied into a spreadsheet
+#' import_whonet_pheno("path/to/isolate_listing.xlsx", sample_col = "Specimen number")
 #'
 #' # Include patient demographics in output
 #' import_whonet_pheno("path/to/whonet_export.csv",
@@ -1591,117 +1605,158 @@ import_whonet_pheno <- function(input,
                                 interpret_eucast = FALSE,
                                 interpret_clsi = FALSE,
                                 interpret_ecoff = FALSE,
-                                include_patient_info = FALSE) {
-  ast <- process_input(input)
+                                include_patient_info = FALSE,
+                                unspecified_method = c("mic", "disk"),
+                                keep_cols = NULL) {
+  unspecified_method <- match.arg(unspecified_method)
+  ast <- read_whonet(input)
+  all_cols <- colnames(ast)
 
   # Auto-detect or validate sample column
-  known_sample_cols <- c("Identification number", "Identification", "laboratory", "patient_id")
+  known_sample_cols <- c("Identification number", "Identification", "laboratory", "patient_id", "Specimen number")
   if (is.null(sample_col)) {
-    sample_col <- known_sample_cols[known_sample_cols %in% colnames(ast)][1]
+    sample_col <- whonet_find_col(all_cols, known_sample_cols)
     if (is.na(sample_col)) {
       stop(paste(
         "Could not auto-detect sample column. Please specify sample_col. Looked for:",
         paste(known_sample_cols, collapse = ", ")
       ))
     }
-  } else if (!(sample_col %in% colnames(ast))) {
-    stop(paste("Invalid column name:", sample_col))
-  }
-
-  # Identify antibiotic columns (CODE_METHOD pattern, e.g., AMP_ND10, CIP_ED5, amc_nd20)
-  # Also handles WHONET variant where SIR interpretation columns have a _SIR suffix
-  # (e.g. amc_nd20 = raw zone/MIC value, amc_nd20_SIR = S/I/R interpretation)
-  all_cols <- colnames(ast)
-
-  # Detect _SIR suffix format
-  sir_suffix_cols <- all_cols[grepl("^[A-Za-z]{2,4}_[A-Za-z0-9]+_SIR$", all_cols,
-    ignore.case = TRUE
-  )]
-  has_sir_suffix <- length(sir_suffix_cols) > 0
-
-  if (has_sir_suffix) {
-    # Raw measurement columns are the same names with _SIR stripped
-    ab_cols_base <- sub("_SIR$", "", sir_suffix_cols, ignore.case = TRUE)
-    ab_cols <- ab_cols_base[ab_cols_base %in% all_cols]
-    if (length(ab_cols) == 0) {
-      # Only SIR columns present (no raw measurement columns) — treat normally
-      ab_cols <- sir_suffix_cols
-      has_sir_suffix <- FALSE
-    }
   } else {
-    ab_cols <- all_cols[grepl("^[A-Za-z]{2,4}_[A-Za-z]{2}", all_cols, ignore.case = TRUE)]
+    found <- whonet_find_col(all_cols, sample_col)
+    if (is.na(found)) {
+      stop(paste("Invalid column name:", sample_col))
+    }
+    sample_col <- found
   }
 
+  # Drop rows without a sample identifier (e.g. empty trailing rows in WHONET listings)
+  ast <- ast[!is.na(ast[[sample_col]]) & trimws(ast[[sample_col]]) != "", , drop = FALSE]
+
+  # Identify antimicrobial columns. Recognised are:
+  # - CODE_METHOD columns, e.g. AMP_ND10, CIP_ED5, amc_nd20, optionally with
+  #   accompanying CODE_METHOD_SIR interpretation columns
+  # - bare WHONET codes, e.g. AMK, CIP (isolate listings)
+  # The code must be an exact antimicrobial code known to the AMR package, so that
+  # metadata columns such as NHS_NUM or PAT_TYP are never mistaken for antimicrobials.
+  ab_codes <- as.character(AMR::antimicrobials$ab)
+  code <- toupper(sub("_.*$", "", all_cols))
+  suffix <- ifelse(grepl("_", all_cols, fixed = TRUE), toupper(sub("^[^_]*_", "", all_cols)), NA_character_)
+  is_sir_col <- !is.na(suffix) & grepl("(^|_)SIR$", suffix) & code %in% ab_codes &
+    grepl("^([A-Z]{1,2}[0-9.]*_)?SIR$", suffix)
+  is_suffixed <- !is_sir_col & !is.na(suffix) & code %in% ab_codes & grepl("^[A-Z]{1,2}[0-9.]*$", suffix)
+  is_bare <- all_cols %in% ab_codes
+  # bare codes must contain AST-like values only, to guard against coincidental matches
+  is_bare[is_bare] <- vapply(all_cols[is_bare], function(col) whonet_is_ast_values(ast[[col]]), logical(1))
+
+  ab_cols <- all_cols[is_suffixed | is_bare]
   if (length(ab_cols) == 0) {
-    stop("No antibiotic columns found in WHONET format")
-  }
-
-  # Metadata columns to preserve
-  metadata_cols <- c(
-    "Identification number", "Specimen number", "Organism",
-    "Country", "Laboratory", "Specimen date", "Specimen type",
-    "Isolate number", "Organism type", "Date of data entry"
-  )
-  if (include_patient_info) {
-    metadata_cols <- c(
-      metadata_cols, "Last name", "First name", "Sex",
-      "Age", "Age category", "Date of admission"
+    stop(
+      "No antimicrobial columns found in WHONET format. Expected column names such as ",
+      "'AMP_ND10' or 'CIP_EM', or bare WHONET antimicrobial codes such as 'AMK' or 'CIP'."
     )
   }
-  metadata_cols <- metadata_cols[metadata_cols %in% all_cols]
+  # map interpretation columns (amc_nd20_SIR) to their measurement columns (amc_nd20)
+  sir_cols <- all_cols[is_sir_col]
+  sir_base <- sub("_SIR$", "", sir_cols, ignore.case = TRUE)
+  sir_only <- sir_cols[!sir_base %in% ab_cols]
+  if (length(sir_only) > 0) {
+    # interpretation columns without a measurement column are used as measurement columns
+    ab_cols <- c(ab_cols, sir_only)
+    is_suffixed[all_cols %in% sir_only] <- TRUE
+  }
+  sir_cols <- sir_cols[sir_base %in% ab_cols]
+  sir_base <- sir_base[sir_base %in% ab_cols]
 
-  # Convert antibiotic columns to character to avoid type conflicts
+  bare_cols <- all_cols[is_bare]
+  if (length(bare_cols) > 0) {
+    message(
+      "Found ", length(bare_cols), " antimicrobial column", ifelse(length(bare_cols) > 1, "s", ""),
+      " without test-method suffix (", whonet_head_string(bare_cols), "); numeric values are treated as ",
+      ifelse(unspecified_method == "mic", "MIC values", "zone diameters"),
+      " (see argument `unspecified_method`)"
+    )
+    if (unspecified_method == "mic") {
+      disk_like <- bare_cols[vapply(bare_cols, function(col) whonet_looks_like_disk(ast[[col]]), logical(1))]
+      if (length(disk_like) > 0) {
+        warning(
+          "Column", ifelse(length(disk_like) > 1, "s ", " "), whonet_head_string(disk_like),
+          " contain", ifelse(length(disk_like) > 1, "", "s"), " values that look like zone diameters rather than MIC values; ",
+          "consider `unspecified_method = \"disk\"`",
+          call. = FALSE
+        )
+      }
+    }
+  }
+
+  # Metadata columns to preserve (matched irrespective of case and punctuation)
+  metadata_cols <- c(
+    "Identification number", "Specimen number", "Organism",
+    "Country", "Laboratory", "Location", "Department",
+    "Specimen date", "Collection date", "Specimen type",
+    "Isolate number", "Organism type", "Date of data entry"
+  )
+  patient_cols <- c(
+    "Last name", "First name", "Full name", "Sex", "Date of birth",
+    "Age", "Age category", "Date of admission"
+  )
+  if (include_patient_info) {
+    metadata_cols <- c(metadata_cols, patient_cols)
+  }
+  metadata_cols <- all_cols[whonet_norm(all_cols) %in% whonet_norm(metadata_cols)]
+  if (!is.null(keep_cols)) {
+    keep_found <- vapply(keep_cols, function(x) whonet_find_col(all_cols, x), character(1))
+    if (anyNA(keep_found)) {
+      warning("Column(s) in `keep_cols` not found in input: ", toString(keep_cols[is.na(keep_found)]), call. = FALSE)
+    }
+    metadata_cols <- c(metadata_cols, keep_found[!is.na(keep_found)])
+  }
+  # organism names (e.g. ORG_ID in isolate listings) as fallback for organism codes
+  org_col <- whonet_find_col(all_cols, "Organism")
+  org_name_col <- whonet_find_col(all_cols, c("ORG_ID", "Organism name"))
+  metadata_cols <- unique(c(sample_col, metadata_cols, if (!is.na(org_name_col)) org_name_col))
+
+  # Pivot to long format, with all values as character to avoid type conflicts
+  ast <- ast[, unique(c(metadata_cols, ab_cols, sir_cols)), drop = FALSE]
   ast <- ast %>%
-    mutate(across(any_of(c(ab_cols, sir_suffix_cols)), as.character))
+    mutate(across(any_of(c(ab_cols, sir_cols)), ~ trimws(as.character(.x))))
+  ast$.row_id <- seq_len(nrow(ast))
 
-  # Pivot to long format; when _SIR suffix columns are present, also extract their
-  # SIR interpretations and join them in so downstream parsing can prefer them
-  if (has_sir_suffix) {
-    ast$.row_id <- seq_len(nrow(ast))
-
-    ast_long <- ast %>%
+  ast_long <- ast %>%
+    dplyr::select(-any_of(sir_cols)) %>%
+    tidyr::pivot_longer(
+      cols = any_of(ab_cols),
+      names_to = "ab_col",
+      values_to = "sir_value"
+    )
+  if (length(sir_cols) > 0) {
+    sir_interp_long <- ast[, c(".row_id", sir_cols), drop = FALSE]
+    colnames(sir_interp_long) <- c(".row_id", sir_base)
+    sir_interp_long <- sir_interp_long %>%
       tidyr::pivot_longer(
-        cols = any_of(ab_cols),
-        names_to = "ab_col",
-        values_to = "sir_value"
-      )
-
-    # Pivot the _SIR columns, renaming them to their base names for the join
-    sir_interp_long <- ast %>%
-      select(.row_id, any_of(sir_suffix_cols)) %>%
-      dplyr::rename_with(
-        ~ sub("_SIR$", "", ., ignore.case = TRUE),
-        any_of(sir_suffix_cols)
-      ) %>%
-      tidyr::pivot_longer(
-        cols = any_of(ab_cols),
+        cols = any_of(sir_base),
         names_to = "ab_col",
         values_to = "sir_interp"
       )
-
     ast_long <- ast_long %>%
-      dplyr::left_join(sir_interp_long, by = c(".row_id", "ab_col")) %>%
-      dplyr::select(-.row_id) %>%
-      dplyr::select(-any_of(sir_suffix_cols))
+      dplyr::left_join(sir_interp_long, by = c(".row_id", "ab_col"))
   } else {
-    ast_long <- ast %>%
-      tidyr::pivot_longer(
-        cols = any_of(ab_cols),
-        names_to = "ab_col",
-        values_to = "sir_value"
-      )
     ast_long$sir_interp <- NA_character_
   }
-
-  # Parse antibiotic directly from column name (as.ab handles WHONET format)
   ast_long <- ast_long %>%
-    mutate(drug = as.ab(ab_col))
+    dplyr::select(-".row_id") %>%
+    dplyr::filter(!(is.na(sir_value) | sir_value == "") | !(is.na(sir_interp) | sir_interp == ""))
 
+  # Antimicrobial from the code part of the column name
+  ast_long <- ast_long %>%
+    mutate(
+      drug = as.ab(toupper(sub("_.*$", "", ab_col))),
+      is_bare = ab_col %in% bare_cols
+    )
 
   # Parse method, platform, and guideline from column name suffix
   #
   # Format: [GUIDELINE/PLATFORM][METHOD][POTENCY] where:
-
   # Standard codes (guideline-based):
   #   - Guideline: N = CLSI/NCCLS, E = EUCAST, D = DIN
   #   - Method: D = Disk diffusion, M = MIC, E = Etest
@@ -1713,9 +1768,11 @@ import_whonet_pheno <- function(input,
   #   - Method: M = MIC, D = Disk, K = Kirby-Bauer disk
   #   e.g., VM = Vitek MIC, PD = Phoenix Disk
   #
+  # Bare codes (isolate listings) carry no method, platform or guideline.
+  #
   # Reference: https://whonet.org/WebDocs/WHONET%202.Laboratory%20configuration.html
   ast_long <- ast_long %>%
-    mutate(method_code = toupper(str_match_base(ab_col, "(?i)^[A-Za-z]{2,4}_(.*)$")[, 2])) %>%
+    mutate(method_code = toupper(str_match_base(sub("_SIR$", "", ab_col, ignore.case = TRUE), "(?i)^[A-Za-z]{2,4}_(.*)$")[, 2])) %>%
     # Parse guideline (for standard codes N/E/D)
     mutate(guideline = case_when(
       grepl("^N", method_code) ~ "CLSI",
@@ -1753,36 +1810,47 @@ import_whonet_pheno <- function(input,
       TRUE ~ NA_character_
     ))
 
-  # Parse SIR values — prefer the explicit _SIR column when present, then fall back
+  # Parse SIR values: prefer the explicit _SIR column when present, then fall back
   # to reading S/I/R directly from the raw value column (standard WHONET format)
   ast_long <- ast_long %>%
-    mutate(pheno_provided = case_when(
-      !is.na(sir_interp) & sir_interp %in% c("S", "I", "R") ~ sir_interp,
-      sir_value %in% c("S", "I", "R") ~ sir_value,
-      TRUE ~ NA_character_
-    )) %>%
+    mutate(
+      sir_interp = toupper(sir_interp),
+      sir_upper = toupper(sir_value),
+      pheno_provided = case_when(
+        sir_interp %in% c("S", "I", "R") ~ sir_interp,
+        sir_upper %in% c("S", "I", "R") ~ sir_upper,
+        TRUE ~ NA_character_
+      )
+    ) %>%
     mutate(pheno_provided = as.sir(pheno_provided)) %>%
-    dplyr::select(-sir_interp)
+    dplyr::select(-"sir_interp", -"sir_upper")
 
   # Extract numeric measurements from sir_value where applicable.
   # WHONET column values may contain MIC strings (e.g. "<=0.5", ">32") for
   # broth-dilution/Etest columns, or zone sizes (e.g. "24") for disk columns;
-  # as.mic() / as.disk() silently return NA for non-parseable values (e.g. "S").
+  # bare-code columns follow `unspecified_method`.
+  is_numeric_value <- grepl(whonet_numeric_regex, ast_long$sir_value)
+  as_mic <- is_numeric_value & (ast_long$method %in% c("broth dilution", "Etest") |
+    (ast_long$is_bare & unspecified_method == "mic"))
+  as_disk <- is_numeric_value & (ast_long$method %in% "disk diffusion" |
+    (ast_long$is_bare & unspecified_method == "disk"))
   ast_long <- ast_long %>%
     mutate(
-      mic = as.mic(case_when(
-        method %in% c("broth dilution", "Etest") ~ sir_value,
-        TRUE ~ NA_character_
-      )),
-      disk = as.disk(case_when(
-        method == "disk diffusion" ~ sir_value,
-        TRUE ~ NA_character_
-      ))
-    )
+      mic = as.mic(ifelse(as_mic, sir_value, NA_character_)),
+      disk = as.disk(ifelse(as_disk, sir_value, NA_character_))
+    ) %>%
+    dplyr::select(-"is_bare")
 
-  # Parse organism
-  if ("Organism" %in% colnames(ast_long)) {
-    ast_long <- ast_long %>% mutate(spp_pheno = as.mo(Organism))
+  # Parse organism, using organism names (e.g. ORG_ID) where codes cannot be resolved
+  if (!is.na(org_col)) {
+    ast_long$spp_pheno <- as.mo(ast_long[[org_col]])
+    if (!is.na(org_name_col) && anyNA(ast_long$spp_pheno)) {
+      missing_mo <- is.na(ast_long$spp_pheno)
+      ast_long$spp_pheno[missing_mo] <- as.mo(ast_long[[org_name_col]][missing_mo])
+    }
+  }
+  if (!is.na(org_name_col) && !org_name_col %in% keep_cols) {
+    ast_long <- ast_long %>% dplyr::select(-any_of(org_name_col))
   }
 
   # Rename sample column
@@ -1794,9 +1862,14 @@ import_whonet_pheno <- function(input,
     ast_long <- ast_long %>% mutate(source = source)
   }
 
-  # Rename date columns if present
-  if ("Specimen date" %in% colnames(ast_long)) {
-    ast_long <- ast_long %>% rename(collection_date = `Specimen date`)
+  # Rename date and specimen type columns if present
+  date_col <- whonet_find_col(colnames(ast_long), c("Specimen date", "Collection date"))
+  if (!is.na(date_col)) {
+    ast_long <- ast_long %>% rename(collection_date = !!sym(date_col))
+  }
+  specimen_col <- whonet_find_col(colnames(ast_long), "Specimen type")
+  if (!is.na(specimen_col)) {
+    ast_long <- ast_long %>% rename(specimen_type = !!sym(specimen_col))
   }
 
   # Interpret phenotypes
@@ -1807,29 +1880,143 @@ import_whonet_pheno <- function(input,
     species = species, ab = ab
   )
 
-  # Drop patient demographic columns when not requested (case-insensitive to handle
-  # WHONET files that use lowercase column names)
-  if (!include_patient_info) {
-    patient_cols_standard <- c(
-      "Last name", "First name", "Sex", "Age",
-      "Age category", "Date of admission"
-    )
-    cols_to_drop <- colnames(ast_long)[
-      tolower(colnames(ast_long)) %in% tolower(patient_cols_standard)
-    ]
-    ast_long <- ast_long %>% dplyr::select(-any_of(cols_to_drop))
-  }
-
   # Reorder columns
   ast_long <- ast_long %>%
     relocate(any_of(c(
       "id", "drug", "mic", "disk",
       "pheno_eucast", "pheno_clsi", "ecoff",
       "guideline", "method", "platform", "disk_potency", "source",
-      "pheno_provided", "spp_pheno"
+      "pheno_provided", "spp_pheno", "collection_date", "specimen_type"
     )))
 
   return(ast_long)
+}
+
+# WHONET helpers --------------------------------------------------------------
+
+# values that are MIC values or zone diameters, e.g. "<=0.5", ">32", ".25", "24"
+whonet_numeric_regex <- "^\\s*(<=|>=|<|>|=)?\\s*([0-9]+\\.?[0-9]*|\\.[0-9]+)\\s*$"
+
+# normalise column names for matching: ignore case, spaces, dots and underscores,
+# so that 'Specimen number', 'Specimen.number' and 'SPECIMEN_NUMBER' all match
+whonet_norm <- function(x) {
+  tolower(gsub("[^A-Za-z0-9]", "", x))
+}
+
+# remove a byte order mark from column names, including its mangled forms after
+# reading with utils::read.csv() ('X.U.FEFF.' or, on Windows, 'i..' with diaeresis)
+whonet_strip_bom <- function(x) {
+  sub("^(\ufeff|X\\.U\\.FEFF\\.|\u00ef\u00bb\u00bf|\u00ef\\.\\.)", "", x)
+}
+
+# first column in `cols` matching any of `candidates`, exactly or after normalisation
+whonet_find_col <- function(cols, candidates) {
+  for (candidate in candidates) {
+    if (candidate %in% cols) {
+      return(candidate)
+    }
+    hit <- cols[whonet_norm(cols) == whonet_norm(candidate)]
+    if (length(hit) > 0) {
+      return(hit[1])
+    }
+  }
+  NA_character_
+}
+
+whonet_header_tokens <- c("specimennumber", "identificationnumber", "organism", "macroname")
+
+# do all non-empty values look like AST results (MIC, zone diameter or S/I/R)?
+whonet_is_ast_values <- function(x) {
+  x <- trimws(as.character(x))
+  x <- x[!is.na(x) & x != ""]
+  length(x) == 0 ||
+    all(grepl(whonet_numeric_regex, x) | toupper(x) %in% c("S", "I", "R", "SDD", "NI", "WT", "NWT", "NS"))
+}
+
+# do numeric values look like zone diameters rather than MIC values? This is the case
+# when they are all whole numbers in the typical zone range (6-50 mm), without
+# operators, and at least one is not a possible MIC (doubling or Etest dilution)
+whonet_looks_like_disk <- function(x) {
+  x <- trimws(as.character(x))
+  x <- x[!is.na(x) & grepl(whonet_numeric_regex, x)]
+  if (length(x) == 0 || any(grepl("[<>=.]", x))) {
+    return(FALSE)
+  }
+  x <- as.numeric(x)
+  mic_values <- c(2^(0:10), 3 * 2^(0:8))
+  all(x >= 6 & x <= 50) && any(!x %in% mic_values)
+}
+
+whonet_head_string <- function(x, n = 5) {
+  paste0(paste0("'", utils::head(x, n), "'", collapse = ", "), ifelse(length(x) > n, ", ...", ""))
+}
+
+# read WHONET output, skipping any report lines above the column headers
+read_whonet <- function(input) {
+  if (is.data.frame(input)) {
+    data <- as.data.frame(input, stringsAsFactors = FALSE, check.names = FALSE)
+    colnames(data) <- whonet_strip_bom(colnames(data))
+    if (!any(whonet_norm(colnames(data)) %in% whonet_header_tokens)) {
+      # headers may be part of the data, e.g. when read without skipping report lines
+      header_row <- whonet_header_row(data)
+      if (!is.na(header_row)) {
+        data <- whonet_promote_header(data, header_row)
+      }
+    }
+    return(data)
+  }
+  if (!is_single_string(input) || !file.exists(input)) {
+    stop("Input must be either a valid file path or a dataframe.")
+  }
+  if (grepl("\\.xlsx?$", input, ignore.case = TRUE)) {
+    check_suggested("readxl", "import_whonet_pheno")
+    raw <- readxl::read_excel(input, col_names = FALSE, col_types = "text", .name_repair = "minimal")
+    raw <- as.data.frame(raw, stringsAsFactors = FALSE)
+    header_row <- whonet_header_row(raw)
+    if (is.na(header_row)) header_row <- 1
+    return(whonet_promote_header(raw, header_row))
+  }
+  # text files: locate the header line, then read everything as character
+  lines <- readr::read_lines(input, n_max = 100)
+  header_row <- which(vapply(
+    lines,
+    function(l) any(whonet_norm(strsplit(l, "[,;\t]")[[1]]) %in% whonet_header_tokens),
+    logical(1)
+  ))[1]
+  if (is.na(header_row)) header_row <- 1
+  header_line <- lines[header_row]
+  delims <- c(",", ";", "\t")
+  delim <- delims[which.max(vapply(delims, function(d) lengths(regmatches(header_line, gregexpr(d, header_line, fixed = TRUE))), integer(1)))]
+  data <- readr::read_delim(input,
+    delim = delim, skip = header_row - 1,
+    col_types = readr::cols(.default = readr::col_character()),
+    name_repair = "minimal", trim_ws = TRUE, progress = FALSE
+  )
+  data <- as.data.frame(data, stringsAsFactors = FALSE, check.names = FALSE)
+  colnames(data) <- whonet_strip_bom(colnames(data))
+  data
+}
+
+# first row (within the first 100) that contains WHONET column headers
+whonet_header_row <- function(data) {
+  n <- min(nrow(data), 100)
+  if (n == 0) {
+    return(NA_integer_)
+  }
+  hits <- vapply(seq_len(n), function(i) {
+    any(whonet_norm(as.character(unlist(data[i, ], use.names = FALSE))) %in% whonet_header_tokens)
+  }, logical(1))
+  which(hits)[1]
+}
+
+whonet_promote_header <- function(data, header_row) {
+  new_names <- whonet_strip_bom(as.character(unlist(data[header_row, ], use.names = FALSE)))
+  keep <- !is.na(new_names) & new_names != ""
+  data <- data[-seq_len(header_row), keep, drop = FALSE]
+  colnames(data) <- new_names[keep]
+  data <- data[rowSums(!is.na(data) & data != "") > 0, , drop = FALSE]
+  rownames(data) <- NULL
+  data
 }
 
 

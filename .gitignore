@@ -46,3 +46,6 @@ inst/doc
 /Meta/
 docs/
 /doc/
+
+# WHONET example data, not to be shared
+data-raw/whonet*/

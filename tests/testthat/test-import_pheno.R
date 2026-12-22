@@ -233,6 +233,119 @@ test_that("import_whonet_pheno() converts WHONET wide data to long format", {
   expect_false(anyNA(x$id))
   # long format: more rows than isolates
   expect_gt(nrow(x), nrow(AMR::WHONET))
+  # empty results are not carried into the long format
+  expect_false(any(is.na(x$pheno_provided) & is.na(x$mic) & is.na(x$disk)))
+})
+
+# Synthetic WHONET isolate listing, as copied from WHONET: bare antimicrobial
+# codes without test-method suffix, next to metadata columns with underscores
+whonet_listing <- function() {
+  data.frame(
+    `Specimen number` = c("S1", "S2", "S3"),
+    `Identification number` = c("P1", "P2", "P3"),
+    NHS_NUM = c("111", "222", "333"),
+    PAT_TYP = c("H", "H", "H"),
+    `Collection date` = c("19/12/2019 00:00", "20/12/2019 00:00", ""),
+    Organism = c("cfr", "cfr", "eco"),
+    BLANDM = c("-", "+", "-"),
+    AMK = c("1", "<=.5", "32"),
+    CIP = c(".25", ">8", NA),
+    MEM = c("<=.06", "16", "0.125"),
+    X_1 = c("<=320", NA, NA),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+test_that("import_whonet_pheno() reads isolate listings with bare antimicrobial codes", {
+  x <- suppressMessages(import_whonet_pheno(whonet_listing(), sample_col = "Specimen number"))
+  expect_amrgen_pheno_classes(x)
+  # only the antimicrobial columns, not NHS_NUM, PAT_TYP, BLANDM or X_1
+  expect_setequal(as.character(unique(x$drug)), c("AMK", "CIP", "MEM"))
+  expect_false(any(c("NHS_NUM", "PAT_TYP", "BLANDM", "X_1") %in% colnames(x)))
+  # empty results are dropped: 3 isolates x 3 drugs, minus one missing CIP
+  expect_identical(nrow(x), 8L)
+  expect_identical(as.character(x$mic[x$id == "S2" & x$drug == "CIP"]), ">8")
+  expect_identical(as.character(x$mic[x$id == "S1" & x$drug == "CIP"]), "0.25")
+  expect_true(all(is.na(x$disk)))
+  expect_true(all(is.na(x$method)))
+  expect_true(all(is.na(x$guideline)))
+  expect_identical(as.character(unique(x$spp_pheno)), c("B_CTRBC_FRND", "B_ESCHR_COLI"))
+  expect_true("collection_date" %in% colnames(x))
+  expect_message(import_whonet_pheno(whonet_listing(), sample_col = "Specimen number"), "without test-method suffix")
+})
+
+test_that("import_whonet_pheno() treats bare codes as zone diameters on request", {
+  input <- whonet_listing()[, c("Specimen number", "Organism", "AMK")]
+  input$AMK <- c("19", "23", "6")
+  # AMR::as.mic() additionally warns about invalid MICs
+  suppressWarnings(expect_warning(
+    suppressMessages(import_whonet_pheno(input, sample_col = "Specimen number")),
+    "zone diameters"
+  ))
+  x <- suppressMessages(import_whonet_pheno(input, sample_col = "Specimen number", unspecified_method = "disk"))
+  expect_identical(as.double(x$disk), c(19, 23, 6))
+  expect_true(all(is.na(x$mic)))
+})
+
+test_that("import_whonet_pheno() matches column names read with read.csv()", {
+  input <- whonet_listing()
+  colnames(input) <- make.names(colnames(input))
+  colnames(input)[1] <- paste0("X.U.FEFF.", colnames(input)[1]) # byte order mark
+  x <- suppressMessages(import_whonet_pheno(input, sample_col = "Specimen number"))
+  expect_identical(nrow(x), 8L)
+  y <- suppressMessages(import_whonet_pheno(input, sample_col = "Specimen.number"))
+  expect_identical(x$id, y$id)
+})
+
+test_that("import_whonet_pheno() skips WHONET report lines above the headers", {
+  input <- whonet_listing()
+  tmp <- tempfile(fileext = ".csv")
+  on.exit(unlink(tmp))
+  preamble <- c("SURVEILLANCE", "Citrobacter freundii", "Data files = test.amr", "Number of isolates = 3", "", "Isolate listing", "")
+  writeLines(preamble, tmp)
+  suppressWarnings(utils::write.table(input, tmp, sep = ",", row.names = FALSE, na = "", append = TRUE, qmethod = "double"))
+  # trailing empty rows, as written by spreadsheet software
+  cat(paste(rep(",", ncol(input) - 1), collapse = ""), "\n", file = tmp, append = TRUE, sep = "")
+  x <- suppressMessages(import_whonet_pheno(tmp, sample_col = "Specimen number"))
+  expect_identical(nrow(x), 8L)
+  expect_setequal(as.character(unique(x$drug)), c("AMK", "CIP", "MEM"))
+
+  # the same when the report lines were read along as data
+  raw <- utils::read.csv(tmp, header = FALSE, colClasses = "character", fill = TRUE, col.names = paste0("V", seq_len(ncol(input))))
+  y <- suppressMessages(import_whonet_pheno(raw, sample_col = "Specimen number"))
+  expect_identical(nrow(y), 8L)
+})
+
+test_that("import_whonet_pheno() keeps requested columns only", {
+  x <- suppressMessages(import_whonet_pheno(whonet_listing(), sample_col = "Specimen number", keep_cols = "BLANDM"))
+  expect_true("BLANDM" %in% colnames(x))
+  expect_warning(
+    suppressMessages(import_whonet_pheno(whonet_listing(), sample_col = "Specimen number", keep_cols = "nonexistent")),
+    "not found"
+  )
+})
+
+test_that("import_whonet_pheno() handles _SIR interpretation columns", {
+  input <- data.frame(
+    patient_id = c("a", "b"),
+    Organism = c("eco", "eco"),
+    amc_nd20 = c("24", "12"),
+    amc_nd20_SIR = c("S", "R"),
+    stringsAsFactors = FALSE
+  )
+  x <- suppressMessages(import_whonet_pheno(input))
+  expect_identical(as.double(x$disk), c(24, 12))
+  expect_identical(as.character(x$pheno_provided), c("S", "R"))
+  expect_identical(unique(x$guideline), "CLSI")
+  expect_identical(unique(x$disk_potency), "20")
+})
+
+test_that("import_whonet_pheno() gives an informative error without antimicrobial columns", {
+  expect_error(
+    import_whonet_pheno(whonet_listing()[, 1:7], sample_col = "Specimen number"),
+    "No antimicrobial columns"
+  )
 })
 
 # import_amrrules_predictions() ----------------------------------------------
